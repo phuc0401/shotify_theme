@@ -106,6 +106,10 @@
                       </h2>
                     </a>
                   </div>
+                {%- when 'finish_swatches' -%}
+                  <div {{ block.shopify_attributes }}>
+                    {%- render 'regnum-finish-swatches', product: product -%}
+                  </div>
                 {%- when 'price' -%}
                   <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
                     {%- render 'price',
@@ -114,6 +118,9 @@
                       show_badges: true,
                       price_class: 'price--large'
                     -%}
+                    {%- if block.settings.show_savings -%}
+                      {%- render 'regnum-savings', variant: product.selected_or_first_available_variant -%}
+                    {%- endif -%}
                   </div>
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
@@ -799,6 +806,19 @@
     {
       "type": "price",
       "name": "t:sections.main-product.blocks.price.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_savings",
+          "label": "Show \"You save\" line",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "finish_swatches",
+      "name": "Finish swatches",
       "limit": 1
     },
     {

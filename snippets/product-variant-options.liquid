@@ -90,6 +90,9 @@
     >
     <label for="{{ input_id }}">
       {{ value -}}
+      {%- if option.name == 'Width' -%}
+        <span class="regnum-width-name">{% render 'regnum-width-name', value: value.name %}</span>
+      {%- endif -%}
       {{ label_unavailable }}
     </label>
   {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}

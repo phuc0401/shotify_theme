@@ -1,0 +1,15 @@
+{%- doc -%}
+  "You save $20.00 (25%)" line for a variant on sale. Renders nothing unless the
+  compare-at price is above the price. Percent is rounded down.
+
+  @param {object} variant - the selected product variant
+{%- enddoc -%}
+{%- liquid
+  assign regnum_compare = variant.compare_at_price | default: 0
+  if regnum_compare > variant.price
+    assign regnum_saved = regnum_compare | minus: variant.price
+    assign regnum_pct = regnum_saved | times: 100 | divided_by: regnum_compare | floor
+    assign regnum_saved_money = regnum_saved | money
+    echo '<p class="regnum-savings">You save ' | append: regnum_saved_money | append: ' (' | append: regnum_pct | append: '%)</p>'
+  endif
+-%}

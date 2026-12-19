@@ -1,0 +1,15 @@
+{%- doc -%}
+  Display name for a chain width option value. Unknown widths render nothing.
+
+  @param {string} value - the Width option value, e.g. "3mm"
+{%- enddoc -%}
+{%- case value -%}
+  {%- when '3mm' -%}
+    Subtle
+  {%- when '4mm' -%}
+    Classic
+  {%- when '5mm' -%}
+    Signature
+  {%- when '6mm' -%}
+    Statement
+{%- endcase -%}

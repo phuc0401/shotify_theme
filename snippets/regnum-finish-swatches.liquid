@@ -1,0 +1,59 @@
+{%- doc -%}
+  Finish swatches (Gold Plated / Silver Tone) linking the two sibling products.
+  The current finish is outlined; the other links to the sibling's variant with the
+  same title (width / length), or to the sibling product if no variant matches.
+  Renders nothing for products outside the two finishes. The wrapper id is
+  re-rendered by product-info.js on variant change.
+
+  @param {object} product - the current product
+{%- enddoc -%}
+{%- liquid
+  assign regnum_handles = 'gold-plated-tennis-chain,silver-tone-tennis-chain' | split: ','
+  assign regnum_labels = 'Gold Plated,Silver Tone' | split: ','
+  assign regnum_mods = 'gold,silver' | split: ','
+  assign regnum_current_label = ''
+  for regnum_handle in regnum_handles
+    if regnum_handle == product.handle
+      assign regnum_current_label = regnum_labels[forloop.index0]
+    endif
+  endfor
+  assign regnum_selected_title = product.selected_or_first_available_variant.title
+-%}
+{%- if regnum_current_label != blank -%}
+  <div class="regnum-swatches" id="Regnum-Swatches-{{ section.id }}">
+    <p class="regnum-swatches__label">Finish: {{ regnum_current_label }}</p>
+    <ul class="regnum-swatches__list" role="list">
+      {%- for regnum_handle in regnum_handles -%}
+        {%- assign regnum_label = regnum_labels[forloop.index0] -%}
+        {%- assign regnum_mod = regnum_mods[forloop.index0] -%}
+        {%- if regnum_handle == product.handle -%}
+          <li>
+            <span class="regnum-swatch regnum-swatch--{{ regnum_mod }} is-current" aria-current="true" title="{{ regnum_label }}">
+              <span class="visually-hidden">{{ regnum_label }}</span>
+            </span>
+          </li>
+        {%- else -%}
+          {%- assign regnum_sibling = all_products[regnum_handle] -%}
+          {%- if regnum_sibling != blank -%}
+            {%- assign regnum_match_id = '' -%}
+            {%- for regnum_variant in regnum_sibling.variants -%}
+              {%- if regnum_variant.title == regnum_selected_title -%}
+                {%- assign regnum_match_id = regnum_variant.id -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <li>
+              <a
+                class="regnum-swatch regnum-swatch--{{ regnum_mod }}"
+                href="{{ regnum_sibling.url }}{% if regnum_match_id != blank %}?variant={{ regnum_match_id }}{% endif %}"
+                title="{{ regnum_label }}"
+              >
+                <span class="visually-hidden">{{ regnum_label }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
