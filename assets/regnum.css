@@ -147,16 +147,17 @@ h5,
   outline-color: rgb(var(--color-foreground));
 }
 
-/* Header logo (inline SVG fallback when no image logo is uploaded) */
+/* Header logo (inline SVG fallback when no image logo is uploaded). Rendered without
+   the tagline, which is unreadable at this size; heights keep the name at the approved size. */
 .header__heading-link .regnum-logo {
   display: block;
-  height: 72px;
+  height: 64px;
   width: auto;
 }
 
 @media screen and (max-width: 749px) {
   .header__heading-link .regnum-logo {
-    height: 52px;
+    height: 46px;
   }
 }
 

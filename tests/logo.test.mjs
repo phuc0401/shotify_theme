@@ -28,3 +28,22 @@ test('header falls back to the logo snippet, not the shop name', () => {
   assert.equal((h.match(/render 'regnum-logo'/g) || []).length, 2);
   assert.ok(!h.includes('<span class="h2">{{ shop.name }}</span>'));
 });
+
+const paths = (s) => (s.match(/<path /g) || []).length;
+
+test('tagline: false drops the tagline and crops the viewBox', async () => {
+  for (const variant of ['gold', 'ink']) {
+    const full = await renderFile('snippets/regnum-logo.liquid', { variant });
+    const bare = await renderFile('snippets/regnum-logo.liquid', { variant, tagline: false });
+    assert.match(full, /viewBox="36 2 448 218"/, variant);
+    assert.match(bare, /viewBox="36 2 448 192"/, variant);
+    assert.equal(paths(bare), paths(full) - 1, variant);
+  }
+  const gold = await renderFile('snippets/regnum-logo.liquid', { variant: 'gold', tagline: false });
+  assert.ok(!gold.includes('#BFA35A'), 'gold tagline colour gone');
+});
+
+test('header renders the logo without its tagline', () => {
+  const h = read('sections/header.liquid');
+  assert.equal((h.match(/render 'regnum-logo', variant: 'gold', tagline: false/g) || []).length, 2);
+});
