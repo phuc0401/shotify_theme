@@ -30,6 +30,12 @@ engine.registerFilter('image_tag', (url, ...args) => {
     .join('');
   return `<img src="${url}"${attrs}>`;
 });
+engine.registerFilter('preload_tag', (url, ...args) => {
+  const attrs = Object.entries(kw(args))
+    .map(([k, v]) => (v === true ? ` ${k}` : ` ${k}="${v}"`))
+    .join('');
+  return `<link href="${url}" rel="preload"${attrs}>`;
+});
 engine.registerFilter('stylesheet_tag', (url) => `<link rel="stylesheet" href="${url}" media="all">`);
 
 // Tags whose content renders nothing in tests: skip tokens up to the matching end tag.

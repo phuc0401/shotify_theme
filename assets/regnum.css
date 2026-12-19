@@ -1,0 +1,148 @@
+/* REGNUM brand layer on top of Dawn. Loaded after base.css (snippets/regnum-head.liquid). */
+
+:root {
+  --regnum-noir: #0b0b0b;
+  --regnum-ivory: #f7f3ea;
+  --regnum-ink: #141414;
+  --regnum-gold: #c9a13f;
+  --regnum-gold-light: #d9b44a;
+  --regnum-gold-muted: #8a7a52;
+  --regnum-sale: #a8341f;
+  --regnum-white: #ffffff;
+  --regnum-gold-gradient: linear-gradient(180deg, #f7e7a9 0%, #d9b44a 35%, #a97e22 70%, #e9cb72 100%);
+  --regnum-silver-gradient: linear-gradient(180deg, #f6f6f6 0%, #cfd2d6 35%, #8e9298 70%, #e6e8eb 100%);
+  --regnum-tracking-wide: 0.22em;
+  --regnum-tracking-heading: 0.06em;
+}
+
+/* Type */
+h1,
+h2,
+h3,
+h4,
+h5,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5 {
+  letter-spacing: var(--regnum-tracking-heading);
+}
+
+.regnum-eyebrow {
+  display: block;
+  margin: 0 0 1rem;
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: var(--regnum-tracking-wide);
+  text-transform: uppercase;
+  color: var(--regnum-gold-muted);
+}
+
+.color-scheme-2 .regnum-eyebrow,
+.color-scheme-5 .regnum-eyebrow {
+  color: var(--regnum-gold);
+}
+
+/* Buttons: uppercase, widely tracked */
+.button,
+.shopify-challenge__button,
+.customer button,
+.product-form .shopify-payment-button__button--unbranded {
+  font-family: var(--font-body-family);
+  font-weight: 500;
+  font-size: 1.3rem;
+  letter-spacing: var(--regnum-tracking-wide);
+  text-transform: uppercase;
+}
+
+/* Product form: "Add to cart" solid ink, "Buy it now" outlined (Dawn ships the reverse). */
+.product-form__submit.button--secondary {
+  --color-button: var(--color-foreground);
+  --color-button-text: var(--color-background);
+}
+
+.product-form__submit.button--secondary::after {
+  --border-opacity: calc(1 - var(--buttons-border-opacity));
+}
+
+.product-form .shopify-payment-button__button--unbranded {
+  --color-button: var(--color-background);
+  --color-button-text: var(--color-foreground);
+}
+
+.product-form .shopify-payment-button__button--unbranded::after {
+  --border-opacity: var(--buttons-border-opacity);
+}
+
+/* Savings line under the price */
+.regnum-savings {
+  margin: 0.4rem 0 0;
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--regnum-sale);
+}
+
+/* Width name under each width pill */
+.regnum-width-name {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--regnum-gold-muted);
+}
+
+/* Finish swatches */
+.regnum-swatches {
+  margin: 0 0 1.6rem;
+}
+
+.regnum-swatches__label {
+  margin: 0 0 0.8rem;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+}
+
+.regnum-swatches__list {
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.regnum-swatch {
+  display: block;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--color-foreground), 0.2);
+  outline-offset: 0.3rem;
+}
+
+.regnum-swatch--gold {
+  background: var(--regnum-gold-gradient);
+}
+
+.regnum-swatch--silver {
+  background: var(--regnum-silver-gradient);
+}
+
+.regnum-swatch.is-current {
+  outline: 1px solid rgb(var(--color-foreground));
+}
+
+.regnum-swatch:hover,
+.regnum-swatch:focus-visible {
+  outline: 1px solid rgba(var(--color-foreground), 0.6);
+}
+
+.regnum-swatch.is-current:hover,
+.regnum-swatch.is-current:focus-visible {
+  outline-color: rgb(var(--color-foreground));
+}
