@@ -81,3 +81,12 @@ test('theme font settings are system fonts, so no unused font is downloaded', ()
 test('prices show without the currency code', () => {
   assert.equal(presetDawn().currency_code_enabled, false);
 });
+
+test('newsletter and footer headings are gold on noir', () => {
+  const css = read('assets/regnum.css');
+  for (const sel of ['.newsletter__wrapper.color-scheme-2 h2', '.footer.color-scheme-2 .footer-block__heading']) {
+    const esc = sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    assert.match(css, new RegExp(`${esc}[^{]*\\{[^}]*color: var\\(--regnum-gold\\)`), sel);
+  }
+  assert.ok(contrast(token('regnum-gold'), '#0B0B0B') >= 4.5);
+});

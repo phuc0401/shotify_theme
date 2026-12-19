@@ -102,7 +102,7 @@ test('homepage trust bar and newsletter', () => {
     ['Secure Checkout', '<p>Encrypted payment</p>'],
   ]);
   assert.ok(blocksOf(trust).every((b) => !b.settings.image));
-  assert.equal(news.settings.color_scheme, 'scheme-1');
+  assert.equal(news.settings.color_scheme, 'scheme-2'); // one noir band with the trust bar and footer
   const nb = blocksOf(news);
   assert.deepEqual(nb.map((b) => b.type), ['heading', 'paragraph', 'email_form']);
   assert.equal(nb[0].settings.heading, 'Join the Court');

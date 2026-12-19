@@ -102,6 +102,12 @@ h5,
   color: var(--regnum-gold-light);
 }
 
+/* Gold headings on the noir newsletter band and the footer */
+.newsletter__wrapper.color-scheme-2 h2,
+.footer.color-scheme-2 .footer-block__heading {
+  color: var(--regnum-gold);
+}
+
 /* Finish swatches */
 .regnum-swatches {
   margin: 0 0 1.6rem;
