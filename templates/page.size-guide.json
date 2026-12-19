@@ -1,0 +1,115 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    },
+    "widths": {
+      "type": "regnum-width-tiles",
+      "blocks": {
+        "width_3mm": {
+          "type": "width",
+          "settings": {
+            "width_label": "3mm",
+            "name": "Subtle",
+            "fallback_image": "regnum-width-3mm.jpg"
+          }
+        },
+        "width_4mm": {
+          "type": "width",
+          "settings": {
+            "width_label": "4mm",
+            "name": "Classic",
+            "fallback_image": "regnum-width-4mm.jpg"
+          }
+        },
+        "width_5mm": {
+          "type": "width",
+          "settings": {
+            "width_label": "5mm",
+            "name": "Signature",
+            "fallback_image": "regnum-width-5mm.jpg"
+          }
+        },
+        "width_6mm": {
+          "type": "width",
+          "settings": {
+            "width_label": "6mm",
+            "name": "Statement",
+            "fallback_image": "regnum-width-6mm.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "width_3mm",
+        "width_4mm",
+        "width_5mm",
+        "width_6mm"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Choose Your Presence"
+      }
+    },
+    "length": {
+      "type": "regnum-length-guide",
+      "blocks": {
+        "length_16": {
+          "type": "length",
+          "settings": {
+            "inches": 16,
+            "label": "Choker"
+          }
+        },
+        "length_18": {
+          "type": "length",
+          "settings": {
+            "inches": 18,
+            "label": "Collar"
+          }
+        },
+        "length_20": {
+          "type": "length",
+          "settings": {
+            "inches": 20,
+            "label": "Collarbone"
+          }
+        },
+        "length_22": {
+          "type": "length",
+          "settings": {
+            "inches": 22,
+            "label": "Classic"
+          }
+        },
+        "length_24": {
+          "type": "length",
+          "settings": {
+            "inches": 24,
+            "label": "Upper chest"
+          }
+        }
+      },
+      "block_order": [
+        "length_16",
+        "length_18",
+        "length_20",
+        "length_22",
+        "length_24"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Find Your Length",
+        "note": "<p>Most men choose 20\" or 22\". Going wider? Go a little longer: 3mm sits well at 18\", 6mm at 24\".</p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "widths",
+    "length"
+  ]
+}

@@ -3,18 +3,26 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "vendor": {
+        "eyebrow": {
           "type": "text",
           "settings": {
-            "text": "{{ product.vendor }}",
+            "text": "Tennis Chain · 5A Cubic Zirconia",
             "text_style": "uppercase"
           }
         },
         "title": {
-          "type": "title"
+          "type": "title",
+          "settings": {}
         },
         "price": {
-          "type": "price"
+          "type": "price",
+          "settings": {
+            "show_savings": true
+          }
+        },
+        "finish_swatches": {
+          "type": "finish_swatches",
+          "settings": {}
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -23,35 +31,75 @@
             "swatch_shape": "circle"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
             "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_gift_card_recipient": false
           }
         },
         "description": {
-          "type": "description"
+          "type": "description",
+          "settings": {}
         },
-        "share": {
-          "type": "share",
+        "perks": {
+          "type": "icon-with-text",
           "settings": {
-            "share_label": "Share"
+            "layout": "horizontal",
+            "icon_1": "truck",
+            "heading_1": "Free US Shipping",
+            "icon_2": "check_mark",
+            "heading_2": "Quality Promise · Free replacement",
+            "icon_3": "box",
+            "heading_3": "Velvet Pouch Included"
+          }
+        },
+        "details": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Details",
+            "icon": "clipboard",
+            "content": "<ul><li>1-row tennis chain, 3mm to 6mm wide</li><li>5A cubic zirconia, prong-set</li><li>Double-locking fold-over clasp</li><li>Copper base with gold plating (Gold Plated) or silver-tone plating (Silver Tone)</li><li>Arrives in a velvet pouch</li></ul>"
+          }
+        },
+        "care": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Care",
+            "icon": "heart",
+            "content": "<p>Keep it dry: take it off before you shower, swim or train. Keep perfume and lotion away from the stones. Wipe with a soft, dry cloth and store it in its pouch.</p>"
+          }
+        },
+        "size_guide": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Size guide",
+            "icon": "ruler",
+            "content": "<p>Widths: 3mm Subtle · 4mm Classic · 5mm Signature · 6mm Statement. Lengths: 16\" choker to 24\" upper chest. Most men choose 20\" or 22\".</p><p>Sizes can't be exchanged, so check the <a href=\"/pages/size-guide\">full size guide</a> before you order.</p>"
+          }
+        },
+        "shipping_returns": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & returns",
+            "icon": "truck",
+            "content": "<p>Free shipping within the contiguous U.S. Delivered in 10–15 business days, with tracking.</p><p>Quality Promise: if your chain arrives damaged, defective or not what you ordered, email us within 30 days of delivery with a photo and we'll send a free replacement or a full refund. Nothing to send back.</p><p>We don't accept returns or exchanges for a change of mind or a size chosen by mistake.</p>"
           }
         }
       },
       "block_order": [
-        "vendor",
+        "eyebrow",
         "title",
         "price",
+        "finish_swatches",
         "variant_picker",
-        "quantity_selector",
         "buy_buttons",
         "description",
-        "share"
+        "perks",
+        "details",
+        "care",
+        "size_guide",
+        "shipping_returns"
       ],
       "settings": {
         "enable_sticky_info": true,
@@ -75,29 +123,10 @@
         "padding_top": 36,
         "padding_bottom": 0
       }
-    },
-    "related-products": {
-      "type": "related-products",
-      "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
-      }
     }
   },
   "order": [
     "main",
-    "disclosures",
-    "related-products"
+    "disclosures"
   ]
 }

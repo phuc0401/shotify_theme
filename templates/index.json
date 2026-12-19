@@ -1,75 +1,298 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
-          }
-        },
-        "button": {
-          "type": "buttons",
-          "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+    "hero": {
+      "type": "regnum-hero",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "color_scheme": "scheme-2",
+        "fallback_image": "regnum-hero.jpg",
+        "eyebrow": "The Tennis Chain",
+        "heading": "Wear Your Reign.",
+        "text": "Prong-set 5A cubic zirconia in gold plated and silver-tone finishes.",
+        "button_label_1": "Shop the collection",
+        "button_link_1": "/collections/all",
+        "button_label_2": "Find your size",
+        "button_link_2": "/pages/size-guide"
       }
     },
-    "featured_collection": {
+    "shop_by_finish": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
+        "title": "Shop by Finish",
+        "heading_size": "h1",
+        "description": "<p>Two finishes · four widths · five lengths</p>",
+        "show_description": true,
         "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "collection": "tennis-chains",
+        "products_to_show": 2,
+        "columns_desktop": 2,
         "full_width": false,
-        "show_view_all": true,
+        "show_view_all": false,
         "view_all_style": "solid",
         "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
         "quick_add": "none",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "widths": {
+      "type": "regnum-width-tiles",
+      "blocks": {
+        "width_3mm": {
+          "type": "width",
+          "settings": {
+            "width_label": "3mm",
+            "name": "Subtle",
+            "fallback_image": "regnum-width-3mm.jpg"
+          }
+        },
+        "width_4mm": {
+          "type": "width",
+          "settings": {
+            "width_label": "4mm",
+            "name": "Classic",
+            "fallback_image": "regnum-width-4mm.jpg"
+          }
+        },
+        "width_5mm": {
+          "type": "width",
+          "settings": {
+            "width_label": "5mm",
+            "name": "Signature",
+            "fallback_image": "regnum-width-5mm.jpg"
+          }
+        },
+        "width_6mm": {
+          "type": "width",
+          "settings": {
+            "width_label": "6mm",
+            "name": "Statement",
+            "fallback_image": "regnum-width-6mm.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "width_3mm",
+        "width_4mm",
+        "width_5mm",
+        "width_6mm"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Choose Your Presence"
+      }
+    },
+    "craft": {
+      "type": "regnum-craft",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "text": "5A cubic zirconia"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "text": "Prong-set stones"
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "text": "Double-locking fold-over clasp"
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "text": "Gold plated or silver-tone plated finish"
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "text": "Velvet pouch included"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4",
+        "feature_5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "fallback_image": "regnum-craft.jpg",
+        "eyebrow": "The Craft",
+        "heading": "Set to catch every light."
+      }
+    },
+    "length": {
+      "type": "regnum-length-guide",
+      "blocks": {
+        "length_16": {
+          "type": "length",
+          "settings": {
+            "inches": 16,
+            "label": "Choker"
+          }
+        },
+        "length_18": {
+          "type": "length",
+          "settings": {
+            "inches": 18,
+            "label": "Collar"
+          }
+        },
+        "length_20": {
+          "type": "length",
+          "settings": {
+            "inches": 20,
+            "label": "Collarbone"
+          }
+        },
+        "length_22": {
+          "type": "length",
+          "settings": {
+            "inches": 22,
+            "label": "Classic"
+          }
+        },
+        "length_24": {
+          "type": "length",
+          "settings": {
+            "inches": 24,
+            "label": "Upper chest"
+          }
+        }
+      },
+      "block_order": [
+        "length_16",
+        "length_18",
+        "length_20",
+        "length_22",
+        "length_24"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "Find Your Length",
+        "note": "<p>Most men choose 20\" or 22\". Going wider? Go a little longer: 3mm sits well at 18\", 6mm at 24\".</p>"
+      }
+    },
+    "trust": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "title": "Free US Shipping",
+            "text": "<p>Contiguous U.S., with tracking</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "title": "Quality Promise",
+            "text": "<p>Free replacement if it arrives damaged</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "title": "Velvet Pouch Included",
+            "text": "<p>Ready to gift</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "title": "Secure Checkout",
+            "text": "<p>Encrypted payment</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "column_alignment": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-2",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "swipe_on_mobile": false,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Join the Court",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Private offers and new arrivals, first.</p>"
+          }
+        },
+        "email_form": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading",
+        "paragraph",
+        "email_form"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 72,
+        "padding_bottom": 72
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "shop_by_finish",
+    "widths",
+    "craft",
+    "length",
+    "trust",
+    "newsletter"
   ]
 }
