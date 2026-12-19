@@ -301,7 +301,7 @@ h5,
 }
 
 .regnum-widths__media {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   background: var(--regnum-white);
 }

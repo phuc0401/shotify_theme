@@ -59,6 +59,11 @@ test('width tiles render name, label and fallback per block', async () => {
   assert.ok(!html.includes('placeholder'));
 });
 
+test('width tile fallback images are 2:1 strips', async () => {
+  const html = await renderFile('sections/regnum-width-tiles.liquid', sec({ heading: 'Choose Your Presence' }, widthBlocks()));
+  assert.match(html, /regnum-width-3mm\.jpg"[^>]*width="600"[^>]*height="300"/);
+});
+
 test('length guide draws one arc per length', async () => {
   const html = await renderFile('sections/regnum-length-guide.liquid', sec({ heading: 'Find Your Length' }, lengthBlocks([16, 18, 20, 22, 24])));
   assert.equal((html.match(/class="regnum-arc"/g) || []).length, 5);
