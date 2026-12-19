@@ -1,0 +1,81 @@
+<div class="regnum-widths color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width regnum-section">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="regnum-section__heading h2">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="regnum-section__sub">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+    <ul class="regnum-widths__grid" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign tile_alt = block.settings.width_label | append: ' tennis chain, ' | append: block.settings.name
+        -%}
+        <li class="regnum-widths__tile" {{ block.shopify_attributes }}>
+          <div class="regnum-widths__media">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 900
+                | image_tag:
+                  class: 'regnum-widths__img',
+                  widths: '300, 450, 600, 900',
+                  sizes: '(min-width: 990px) 25vw, 50vw',
+                  alt: tile_alt,
+                  loading: 'lazy'
+              }}
+            {%- elsif block.settings.fallback_image != blank -%}
+              <img
+                class="regnum-widths__img"
+                src="{{ block.settings.fallback_image | asset_url }}"
+                alt="{{ tile_alt | escape }}"
+                width="600"
+                height="600"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+          <p class="regnum-widths__label">{{ block.settings.width_label | escape }}</p>
+          <p class="regnum-widths__name">{{ block.settings.name | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "REGNUM width tiles",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose Your Presence" },
+    { "type": "text", "id": "subheading", "label": "Subheading" }
+  ],
+  "blocks": [
+    {
+      "type": "width",
+      "name": "Width",
+      "settings": [
+        { "type": "text", "id": "width_label", "label": "Width", "default": "4mm" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Classic" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback_image", "label": "Bundled image used when no image is picked" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "REGNUM width tiles",
+      "blocks": [
+        { "type": "width", "settings": { "width_label": "3mm", "name": "Subtle", "fallback_image": "regnum-width-3mm.jpg" } },
+        { "type": "width", "settings": { "width_label": "4mm", "name": "Classic", "fallback_image": "regnum-width-4mm.jpg" } },
+        { "type": "width", "settings": { "width_label": "5mm", "name": "Signature", "fallback_image": "regnum-width-5mm.jpg" } },
+        { "type": "width", "settings": { "width_label": "6mm", "name": "Statement", "fallback_image": "regnum-width-6mm.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

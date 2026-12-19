@@ -1,0 +1,84 @@
+{%- comment -%}
+  Neck diagram: each length block draws one arc. Geometry from the approved mockup,
+  where 18" is M92 62 Q130 100 168 62 and each extra 2" moves the ends 4 units out
+  and 6.67 down and the control point 25 down.
+{%- endcomment -%}
+<div class="regnum-length color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width regnum-section">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="regnum-section__heading h2">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="regnum-section__sub">{{ section.settings.subheading | escape }}</p>
+    {%- endif -%}
+    <div class="regnum-length__inner">
+      <div class="regnum-length__diagram">
+        <svg viewBox="0 0 260 260" role="img" aria-label="Where each chain length sits on the neck and chest" focusable="false">
+          <path class="regnum-length__body" d="M95 10 C95 60 90 70 60 85 L20 100 L20 260 L240 260 L240 100 L200 85 C170 70 165 60 165 10"/>
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign dx = block.settings.inches | minus: 18
+              assign xl = dx | times: -2 | plus: 92
+              assign xr = dx | times: 2 | plus: 168
+              assign ys = dx | times: 3.333 | plus: 62 | round: 1
+              assign yc = dx | times: 12.5 | plus: 100 | round: 1
+              assign yb = ys | plus: yc | divided_by: 2.0 | plus: 3 | round: 1
+            -%}
+            <path class="regnum-arc" data-length="{{ block.settings.inches }}" d="M{{ xl }} {{ ys }} Q130 {{ yc }} {{ xr }} {{ ys }}"/>
+            <text class="regnum-length__mark" x="196" y="{{ yb }}">{{ block.settings.inches }}"</text>
+          {%- endfor -%}
+        </svg>
+      </div>
+      <div class="regnum-length__info">
+        <ul class="regnum-length__tiles" role="list">
+          {%- for block in section.blocks -%}
+            <li class="regnum-length__tile" {{ block.shopify_attributes }}>
+              <span class="regnum-length__inches">{{ block.settings.inches }}"</span>
+              <span class="regnum-length__label">{{ block.settings.label | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.note != blank -%}
+          <div class="regnum-length__note rte">{{ section.settings.note }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "REGNUM length guide",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find Your Length" },
+    { "type": "text", "id": "subheading", "label": "Subheading" },
+    { "type": "richtext", "id": "note", "label": "Note" }
+  ],
+  "blocks": [
+    {
+      "type": "length",
+      "name": "Length",
+      "settings": [
+        { "type": "number", "id": "inches", "label": "Length in inches", "default": 20 },
+        { "type": "text", "id": "label", "label": "Where it sits", "default": "Collarbone" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "REGNUM length guide",
+      "blocks": [
+        { "type": "length", "settings": { "inches": 16, "label": "Choker" } },
+        { "type": "length", "settings": { "inches": 18, "label": "Collar" } },
+        { "type": "length", "settings": { "inches": 20, "label": "Collarbone" } },
+        { "type": "length", "settings": { "inches": 22, "label": "Classic" } },
+        { "type": "length", "settings": { "inches": 24, "label": "Upper chest" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
