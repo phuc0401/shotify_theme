@@ -205,7 +205,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          {%- render 'regnum-logo', variant: 'gold', logo_id: 'header' -%}
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -248,7 +248,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          {%- render 'regnum-logo', variant: 'gold', logo_id: 'header-2' -%}
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}

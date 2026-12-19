@@ -146,3 +146,16 @@ h5,
 .regnum-swatch.is-current:focus-visible {
   outline-color: rgb(var(--color-foreground));
 }
+
+/* Header logo (inline SVG fallback when no image logo is uploaded) */
+.header__heading-link .regnum-logo {
+  display: block;
+  height: 72px;
+  width: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .header__heading-link .regnum-logo {
+    height: 52px;
+  }
+}
