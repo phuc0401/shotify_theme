@@ -98,3 +98,35 @@ test('each section schema parses and has a preset', () => {
     assert.ok(schema.settings.some((s) => s.id === 'color_scheme'), `${name} color_scheme`);
   }
 });
+
+test('hero alt text describes the photo: four gold chains', async () => {
+  const html = await renderFile('sections/regnum-hero.liquid', sec({ image: null, fallback_image: 'regnum-hero.jpg' }));
+  const alt = html.match(/<img[^>]*alt="([^"]*)"/)[1];
+  assert.match(alt, /^Four gold plated cubic zirconia tennis chains/);
+  assert.ok(!/silver/i.test(alt), alt);
+});
+
+test('no broken image when the fallback field is cleared', async () => {
+  for (const name of ['regnum-hero', 'regnum-craft']) {
+    const html = await renderFile(`sections/${name}.liquid`, sec({ image: null, fallback_image: '', heading: 'H' }));
+    assert.ok(!html.includes('<img'), name);
+  }
+  const tiles = await renderFile(
+    'sections/regnum-width-tiles.liquid',
+    sec({ heading: 'H' }, [{ type: 'width', settings: { width_label: '7mm', name: 'New', image: null, fallback_image: '' } }]),
+  );
+  assert.ok(!tiles.includes('regnum-widths__media'), 'no empty image box for a width without an image');
+  assert.ok(tiles.includes('7mm'));
+});
+
+test('length guide spreads 16" to 24" from the neck base to the upper chest', async () => {
+  const html = await renderFile('sections/regnum-length-guide.liquid', sec({ heading: 'H' }, lengthBlocks([16, 24])));
+  // Lowest drawn point of "M x ys Q 130 yc x ys" is (ys + yc) / 2.
+  const bottom = (n) => {
+    const [, ys, yc] = html.match(new RegExp(`data-length="${n}" d="M[\\d.]+ ([\\d.]+) Q130 ([\\d.]+) `)).map(Number);
+    return (ys + yc) / 2;
+  };
+  assert.ok(bottom(16) >= 70, `16" sits at the base of the neck, got ${bottom(16)}`);
+  assert.ok(bottom(24) - bottom(16) >= 70, `spread ${bottom(24) - bottom(16)}`);
+  assert.ok(bottom(24) <= 160, `24" stays on the upper chest, got ${bottom(24)}`);
+});

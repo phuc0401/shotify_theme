@@ -6,7 +6,7 @@
   --regnum-ink: #141414;
   --regnum-gold: #c9a13f;
   --regnum-gold-light: #d9b44a;
-  --regnum-gold-muted: #8a7a52;
+  --regnum-gold-muted: #786a47; /* small text: 4.8:1 on ivory, 5.3:1 on white */
   --regnum-sale: #a8341f;
   --regnum-white: #ffffff;
   --regnum-gold-gradient: linear-gradient(180deg, #f7e7a9 0%, #d9b44a 35%, #a97e22 70%, #e9cb72 100%);
@@ -95,6 +95,11 @@ h5,
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--regnum-gold-muted);
+}
+
+/* Selected pill is ink-filled: the muted gold would fall to 3.5:1 there */
+.product-form__input--pill input[type='radio']:checked + label .regnum-width-name {
+  color: var(--regnum-gold-light);
 }
 
 /* Finish swatches */

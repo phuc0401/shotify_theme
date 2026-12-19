@@ -12,6 +12,7 @@
           assign tile_alt = block.settings.width_label | append: ' tennis chain, ' | append: block.settings.name
         -%}
         <li class="regnum-widths__tile" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank or block.settings.fallback_image != blank -%}
           <div class="regnum-widths__media">
             {%- if block.settings.image != blank -%}
               {{
@@ -35,6 +36,7 @@
               >
             {%- endif -%}
           </div>
+          {%- endif -%}
           <p class="regnum-widths__label">{{ block.settings.width_label | escape }}</p>
           <p class="regnum-widths__name">{{ block.settings.name | escape }}</p>
         </li>

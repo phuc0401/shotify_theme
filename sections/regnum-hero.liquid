@@ -1,5 +1,5 @@
 {%- liquid
-  assign hero_alt = section.settings.image.alt | default: 'Gold plated and silver-tone cubic zirconia tennis chains worn over a black T-shirt'
+  assign hero_alt = section.settings.image.alt | default: 'Four gold plated cubic zirconia tennis chains in different widths, worn over a black T-shirt'
 -%}
 <div class="regnum-hero color-{{ section.settings.color_scheme }} gradient">
   <div class="regnum-hero__inner">
@@ -16,7 +16,7 @@
             loading: 'eager',
             fetchpriority: 'high'
         }}
-      {%- else -%}
+      {%- elsif section.settings.fallback_image != blank -%}
         <img
           class="regnum-hero__img"
           src="{{ section.settings.fallback_image | asset_url }}"

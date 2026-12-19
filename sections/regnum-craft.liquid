@@ -15,7 +15,7 @@
             alt: craft_alt,
             loading: 'lazy'
         }}
-      {%- else -%}
+      {%- elsif section.settings.fallback_image != blank -%}
         <img
           class="regnum-craft__img"
           src="{{ section.settings.fallback_image | asset_url }}"

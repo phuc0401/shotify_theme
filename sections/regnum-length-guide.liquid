@@ -1,7 +1,8 @@
 {%- comment -%}
-  Neck diagram: each length block draws one arc. Geometry from the approved mockup,
-  where 18" is M92 62 Q130 100 168 62 and each extra 2" moves the ends 4 units out
-  and 6.67 down and the control point 25 down.
+  Neck diagram: each length block draws one arc "M xl ys Q130 yc xr ys", whose lowest
+  point is (ys + yc) / 2. Ends follow the approved mockup (18" ends at 92/168, 62; each
+  extra 2" moves them 4 units out and 6.67 down). The lowest point is 92 at 18" and drops
+  19 units per 2", so 16" sits at the base of the neck (73) and 24" on the upper chest (149).
 {%- endcomment -%}
 <div class="regnum-length color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width regnum-section">
@@ -21,7 +22,7 @@
               assign xl = dx | times: -2 | plus: 92
               assign xr = dx | times: 2 | plus: 168
               assign ys = dx | times: 3.333 | plus: 62 | round: 1
-              assign yc = dx | times: 12.5 | plus: 100 | round: 1
+              assign yc = dx | times: 15.667 | plus: 122 | round: 1
               assign yb = ys | plus: yc | divided_by: 2.0 | plus: 3 | round: 1
             -%}
             <path class="regnum-arc" data-length="{{ block.settings.inches }}" d="M{{ xl }} {{ ys }} Q130 {{ yc }} {{ xr }} {{ ys }}"/>

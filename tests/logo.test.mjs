@@ -47,3 +47,8 @@ test('header renders the logo without its tagline', () => {
   const h = read('sections/header.liquid');
   assert.equal((h.match(/render 'regnum-logo', variant: 'gold', tagline: false/g) || []).length, 2);
 });
+
+test('logo snippet names no private folder', () => {
+  const s = read('snippets/regnum-logo.liquid');
+  assert.ok(!/REGNUM_docs|scripts\//.test(s));
+});

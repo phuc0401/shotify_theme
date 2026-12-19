@@ -167,7 +167,6 @@ test('footer group', () => {
   const f = readJson('sections/footer-group.json').sections.footer;
   assert.equal(f.settings.color_scheme, 'scheme-2');
   assert.equal(f.settings.newsletter_enable, false);
-  assert.equal(f.settings.show_policy, true);
   assert.deepEqual(blocksOf(f).map((b) => [b.type, b.settings.heading, b.settings.subtext ?? b.settings.menu]), [
     ['text', 'REGNUM', '<p>Fine tennis chains. Designed for those who reign.</p>'],
     ['link_list', 'Shop', 'footer-shop'],
@@ -182,4 +181,8 @@ test('size guide page', () => {
   assert.deepEqual(s.map((x) => x.type), ['main-page', 'regnum-width-tiles', 'regnum-length-guide']);
   assertWidthTiles(s[1]);
   assertLengthGuide(s[2]);
+});
+
+test('footer lists the policies once, in the Legal menu', () => {
+  assert.equal(readJson('sections/footer-group.json').sections.footer.settings.show_policy, false);
 });

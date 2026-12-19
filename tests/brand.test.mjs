@@ -46,3 +46,33 @@ test('theme.liquid renders regnum-head after base.css', () => {
   assert.ok(at > 0, 'regnum-head not rendered');
   assert.ok(at > t.indexOf("'base.css' | asset_url"));
 });
+
+const lum = (hex) => {
+  const c = hex.replace('#', '').match(/../g).map((h) => parseInt(h, 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const token = (name) => read('assets/regnum.css').match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'))[1];
+
+test('small muted-gold text meets WCAG AA on ivory and white', () => {
+  for (const bg of ['#F7F3EA', '#FFFFFF']) assert.ok(contrast(token('regnum-gold-muted'), bg) >= 4.5, bg);
+});
+
+test('width name on a selected pill switches to light gold', () => {
+  const css = read('assets/regnum.css');
+  assert.match(css, /input\[type='radio'\]:checked \+ label \.regnum-width-name\s*\{\s*color: var\(--regnum-gold-light\)/);
+  assert.ok(contrast(token('regnum-gold-light'), '#141414') >= 4.5);
+});
+
+test('theme font settings are system fonts, so no unused font is downloaded', () => {
+  const p = presetDawn();
+  for (const k of ['type_header_font', 'type_body_font']) assert.equal(p[k], 'sans-serif_n4', k);
+});
+
+test('prices show without the currency code', () => {
+  assert.equal(presetDawn().currency_code_enabled, false);
+});
