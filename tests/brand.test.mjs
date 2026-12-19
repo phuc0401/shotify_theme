@@ -70,7 +70,12 @@ test('width name on a selected pill switches to light gold', () => {
 
 test('theme font settings are system fonts, so no unused font is downloaded', () => {
   const p = presetDawn();
-  for (const k of ['type_header_font', 'type_body_font']) assert.equal(p[k], 'sans-serif_n4', k);
+  // Shopify's system sans handle uses underscores; an unknown handle makes Shopify reject
+  // the whole settings_data.json (no color schemes at all).
+  for (const k of ['type_header_font', 'type_body_font']) {
+    assert.equal(p[k], 'sans_serif_n4', k);
+    assert.match(p[k], /^[a-z0-9]+(_[a-z0-9]+)*_[nib][1-9]$/, k);
+  }
 });
 
 test('prices show without the currency code', () => {
