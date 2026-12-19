@@ -1,0 +1,11 @@
+{
+  "name": "regnum-theme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "liquidjs": "10.31.0"
+  }
+}

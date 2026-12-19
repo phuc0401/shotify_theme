@@ -1,0 +1,82 @@
+// Minimal Shopify-flavoured Liquid renderer for unit tests of regnum-* snippets and sections.
+import { Liquid } from 'liquidjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = fileURLToPath(new URL('../..', import.meta.url));
+
+const engine = new Liquid({
+  root: [join(ROOT, 'snippets'), join(ROOT, 'sections')],
+  extname: '.liquid',
+  strictFilters: true,
+});
+
+const kw = (args) => Object.fromEntries(args.filter(Array.isArray));
+
+engine.registerFilter('money', (cents) => `$${(Number(cents) / 100).toFixed(2)}`);
+engine.registerFilter('t', (key) => key);
+engine.registerFilter('asset_url', (name) => `/assets/${name}`);
+engine.registerFilter('image_url', (img, ...args) => {
+  const { width } = kw(args);
+  const src = typeof img === 'string' ? img : img?.src;
+  return width ? `${src}?width=${width}` : src;
+});
+engine.registerFilter('image_tag', (url, ...args) => {
+  const o = kw(args);
+  const attrs = ['alt', 'class', 'width', 'height', 'loading', 'sizes']
+    .filter((k) => o[k] !== undefined)
+    .map((k) => ` ${k}="${o[k]}"`)
+    .join('');
+  return `<img src="${url}"${attrs}>`;
+});
+engine.registerFilter('stylesheet_tag', (url) => `<link rel="stylesheet" href="${url}" media="all">`);
+
+// Tags whose content renders nothing in tests: skip tokens up to the matching end tag.
+function skipTag(name) {
+  return {
+    parse(tagToken, remainTokens) {
+      let token = remainTokens.shift();
+      while (token && token.name !== `end${name}`) token = remainTokens.shift();
+      if (!token) throw new Error(`tag ${tagToken.getText()} not closed`);
+    },
+    render() {
+      return '';
+    },
+  };
+}
+engine.registerTag('schema', skipTag('schema'));
+engine.registerTag('javascript', skipTag('javascript'));
+engine.registerTag('doc', skipTag('doc'));
+
+// Shopify's {% style %} renders its Liquid content inside a <style> element.
+engine.registerTag('style', {
+  parse(tagToken, remainTokens) {
+    this.tpls = [];
+    const stream = this.liquid.parser
+      .parseStream(remainTokens)
+      .on('tag:endstyle', () => stream.stop())
+      .on('template', (tpl) => this.tpls.push(tpl))
+      .on('end', () => {
+        throw new Error(`tag ${tagToken.getText()} not closed`);
+      });
+    stream.start();
+  },
+  *render(ctx, emitter) {
+    emitter.write('<style>');
+    yield this.liquid.renderer.renderTemplates(this.tpls, ctx, emitter);
+    emitter.write('</style>');
+  },
+});
+
+export function renderString(src, context = {}) {
+  return engine.parseAndRender(src, context);
+}
+
+export function renderFile(relPath, context = {}) {
+  return renderString(readFileSync(join(ROOT, relPath), 'utf8'), context);
+}
+
+export function read(relPath) {
+  return readFileSync(join(ROOT, relPath), 'utf8');
+}
