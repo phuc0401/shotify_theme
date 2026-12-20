@@ -1,0 +1,14 @@
+{%- comment -%}
+  One footer link. Renders nothing until its target exists.
+  Accepts: label (string), url (string or blank), path (current request path)
+{%- endcomment -%}
+{%- if url != blank -%}
+  <li>
+    <a
+      href="{{ url }}"
+      class="link link--text list-menu__item list-menu__item--link{% if url == path %} list-menu__item--active{% endif %}"
+    >
+      {{- label -}}
+    </a>
+  </li>
+{%- endif -%}

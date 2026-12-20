@@ -87,7 +87,7 @@
                       {{ block.settings.subtext }}
                     </div>
                   {%- when 'link_list' -%}
-                    {%- if block.settings.menu != blank -%}
+                    {%- if block.settings.menu.links.size > 0 -%}
                       <ul class="footer-block__details-content list-unstyled">
                         {%- for link in block.settings.menu.links -%}
                           <li>
@@ -100,6 +100,8 @@
                           </li>
                         {%- endfor -%}
                       </ul>
+                    {%- elsif block.settings.fallback_links != blank and block.settings.fallback_links != 'none' -%}
+                      {%- render 'regnum-footer-links', set: block.settings.fallback_links -%}
                     {%- endif -%}
                   {%- when 'brand_information' -%}
                     <div class="footer-block__brand-info">
@@ -343,6 +345,19 @@
           "id": "menu",
           "default": "footer",
           "label": "t:sections.footer.blocks.link_list.settings.menu.label"
+        },
+        {
+          "type": "select",
+          "id": "fallback_links",
+          "label": "Links shown while the menu is empty",
+          "info": "Each link appears once its page, collection or policy exists. A menu with links replaces them.",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "shop", "label": "Shop" },
+            { "value": "help", "label": "Help" },
+            { "value": "legal", "label": "Legal" }
+          ],
+          "default": "none"
         }
       ]
     },

@@ -1,0 +1,34 @@
+{%- comment -%}
+  Footer links shown while a footer menu has no links, so a column is never left empty.
+  Each link appears only once its collection, page or policy exists in the store.
+  A menu set on the block in the theme editor replaces these links.
+  Accepts: set ('shop', 'help' or 'legal')
+{%- endcomment -%}
+{%- liquid
+  assign path = request.path
+  assign track_url = ''
+  if shop.customer_accounts_enabled
+    assign track_url = routes.account_url
+  endif
+-%}
+<ul class="footer-block__details-content list-unstyled">
+  {%- case set -%}
+    {%- when 'shop' -%}
+      {%- render 'regnum-footer-link', label: 'All Chains', url: routes.all_products_collection_url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Gold Plated', url: collections['gold-plated'].url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Silver Tone', url: collections['silver-tone'].url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Size Guide', url: pages['size-guide'].url, path: path -%}
+    {%- when 'help' -%}
+      {%- render 'regnum-footer-link', label: 'Contact Us', url: pages['contact'].url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Shipping & Returns', url: pages['shipping-returns'].url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Track Your Order', url: track_url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'FAQ', url: pages['faq'].url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Jewelry Care', url: pages['jewelry-care'].url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Our Story', url: pages['our-story'].url, path: path -%}
+    {%- when 'legal' -%}
+      {%- render 'regnum-footer-link', label: 'Privacy Policy', url: shop.privacy_policy.url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Terms of Service', url: shop.terms_of_service.url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Refund Policy', url: shop.refund_policy.url, path: path -%}
+      {%- render 'regnum-footer-link', label: 'Shipping Policy', url: shop.shipping_policy.url, path: path -%}
+  {%- endcase -%}
+</ul>

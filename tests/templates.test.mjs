@@ -188,6 +188,11 @@ test('size guide page', () => {
   assertLengthGuide(s[2]);
 });
 
+test('footer columns fill themselves until their menus exist', () => {
+  const f = readJson('sections/footer-group.json').sections.footer;
+  assert.deepEqual(blocksOf(f).filter((b) => b.type === 'link_list').map((b) => b.settings.fallback_links), ['shop', 'help', 'legal']);
+});
+
 test('footer lists the policies once, in the Legal menu', () => {
   assert.equal(readJson('sections/footer-group.json').sections.footer.settings.show_policy, false);
 });

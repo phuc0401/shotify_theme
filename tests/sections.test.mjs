@@ -258,3 +258,43 @@ test('specs render no empty table when no row is complete', async () => {
   assert.ok(!html.includes('regnum-specs__list'));
   assert.ok(html.includes('The Specs'));
 });
+
+// ---------- Footer links shown while a footer menu is empty ----------
+const FOOTER_LINKS = 'snippets/regnum-footer-links.liquid';
+const footerLinks = async (set, ctx = {}) => {
+  const html = await renderFile(FOOTER_LINKS, { set, request: { path: '/' }, routes: { all_products_collection_url: '/collections/all', account_url: '/account' }, ...ctx });
+  return [...html.matchAll(/<a[^>]*href="([^"]*)"[^>]*>\s*([^<]*?)\s*<\/a>/g)].map((m) => [m[2], m[1]]);
+};
+
+test('footer Shop links: only collections and pages that exist', async () => {
+  assert.deepEqual(
+    await footerLinks('shop', { collections: { 'gold-plated': { url: '/collections/gold-plated' } }, pages: { 'size-guide': { url: '/pages/size-guide' } } }),
+    [['All Chains', '/collections/all'], ['Gold Plated', '/collections/gold-plated'], ['Size Guide', '/pages/size-guide']],
+  );
+});
+
+test('footer Help links: English labels, order tracking only with customer accounts', async () => {
+  const pages = { contact: { url: '/pages/contact', title: 'Liên hệ' }, faq: { url: '/pages/faq' }, 'jewelry-care': { url: '/pages/jewelry-care' } };
+  assert.deepEqual(await footerLinks('help', { pages, shop: { customer_accounts_enabled: true } }), [
+    ['Contact Us', '/pages/contact'], ['Track Your Order', '/account'], ['FAQ', '/pages/faq'], ['Jewelry Care', '/pages/jewelry-care'],
+  ]);
+  const noAccounts = await footerLinks('help', { pages, shop: { customer_accounts_enabled: false } });
+  assert.ok(!noAccounts.some(([label]) => label === 'Track Your Order'));
+});
+
+test('footer Legal links: only policies that are filled in', async () => {
+  assert.deepEqual(
+    await footerLinks('legal', { shop: { privacy_policy: { url: '/policies/privacy-policy' }, refund_policy: { url: '/policies/refund-policy' } } }),
+    [['Privacy Policy', '/policies/privacy-policy'], ['Refund Policy', '/policies/refund-policy']],
+  );
+});
+
+test('footer links never claim bestsellers or new arrivals', () => {
+  assert.ok(!/bestseller|best seller|new arrival/i.test(read(FOOTER_LINKS)));
+});
+
+test('footer falls back to these links only while the menu has no links', () => {
+  const src = read('sections/footer.liquid');
+  assert.match(src, /block\.settings\.menu\.links\.size > 0/);
+  assert.match(src, /render 'regnum-footer-links', set: block\.settings\.fallback_links/);
+});

@@ -16,21 +16,24 @@
           "type": "link_list",
           "settings": {
             "heading": "Shop",
-            "menu": "footer-shop"
+            "menu": "footer-shop",
+            "fallback_links": "shop"
           }
         },
         "help": {
           "type": "link_list",
           "settings": {
             "heading": "Help",
-            "menu": "footer-help"
+            "menu": "footer-help",
+            "fallback_links": "help"
           }
         },
         "legal": {
           "type": "link_list",
           "settings": {
             "heading": "Legal",
-            "menu": "footer-legal"
+            "menu": "footer-legal",
+            "fallback_links": "legal"
           }
         }
       },
