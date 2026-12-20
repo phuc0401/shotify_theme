@@ -296,5 +296,18 @@ test('footer links never claim bestsellers or new arrivals', () => {
 test('footer falls back to these links only while the menu has no links', () => {
   const src = read('sections/footer.liquid');
   assert.match(src, /block\.settings\.menu\.links\.size > 0/);
-  assert.match(src, /render 'regnum-footer-links', set: block\.settings\.fallback_links/);
+  assert.match(src, /render 'regnum-footer-links', set: block\.settings\.fallback_links, heading: block\.settings\.heading/);
+});
+
+test('footer column picks its links from its heading when the setting is missing', async () => {
+  const schema = JSON.parse(read('sections/footer.liquid').split('{% schema %}')[1].split('{% endschema %}')[0]);
+  const setting = schema.blocks.find((b) => b.type === 'link_list').settings.find((x) => x.id === 'fallback_links');
+  assert.equal(setting.default, 'auto');
+  const labels = async (set, heading) => (await footerLinks(set, { heading })).map(([l]) => l);
+  assert.deepEqual(await labels('auto', 'Shop'), ['All Chains']);
+  assert.deepEqual(await labels('auto', '<p> Legal </p>'), []);
+  assert.deepEqual(await labels('auto', 'Help'), []);
+  assert.ok((await renderFile(FOOTER_LINKS, { set: 'auto', heading: 'Shop', routes: { all_products_collection_url: '/collections/all' } })).includes('All Chains'));
+  assert.ok(!(await renderFile(FOOTER_LINKS, { set: 'auto', heading: 'Follow us', routes: { all_products_collection_url: '/collections/all' } })).includes('<ul'));
+  assert.ok(!(await renderFile(FOOTER_LINKS, { set: 'none', heading: 'Shop', routes: { all_products_collection_url: '/collections/all' } })).includes('<ul'));
 });

@@ -2,17 +2,24 @@
   Footer links shown while a footer menu has no links, so a column is never left empty.
   Each link appears only once its collection, page or policy exists in the store.
   A menu set on the block in the theme editor replaces these links.
-  Accepts: set ('shop', 'help' or 'legal')
+  Accepts: set ('shop', 'help', 'legal', 'auto' or 'none'), heading (the column heading).
+  'auto' picks the set from the heading, so a column titled Shop, Help or Legal fills itself
+  even when its saved settings predate the fallback_links setting.
 {%- endcomment -%}
 {%- liquid
+  assign column = set
+  if column == blank or column == 'auto'
+    assign column = heading | strip_html | strip | downcase
+  endif
   assign path = request.path
   assign track_url = ''
   if shop.customer_accounts_enabled
     assign track_url = routes.account_url
   endif
 -%}
+{%- if column == 'shop' or column == 'help' or column == 'legal' -%}
 <ul class="footer-block__details-content list-unstyled">
-  {%- case set -%}
+  {%- case column -%}
     {%- when 'shop' -%}
       {%- render 'regnum-footer-link', label: 'All Chains', url: routes.all_products_collection_url, path: path -%}
       {%- render 'regnum-footer-link', label: 'Gold Plated', url: collections['gold-plated'].url, path: path -%}
@@ -32,3 +39,4 @@
       {%- render 'regnum-footer-link', label: 'Shipping Policy', url: shop.shipping_policy.url, path: path -%}
   {%- endcase -%}
 </ul>
+{%- endif -%}

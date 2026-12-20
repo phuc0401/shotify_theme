@@ -100,8 +100,8 @@
                           </li>
                         {%- endfor -%}
                       </ul>
-                    {%- elsif block.settings.fallback_links != blank and block.settings.fallback_links != 'none' -%}
-                      {%- render 'regnum-footer-links', set: block.settings.fallback_links -%}
+                    {%- elsif block.settings.fallback_links != 'none' -%}
+                      {%- render 'regnum-footer-links', set: block.settings.fallback_links, heading: block.settings.heading -%}
                     {%- endif -%}
                   {%- when 'brand_information' -%}
                     <div class="footer-block__brand-info">
@@ -352,12 +352,13 @@
           "label": "Links shown while the menu is empty",
           "info": "Each link appears once its page, collection or policy exists. A menu with links replaces them.",
           "options": [
+            { "value": "auto", "label": "From the column heading" },
             { "value": "none", "label": "None" },
             { "value": "shop", "label": "Shop" },
             { "value": "help", "label": "Help" },
             { "value": "legal", "label": "Legal" }
           ],
-          "default": "none"
+          "default": "auto"
         }
       ]
     },
