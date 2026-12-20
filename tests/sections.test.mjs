@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderFile, read } from './helpers/liquid.mjs';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { renderFile, read, ROOT } from './helpers/liquid.mjs';
 
 const sec = (settings, blocks = []) => ({
   section: {
@@ -206,6 +208,36 @@ test('image grid schema: three ratios, 3 or 4 columns, one item block', () => {
   assert.deepEqual(sc.blocks[0].settings.map((s) => s.id), ['image', 'fallback_image', 'alt', 'title', 'subtitle', 'text']);
 });
 
+const picked = (alt) => ({ src: 'https://cdn/p.jpg', alt, width: 1000, height: 1000 });
+
+test('image grid: a picked image never inherits the bundled photo\'s description', async () => {
+  const html = await renderFile(GRID, sec({ image_ratio: 'square', heading: 'H' }, [
+    { type: 'item', settings: { image: picked('Engraved clasp'), fallback_image: 'a.jpg', alt: 'Bundled photo description', title: 'T1' } },
+    { type: 'item', settings: { image: picked(''), fallback_image: 'b.jpg', alt: 'Bundled photo description', title: 'T2' } },
+  ]));
+  const alts = [...html.matchAll(/<img[^>]*alt="([^"]*)"/g)].map((m) => m[1]);
+  assert.deepEqual(alts, ['Engraved clasp', 'T2']);
+});
+
+test('image grid sizes match the CSS columns', async () => {
+  const item = [{ type: 'item', settings: { image: picked('p'), fallback_image: '', alt: '', title: 'T' } }];
+  const three = await renderFile(GRID, sec({ columns_desktop: '3' }, item));
+  assert.match(three, /sizes="\(min-width: 750px\) 33vw, 100vw"/);
+  const four = await renderFile(GRID, sec({ columns_desktop: '4' }, item));
+  assert.match(four, /sizes="\(min-width: 990px\) 25vw, 50vw"/);
+});
+
+test('image grid preset shows bundled photos, so a new section is never an empty grid', () => {
+  const p = JSON.parse(read(GRID).split('{% schema %}')[1].split('{% endschema %}')[0]).presets[0];
+  assert.equal(p.settings?.image_ratio, 'portrait');
+  assert.ok(p.blocks.length >= 1);
+  for (const b of p.blocks) {
+    const f = b.settings?.fallback_image;
+    assert.ok(f && existsSync(join(ROOT, 'assets', f)), `preset photo ${f}`);
+    assert.ok(b.settings.alt?.trim().length > 10, `preset alt for ${f}`);
+  }
+});
+
 // ---------- regnum-specs ----------
 test('specs render label and value rows and skip incomplete rows', async () => {
   const html = await renderFile('sections/regnum-specs.liquid', sec({ eyebrow: 'Specifications', heading: 'The Specs', text: 'Everything in one place.' }, [
@@ -217,4 +249,12 @@ test('specs render label and value rows and skip incomplete rows', async () => {
   assert.match(html, /<dt[^>]*>Stones<\/dt>\s*<dd[^>]*>5A cubic zirconia, prong-set<\/dd>/);
   assert.ok(!html.includes('Orphan value'));
   for (const s of ['Specifications', 'The Specs', 'Everything in one place.', 'color-scheme-2']) assert.ok(html.includes(s), s);
+});
+
+test('specs render no empty table when no row is complete', async () => {
+  const html = await renderFile('sections/regnum-specs.liquid', sec({ heading: 'The Specs' }, [
+    { type: 'row', settings: { label: 'Clasp', value: '' } },
+  ]));
+  assert.ok(!html.includes('regnum-specs__list'));
+  assert.ok(html.includes('The Specs'));
 });

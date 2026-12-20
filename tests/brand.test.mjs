@@ -90,3 +90,44 @@ test('newsletter and footer headings are gold on noir', () => {
   }
   assert.ok(contrast(token('regnum-gold'), '#0B0B0B') >= 4.5);
 });
+
+// ---------- CSS rules by selector ----------
+const cssRules = (css) =>
+  [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, sel, body]) => ({
+    sels: sel.split(',').map((s) => s.trim().replace(/\s+/g, ' ')),
+    decls: Object.fromEntries(
+      body.split(';').map((d) => [d.slice(0, d.indexOf(':')).trim(), d.slice(d.indexOf(':') + 1).trim()]).filter(([k, v]) => k && v),
+    ),
+  }));
+const declsFor = (css, sel) => Object.assign({}, ...cssRules(css).filter((r) => r.sels.includes(sel)).map((r) => r.decls));
+
+test('FAQ caption looks like the other section eyebrows', () => {
+  const css = read('assets/regnum.css');
+  const eyebrow = declsFor(css, '.regnum-eyebrow');
+  const caption = declsFor(css, '.collapsible-content .caption-with-letter-spacing');
+  for (const k of ['font-family', 'font-size', 'font-weight', 'letter-spacing', 'text-transform', 'color']) {
+    assert.equal(caption[k], eyebrow[k], k);
+  }
+  assert.equal(
+    declsFor(css, '.color-scheme-2 .collapsible-content .caption-with-letter-spacing').color,
+    declsFor(css, '.color-scheme-2 .regnum-eyebrow').color,
+  );
+});
+
+test('small gold labels stay readable on every color scheme', () => {
+  const css = read('assets/regnum.css');
+  const schemes = presetDawn().color_schemes;
+  const resolve = (v, scheme) => {
+    const m = v.match(/^var\(--([a-z0-9-]+)\)$/);
+    if (m) return token(m[1]);
+    if (/^rgba?\(var\(--color-foreground\)\)$/.test(v)) return schemes[scheme].settings.text;
+    throw new Error(`unresolved color ${v}`);
+  };
+  for (const scheme of ['scheme-1', 'scheme-2', 'scheme-3', 'scheme-4', 'scheme-5']) {
+    const bg = schemes[scheme].settings.background;
+    for (const sel of ['.regnum-eyebrow', '.regnum-grid__subtitle', '.regnum-grid__title', '.collapsible-content .caption-with-letter-spacing']) {
+      const color = resolve(declsFor(css, `.color-${scheme} ${sel}`).color ?? declsFor(css, sel).color ?? 'none', scheme);
+      assert.ok(contrast(color, bg) >= 4.5, `${sel} on ${scheme}: ${color} on ${bg} = ${contrast(color, bg).toFixed(2)}`);
+    }
+  }
+});

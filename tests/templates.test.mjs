@@ -218,7 +218,7 @@ test('homepage: every size, worn', () => {
   assert.equal(s.type, 'regnum-image-grid');
   assert.deepEqual(
     [s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio, s.settings.link_label, s.settings.link_url],
-    ['scheme-1', 'Sizing', 'Every Size, Worn', 'Four widths, four lengths, on the neck.', '4', 'wide', 'Read the Size Guide', '/pages/size-guide'],
+    ['scheme-1', 'Sizing', 'Every Size, Worn', 'Each width shown at one length. All four come in 16" to 24".', '4', 'wide', 'Read the Size Guide', '/pages/size-guide'],
   );
   assert.deepEqual(
     blocksOf(s).map((b) => [b.type, b.settings.title, b.settings.subtitle, b.settings.fallback_image]),
@@ -253,7 +253,7 @@ test('homepage: worn your way', () => {
   assert.equal(s.type, 'regnum-image-grid');
   assert.deepEqual(
     [s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio],
-    ['scheme-1', 'Styled', 'Worn Your Way', 'Wear one alone, or layer two widths.', '4', 'portrait'],
+    ['scheme-1', 'Styled', 'Worn Your Way', 'Layer two or three, in one finish or both.', '4', 'portrait'],
   );
   const items = blocksOf(s);
   assert.deepEqual(items.map((b) => b.settings.fallback_image), ['regnum-worn-1.jpg', 'regnum-worn-2.jpg', 'regnum-worn-3.jpg', 'regnum-worn-4.jpg']);

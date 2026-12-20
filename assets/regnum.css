@@ -30,7 +30,8 @@ h5,
   letter-spacing: var(--regnum-tracking-heading);
 }
 
-.regnum-eyebrow {
+.regnum-eyebrow,
+.collapsible-content .caption-with-letter-spacing {
   display: block;
   margin: 0 0 1rem;
   font-family: var(--font-body-family);
@@ -42,7 +43,9 @@ h5,
 }
 
 .color-scheme-2 .regnum-eyebrow,
-.color-scheme-5 .regnum-eyebrow {
+.color-scheme-5 .regnum-eyebrow,
+.color-scheme-2 .collapsible-content .caption-with-letter-spacing,
+.color-scheme-5 .collapsible-content .caption-with-letter-spacing {
   color: var(--regnum-gold);
 }
 
@@ -587,8 +590,16 @@ h5,
   color: var(--regnum-gold-muted);
 }
 
-.color-scheme-2 .regnum-grid__subtitle {
+.color-scheme-2 .regnum-grid__subtitle,
+.color-scheme-5 .regnum-grid__subtitle {
   color: var(--regnum-gold);
+}
+
+/* Gold labels disappear on the gold scheme: use its own dark text there. */
+.color-scheme-3 .regnum-eyebrow,
+.color-scheme-3 .regnum-grid__subtitle,
+.color-scheme-3 .collapsible-content .caption-with-letter-spacing {
+  color: rgb(var(--color-foreground));
 }
 
 .regnum-grid__text {

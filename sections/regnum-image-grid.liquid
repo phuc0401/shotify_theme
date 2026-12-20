@@ -15,7 +15,7 @@
 
   assign cols = section.settings.columns_desktop | default: '4'
   if cols == '3'
-    assign grid_sizes = '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw'
+    assign grid_sizes = '(min-width: 750px) 33vw, 100vw'
   else
     assign cols = '4'
     assign grid_sizes = '(min-width: 990px) 25vw, 50vw'
@@ -35,9 +35,10 @@
     <ul class="regnum-grid__list regnum-grid__list--{{ cols }}" role="list">
       {%- for block in section.blocks -%}
         {%- liquid
-          assign item_alt = block.settings.alt
-          if item_alt == blank
+          if block.settings.image != blank
             assign item_alt = block.settings.image.alt
+          else
+            assign item_alt = block.settings.alt
           endif
           if item_alt == blank
             assign item_alt = block.settings.title
@@ -135,7 +136,12 @@
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "text", "id": "fallback_image", "label": "Bundled image used when no image is picked" },
-        { "type": "text", "id": "alt", "label": "Image description (alt text)" },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Bundled image description (alt text)",
+          "info": "A picked image uses its own alt text instead. Set it in Content > Files."
+        },
         { "type": "text", "id": "title", "label": "Title" },
         { "type": "text", "id": "subtitle", "label": "Subtitle" },
         { "type": "textarea", "id": "text", "label": "Text" }
@@ -145,7 +151,37 @@
   "presets": [
     {
       "name": "REGNUM image grid",
-      "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" }]
+      "settings": { "image_ratio": "portrait" },
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "fallback_image": "regnum-worn-1.jpg",
+            "alt": "Three silver tone tennis chains layered over a black T-shirt"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "fallback_image": "regnum-worn-2.jpg",
+            "alt": "Silver tone tennis chains layered, close up on the neck"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "fallback_image": "regnum-worn-3.jpg",
+            "alt": "Three silver tone tennis chains layered on bare skin"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "fallback_image": "regnum-worn-4.jpg",
+            "alt": "Gold plated and silver tone tennis chains worn together over a navy T-shirt"
+          }
+        }
+      ]
     }
   ]
 }

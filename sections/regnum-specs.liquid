@@ -9,16 +9,27 @@
     {%- if section.settings.text != blank -%}
       <p class="regnum-section__lede">{{ section.settings.text | escape }}</p>
     {%- endif -%}
-    <dl class="regnum-specs__list">
-      {%- for block in section.blocks -%}
-        {%- if block.settings.label != blank and block.settings.value != blank -%}
-          <div class="regnum-specs__row" {{ block.shopify_attributes }}>
-            <dt class="regnum-specs__label">{{ block.settings.label | escape }}</dt>
-            <dd class="regnum-specs__value">{{ block.settings.value | escape }}</dd>
-          </div>
-        {%- endif -%}
-      {%- endfor -%}
-    </dl>
+    {%- liquid
+      assign has_rows = false
+      for block in section.blocks
+        if block.settings.label != blank and block.settings.value != blank
+          assign has_rows = true
+          break
+        endif
+      endfor
+    -%}
+    {%- if has_rows -%}
+      <dl class="regnum-specs__list">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.label != blank and block.settings.value != blank -%}
+            <div class="regnum-specs__row" {{ block.shopify_attributes }}>
+              <dt class="regnum-specs__label">{{ block.settings.label | escape }}</dt>
+              <dd class="regnum-specs__value">{{ block.settings.value | escape }}</dd>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
   </div>
 </div>
 
