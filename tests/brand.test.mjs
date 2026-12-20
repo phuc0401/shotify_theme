@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderFile, read } from './helpers/liquid.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { renderFile, read, ROOT } from './helpers/liquid.mjs';
 import { presetDawn } from './helpers/json.mjs';
 
 test('color schemes match the palette', () => {
@@ -30,7 +32,7 @@ test('square corners and scheme assignments', () => {
 
 test('regnum-head loads fonts, css and fallback favicon', async () => {
   const html = await renderFile('snippets/regnum-head.liquid', { settings: { favicon: null } });
-  for (const s of ["font-family: 'Cinzel'", "font-family: 'Jost'", '/assets/cinzel-500.woff2', '/assets/jost.woff2', '/assets/regnum.css', '/assets/regnum-favicon.png', '--font-heading-family']) {
+  for (const s of ["font-family: 'Cinzel'", "font-family: 'Jost'", "font-family: 'Cormorant Garamond'", '/assets/cinzel-500.woff2', '/assets/jost.woff2', '/assets/cormorant-garamond.woff2', '/assets/regnum.css', '/assets/regnum-favicon.png', '--font-heading-family', "--font-body-family: 'Cormorant Garamond', serif", "--regnum-font-ui: 'Jost', sans-serif"]) {
     assert.ok(html.includes(s), s);
   }
 });
@@ -130,4 +132,40 @@ test('small gold labels stay readable on every color scheme', () => {
       assert.ok(contrast(color, bg) >= 4.5, `${sel} on ${scheme}: ${color} on ${bg} = ${contrast(color, bg).toFixed(2)}`);
     }
   }
+});
+
+// ---------- Body copy in Cormorant Garamond, interface text in Jost ----------
+test('the body font file is a real woff2', () => {
+  const b = readFileSync(join(ROOT, 'assets', 'cormorant-garamond.woff2'));
+  assert.equal(b.subarray(0, 4).toString('latin1'), 'wOF2');
+});
+
+test('body copy is larger, darker and uses lining numbers', () => {
+  const css = read('assets/regnum.css');
+  const body = declsFor(css, 'body');
+  assert.equal(body['font-variant-numeric'], 'lining-nums');
+  assert.ok(parseFloat(body['font-size']) >= 1.7, body['font-size']);
+  assert.match(declsFor(css, "[class*='color-scheme-']").color ?? '', /rgba\(var\(--color-foreground\), 0\.8[5-9]\)/);
+});
+
+test('menus, buttons, labels and fields keep the Jost interface font', () => {
+  const css = read('assets/regnum.css');
+  for (const sel of [
+    '.regnum-eyebrow', '.collapsible-content .caption-with-letter-spacing', '.button', '.regnum-length__mark',
+    '.regnum-width-name', '.regnum-section__sub', '.regnum-widths__name', '.regnum-length__label', '.regnum-link',
+    '.regnum-grid__subtitle', '.regnum-specs__label', '.header__menu-item', '.menu-drawer__menu-item', '.form__label',
+    ".product-form__input input[type='radio'] + label", '.field__input', '.select__select', '.quantity__input', '.badge',
+  ]) {
+    assert.equal(declsFor(css, sel)['font-family'], 'var(--regnum-font-ui)', sel);
+  }
+});
+
+test('body-copy blocks are sized for Cormorant, which runs small', () => {
+  const css = read('assets/regnum.css');
+  const rem = (sel) => parseFloat(declsFor(css, sel)['font-size']);
+  for (const sel of ['.regnum-savings', '.regnum-hero__text', '.regnum-craft__item', '.regnum-length__note', '.regnum-section__lede', '.regnum-grid__text', '.regnum-specs__value']) {
+    assert.ok(rem(sel) >= 1.6, `${sel}: ${declsFor(css, sel)['font-size']}`);
+  }
+  assert.ok(parseFloat(declsFor(css, 'body')['line-height']) <= 1.7);
+  assert.equal(declsFor(css, '.regnum-swatches__label')['font-family'], 'var(--regnum-font-ui)');
 });

@@ -18,18 +18,27 @@
     font-display: swap;
     src: url('{{ 'jost.woff2' | asset_url }}') format('woff2');
   }
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal;
+    font-weight: 500 600;
+    font-display: swap;
+    src: url('{{ 'cormorant-garamond.woff2' | asset_url }}') format('woff2');
+  }
   :root {
     --font-heading-family: 'Cinzel', serif;
     --font-heading-style: normal;
     --font-heading-weight: 500;
-    --font-body-family: 'Jost', sans-serif;
+    --font-body-family: 'Cormorant Garamond', serif;
     --font-body-style: normal;
-    --font-body-weight: 400;
-    --font-body-weight-bold: 500;
+    --font-body-weight: 500;
+    --font-body-weight-bold: 600;
+    --regnum-font-ui: 'Jost', sans-serif;
   }
 {% endstyle %}
 {{ 'cinzel-500.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
 {{ 'jost.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+{{ 'cormorant-garamond.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
 {{ 'regnum.css' | asset_url | stylesheet_tag }}
 {%- if settings.favicon == blank -%}
   <link rel="icon" type="image/png" href="{{ 'regnum-favicon.png' | asset_url }}">
