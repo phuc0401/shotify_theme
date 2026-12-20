@@ -521,6 +521,13 @@
             "label": "Comes in",
             "value": "Velvet pouch"
           }
+        },
+        "row_quality": {
+          "type": "row",
+          "settings": {
+            "label": "Quality check",
+            "value": "Checked before packing"
+          }
         }
       },
       "block_order": [
@@ -531,7 +538,8 @@
         "spec_clasp",
         "spec_widths",
         "spec_lengths",
-        "spec_pouch"
+        "spec_pouch",
+        "row_quality"
       ],
       "settings": {
         "color_scheme": "scheme-1",
@@ -588,7 +596,7 @@
           "settings": {
             "heading": "What if my chain arrives damaged?",
             "icon": "none",
-            "row_content": "<p>Email us within 30 days of delivery with your order number and a photo. We'll send a free replacement or a full refund. There's nothing to send back.</p>"
+            "row_content": "<p>If it arrives damaged, defective or not what you ordered, <a href=\"/pages/contact\" title=\"Contact\">email us</a> within 30 days of delivery with your order number and a photo. We'll send a free replacement or a full refund. There's nothing to send back.</p>"
           }
         }
       },

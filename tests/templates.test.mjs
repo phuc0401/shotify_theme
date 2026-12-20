@@ -260,10 +260,20 @@ test('homepage: worn your way', () => {
   for (const b of items) assert.ok(b.settings.alt?.trim().length > 10, `alt for ${b.settings.fallback_image}`);
 });
 
-test('homepage: empty apps section reserved for real reviews', () => {
+// The reviews slot may only ever hold blocks from an installed review app, never typed-in review content.
+const reviewSlotOk = (s) => (s.block_order ?? []).every((id) => String(s.blocks?.[id]?.type ?? '').startsWith('shopify://apps/'));
+
+test('homepage: apps section reserved for real reviews', () => {
   const s = home().reviews;
   assert.equal(s.type, 'apps');
-  assert.ok(!s.block_order || s.block_order.length === 0, 'no app blocks until a review app is installed');
+  assert.ok(reviewSlotOk(s), 'only blocks from an installed review app');
+});
+
+test('reviews slot accepts a review app block, not typed-in content', () => {
+  const withApp = { type: 'apps', blocks: { j: { type: 'shopify://apps/judge-me-reviews/blocks/review_widget/1', settings: {} } }, block_order: ['j'] };
+  const withText = { type: 'apps', blocks: { t: { type: 'text', settings: { text: 'Great chain!' } } }, block_order: ['t'] };
+  assert.ok(reviewSlotOk(withApp), 'app block allowed');
+  assert.ok(!reviewSlotOk(withText), 'typed-in block rejected');
 });
 
 test('homepage: the specs', () => {
@@ -279,6 +289,7 @@ test('homepage: the specs', () => {
     ['row', 'Widths', '3mm · 4mm · 5mm · 6mm'],
     ['row', 'Lengths', '16" · 18" · 20" · 22" · 24"'],
     ['row', 'Comes in', 'Velvet pouch'],
+    ['row', 'Quality check', 'Checked before packing'],
   ]);
 });
 
@@ -302,6 +313,10 @@ test('homepage: questions, answered', () => {
   const all = rows.map((b) => b.settings.row_content).join(' ');
   for (const fact of ['5A-grade cubic zirconia', 'prong', '10–15 business days', 'within 30 days of delivery', "can't be exchanged", 'href="/pages/size-guide"']) {
     assert.ok(all.includes(fact), fact);
+  }
+  const damaged = rows.find((b) => b.settings.heading === 'What if my chain arrives damaged?').settings.row_content;
+  for (const fact of ['damaged, defective or not what you ordered', 'href="/pages/contact"']) {
+    assert.ok(damaged.includes(fact), `damaged answer: ${fact}`);
   }
   const link = home().faq_link;
   assert.equal(link.type, 'rich-text');
