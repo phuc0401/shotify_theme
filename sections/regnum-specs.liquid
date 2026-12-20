@@ -1,0 +1,57 @@
+<div class="regnum-specs color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width regnum-section">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="regnum-eyebrow regnum-eyebrow--center">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="regnum-section__heading h2">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="regnum-section__lede">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+    <dl class="regnum-specs__list">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.label != blank and block.settings.value != blank -%}
+          <div class="regnum-specs__row" {{ block.shopify_attributes }}>
+            <dt class="regnum-specs__label">{{ block.settings.label | escape }}</dt>
+            <dd class="regnum-specs__value">{{ block.settings.value | escape }}</dd>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </dl>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "REGNUM specs",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Specifications" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Specs" },
+    { "type": "text", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "value", "label": "Value" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "REGNUM specs",
+      "blocks": [
+        { "type": "row", "settings": { "label": "Stones", "value": "5A cubic zirconia, prong-set" } },
+        { "type": "row", "settings": { "label": "Clasp", "value": "Double-locking fold-over box clasp" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

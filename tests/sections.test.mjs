@@ -91,7 +91,7 @@ test('craft lists features and falls back', async () => {
 });
 
 test('each section schema parses and has a preset', () => {
-  for (const name of ['regnum-hero', 'regnum-width-tiles', 'regnum-craft', 'regnum-length-guide']) {
+  for (const name of ['regnum-hero', 'regnum-width-tiles', 'regnum-craft', 'regnum-length-guide', 'regnum-image-grid', 'regnum-specs']) {
     const src = read(`sections/${name}.liquid`);
     const schema = JSON.parse(src.split('{% schema %}')[1].split('{% endschema %}')[0]);
     assert.ok(schema.presets?.length >= 1, name);
@@ -129,4 +129,92 @@ test('length guide spreads 16" to 24" from the neck base to the upper chest', as
   assert.ok(bottom(16) >= 70, `16" sits at the base of the neck, got ${bottom(16)}`);
   assert.ok(bottom(24) - bottom(16) >= 70, `spread ${bottom(24) - bottom(16)}`);
   assert.ok(bottom(24) <= 160, `24" stays on the upper chest, got ${bottom(24)}`);
+});
+
+// ---------- regnum-image-grid ----------
+const GRID = 'sections/regnum-image-grid.liquid';
+const quoted = (s) => new RegExp(s.replace('"', '(&quot;|&#34;|")'));
+const gridItems = () => [
+  { type: 'item', settings: { image: null, fallback_image: 'a.jpg', alt: '', title: '3mm · 18"', subtitle: 'Subtle', text: '' } },
+  { type: 'item', settings: { image: null, fallback_image: 'b.jpg', alt: 'Custom alt', title: 'Prong-set, never glued', subtitle: '', text: 'Every stone sits in its own metal prongs.' } },
+];
+
+test('image grid renders each item with its bundled image, title, subtitle and text', async () => {
+  const html = await renderFile(GRID, sec({ eyebrow: 'Sizing', heading: 'Every Size, Worn', text: 'Four widths.', columns_desktop: '4', image_ratio: 'wide' }, gridItems()));
+  for (const s of ['Sizing', 'Every Size, Worn', 'Four widths.', '/assets/a.jpg', '/assets/b.jpg', 'Subtle', 'Prong-set, never glued', 'Every stone sits in its own metal prongs.', 'regnum-grid__list--4', 'regnum-grid--wide', 'color-scheme-2']) {
+    assert.ok(html.includes(s), s);
+  }
+  assert.match(html, quoted('3mm · 18"'));
+  assert.match(html, /\/assets\/a\.jpg"[^>]*width="600"[^>]*height="500"/);
+});
+
+test('image grid declares each ratio\'s pixel size on bundled images', async () => {
+  for (const [ratio, w, h] of [['wide', 600, 500], ['square', 1000, 1000], ['portrait', 800, 1000]]) {
+    const html = await renderFile(GRID, sec({ image_ratio: ratio }, gridItems()));
+    assert.match(html, new RegExp(`/assets/a\\.jpg"[^>]*width="${w}"[^>]*height="${h}"`), ratio);
+    assert.ok(html.includes(`regnum-grid--${ratio}`), ratio);
+  }
+});
+
+test('image grid prefers the picked image', async () => {
+  const html = await renderFile(GRID, sec({ image_ratio: 'square', columns_desktop: '3' }, [
+    { type: 'item', settings: { image: { src: 'https://cdn/p.jpg', alt: 'p', width: 1000, height: 1000 }, fallback_image: 'a.jpg', alt: '', title: 'T' } },
+  ]));
+  assert.ok(html.includes('https://cdn/p.jpg'));
+  assert.ok(!html.includes('/assets/a.jpg'));
+  assert.ok(html.includes('regnum-grid__list--3'));
+});
+
+test('image grid renders no media box for an item without any image', async () => {
+  const html = await renderFile(GRID, sec({ image_ratio: 'portrait' }, [
+    { type: 'item', settings: { image: null, fallback_image: '', alt: '', title: 'Only text' } },
+  ]));
+  assert.ok(!html.includes('regnum-grid__media'));
+  assert.ok(!html.includes('<img'));
+  assert.ok(html.includes('Only text'));
+});
+
+test('image grid alt text: custom alt, else the title, never empty', async () => {
+  const html = await renderFile(GRID, sec({ image_ratio: 'portrait', heading: '' }, [
+    { type: 'item', settings: { image: null, fallback_image: 'a.jpg', alt: '', title: 'Title A' } },
+    { type: 'item', settings: { image: null, fallback_image: 'b.jpg', alt: 'Alt B', title: 'Title B' } },
+    { type: 'item', settings: { image: null, fallback_image: 'c.jpg', alt: '', title: '' } },
+  ]));
+  const alts = [...html.matchAll(/<img[^>]*alt="([^"]*)"/g)].map((m) => m[1]);
+  assert.equal(alts.length, 3);
+  assert.equal(alts[0], 'Title A');
+  assert.equal(alts[1], 'Alt B');
+  assert.ok(alts[2].trim().length > 0, 'third alt is not empty');
+});
+
+test('image grid link renders only with both label and url', async () => {
+  const withLink = await renderFile(GRID, sec({ link_label: 'Read the Size Guide', link_url: '/pages/size-guide' }, gridItems()));
+  assert.ok(withLink.includes('href="/pages/size-guide"'));
+  assert.ok(withLink.includes('Read the Size Guide'));
+  const noUrl = await renderFile(GRID, sec({ link_label: 'Read the Size Guide', link_url: '' }, gridItems()));
+  assert.ok(!noUrl.includes('Read the Size Guide'));
+  const noLabel = await renderFile(GRID, sec({ link_label: '', link_url: '/pages/size-guide' }, gridItems()));
+  assert.ok(!noLabel.includes('/pages/size-guide'));
+});
+
+test('image grid schema: three ratios, 3 or 4 columns, one item block', () => {
+  const sc = JSON.parse(read(GRID).split('{% schema %}')[1].split('{% endschema %}')[0]);
+  const opt = (id) => sc.settings.find((s) => s.id === id).options.map((o) => o.value);
+  assert.deepEqual(opt('image_ratio'), ['wide', 'square', 'portrait']);
+  assert.deepEqual(opt('columns_desktop'), ['3', '4']);
+  assert.deepEqual(sc.blocks.map((b) => b.type), ['item']);
+  assert.deepEqual(sc.blocks[0].settings.map((s) => s.id), ['image', 'fallback_image', 'alt', 'title', 'subtitle', 'text']);
+});
+
+// ---------- regnum-specs ----------
+test('specs render label and value rows and skip incomplete rows', async () => {
+  const html = await renderFile('sections/regnum-specs.liquid', sec({ eyebrow: 'Specifications', heading: 'The Specs', text: 'Everything in one place.' }, [
+    { type: 'row', settings: { label: 'Stones', value: '5A cubic zirconia, prong-set' } },
+    { type: 'row', settings: { label: 'Clasp', value: '' } },
+    { type: 'row', settings: { label: '', value: 'Orphan value' } },
+  ]));
+  assert.equal((html.match(/<dt/g) || []).length, 1);
+  assert.match(html, /<dt[^>]*>Stones<\/dt>\s*<dd[^>]*>5A cubic zirconia, prong-set<\/dd>/);
+  assert.ok(!html.includes('Orphan value'));
+  for (const s of ['Specifications', 'The Specs', 'Everything in one place.', 'color-scheme-2']) assert.ok(html.includes(s), s);
 });

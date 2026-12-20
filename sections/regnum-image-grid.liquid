@@ -1,0 +1,152 @@
+{%- liquid
+  assign ratio = section.settings.image_ratio | default: 'square'
+  case ratio
+    when 'wide'
+      assign img_w = 600
+      assign img_h = 500
+    when 'portrait'
+      assign img_w = 800
+      assign img_h = 1000
+    else
+      assign ratio = 'square'
+      assign img_w = 1000
+      assign img_h = 1000
+  endcase
+
+  assign cols = section.settings.columns_desktop | default: '4'
+  if cols == '3'
+    assign grid_sizes = '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw'
+  else
+    assign cols = '4'
+    assign grid_sizes = '(min-width: 990px) 25vw, 50vw'
+  endif
+-%}
+<div class="regnum-grid regnum-grid--{{ ratio }} color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width regnum-section">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="regnum-eyebrow regnum-eyebrow--center">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="regnum-section__heading h2">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="regnum-section__lede">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+    <ul class="regnum-grid__list regnum-grid__list--{{ cols }}" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign item_alt = block.settings.alt
+          if item_alt == blank
+            assign item_alt = block.settings.image.alt
+          endif
+          if item_alt == blank
+            assign item_alt = block.settings.title
+          endif
+          if item_alt == blank
+            assign item_alt = section.settings.heading | default: 'REGNUM tennis chain'
+          endif
+        -%}
+        <li class="regnum-grid__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank or block.settings.fallback_image != blank -%}
+            <div class="regnum-grid__media">
+              {%- if block.settings.image != blank -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 1000
+                  | image_tag:
+                    class: 'regnum-grid__img',
+                    widths: '300, 450, 600, 800, 1000',
+                    sizes: grid_sizes,
+                    alt: item_alt,
+                    loading: 'lazy'
+                }}
+              {%- else -%}
+                <img
+                  class="regnum-grid__img"
+                  src="{{ block.settings.fallback_image | asset_url }}"
+                  alt="{{ item_alt | escape }}"
+                  width="{{ img_w }}"
+                  height="{{ img_h }}"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if block.settings.title != blank -%}
+            <h3 class="regnum-grid__title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.subtitle != blank -%}
+            <p class="regnum-grid__subtitle">{{ block.settings.subtitle | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="regnum-grid__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+      <p class="regnum-grid__more">
+        <a class="regnum-link" href="{{ section.settings.link_url }}">{{ section.settings.link_label | escape }}</a>
+      </p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "REGNUM image grid",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Worn Your Way" },
+    { "type": "text", "id": "text", "label": "Text" },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "info": "Bundled images must have this shape: wide 600×500, square 1000×1000, portrait 800×1000.",
+      "options": [
+        { "value": "wide", "label": "Wide (6:5)" },
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (4:5)" }
+      ],
+      "default": "square"
+    },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback_image", "label": "Bundled image used when no image is picked" },
+        { "type": "text", "id": "alt", "label": "Image description (alt text)" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "REGNUM image grid",
+      "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" }]
+    }
+  ]
+}
+{% endschema %}
