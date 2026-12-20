@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { read } from './helpers/liquid.mjs';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { read, ROOT } from './helpers/liquid.mjs';
 import { readJson } from './helpers/json.mjs';
 
 const ordered = (tpl) => tpl.order.map((id) => tpl.sections[id]);
@@ -44,8 +46,11 @@ function assertLengthGuide(sec) {
 test('homepage sections in order', () => {
   const t = readJson('templates/index.json');
   assert.deepEqual(ordered(t).map((s) => s.type), [
-    'regnum-hero', 'featured-collection', 'regnum-width-tiles', 'regnum-craft', 'regnum-length-guide', 'multicolumn', 'newsletter',
+    'regnum-hero', 'featured-collection', 'regnum-width-tiles', 'regnum-craft', 'regnum-length-guide',
+    'regnum-image-grid', 'regnum-image-grid', 'regnum-image-grid', 'apps', 'regnum-specs', 'collapsible-content', 'rich-text',
+    'multicolumn', 'newsletter',
   ]);
+  assert.deepEqual(t.order.slice(5, 12), ['size_worn', 'details', 'worn', 'reviews', 'specs', 'faq', 'faq_link']);
 });
 
 test('homepage hero copy and links', () => {
@@ -91,7 +96,7 @@ test('homepage width tiles, craft and length guide', () => {
 });
 
 test('homepage trust bar and newsletter', () => {
-  const [, , , , , trust, news] = ordered(readJson('templates/index.json'));
+  const { trust, newsletter: news } = readJson('templates/index.json').sections;
   assert.equal(trust.settings.color_scheme, 'scheme-2');
   assert.equal(trust.settings.columns_desktop, 4);
   assert.equal(trust.settings.title, '');
@@ -185,4 +190,134 @@ test('size guide page', () => {
 
 test('footer lists the policies once, in the Legal menu', () => {
   assert.equal(readJson('sections/footer-group.json').sections.footer.settings.show_policy, false);
+});
+
+// ---------- Sections after "Find Your Length" ----------
+const home = () => readJson('templates/index.json').sections;
+const RATIO_PX = { wide: [600, 500], square: [1000, 1000], portrait: [800, 1000] };
+
+function jpegSize(path) {
+  const b = readFileSync(path);
+  assert.ok(b[0] === 0xff && b[1] === 0xd8, `${path} is a JPEG`);
+  let i = 2;
+  while (i + 9 < b.length) {
+    if (b[i] !== 0xff) { i += 1; continue; }
+    const marker = b[i + 1];
+    if (marker === 0xff) { i += 1; continue; }
+    const len = b.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    }
+    i += 2 + len;
+  }
+  throw new Error(`no frame header in ${path}`);
+}
+
+test('homepage: every size, worn', () => {
+  const s = home().size_worn;
+  assert.equal(s.type, 'regnum-image-grid');
+  assert.deepEqual(
+    [s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio, s.settings.link_label, s.settings.link_url],
+    ['scheme-1', 'Sizing', 'Every Size, Worn', 'Four widths, four lengths, on the neck.', '4', 'wide', 'Read the Size Guide', '/pages/size-guide'],
+  );
+  assert.deepEqual(
+    blocksOf(s).map((b) => [b.type, b.settings.title, b.settings.subtitle, b.settings.fallback_image]),
+    [
+      ['item', '3mm · 18"', 'Subtle', 'regnum-size-3mm-18.jpg'],
+      ['item', '4mm · 20"', 'Classic', 'regnum-size-4mm-20.jpg'],
+      ['item', '5mm · 22"', 'Signature', 'regnum-size-5mm-22.jpg'],
+      ['item', '6mm · 24"', 'Statement', 'regnum-size-6mm-24.jpg'],
+    ],
+  );
+});
+
+test('homepage: the details that matter', () => {
+  const s = home().details;
+  assert.equal(s.type, 'regnum-image-grid');
+  assert.deepEqual(
+    [s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio],
+    ['scheme-2', 'Up Close', 'The Details That Matter', 'What to look for in a tennis chain, and how ours is made.', '3', 'square'],
+  );
+  assert.deepEqual(
+    blocksOf(s).map((b) => [b.settings.title, b.settings.text, b.settings.fallback_image]),
+    [
+      ['Prong-set, never glued', 'Every stone sits in its own metal prongs. Glued stones can loosen and fall out.', 'regnum-detail-prongs.jpg'],
+      ['A clasp that locks twice', 'A box clasp plus a fold-over safety latch: two locks, not one.', 'regnum-detail-clasp.jpg'],
+      ['Cubic zirconia, not acrylic', '5A-grade cubic zirconia, cut to catch the light. Gold plated or silver-tone, over a copper base.', 'regnum-detail-finish.jpg'],
+    ],
+  );
+});
+
+test('homepage: worn your way', () => {
+  const s = home().worn;
+  assert.equal(s.type, 'regnum-image-grid');
+  assert.deepEqual(
+    [s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio],
+    ['scheme-1', 'Styled', 'Worn Your Way', 'Wear one alone, or layer two widths.', '4', 'portrait'],
+  );
+  const items = blocksOf(s);
+  assert.deepEqual(items.map((b) => b.settings.fallback_image), ['regnum-worn-1.jpg', 'regnum-worn-2.jpg', 'regnum-worn-3.jpg', 'regnum-worn-4.jpg']);
+  for (const b of items) assert.ok(b.settings.alt?.trim().length > 10, `alt for ${b.settings.fallback_image}`);
+});
+
+test('homepage: empty apps section reserved for real reviews', () => {
+  const s = home().reviews;
+  assert.equal(s.type, 'apps');
+  assert.ok(!s.block_order || s.block_order.length === 0, 'no app blocks until a review app is installed');
+});
+
+test('homepage: the specs', () => {
+  const s = home().specs;
+  assert.equal(s.type, 'regnum-specs');
+  assert.deepEqual([s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text], ['scheme-1', 'Specifications', 'The Specs', 'Everything in one place.']);
+  assert.deepEqual(blocksOf(s).map((b) => [b.type, b.settings.label, b.settings.value]), [
+    ['row', 'Style', '1-row tennis chain'],
+    ['row', 'Stones', '5A cubic zirconia, prong-set'],
+    ['row', 'Base metal', 'Copper'],
+    ['row', 'Finish', 'Gold plated · Silver-tone plated'],
+    ['row', 'Clasp', 'Double-locking fold-over box clasp'],
+    ['row', 'Widths', '3mm · 4mm · 5mm · 6mm'],
+    ['row', 'Lengths', '16" · 18" · 20" · 22" · 24"'],
+    ['row', 'Comes in', 'Velvet pouch'],
+  ]);
+});
+
+test('homepage: questions, answered', () => {
+  const s = home().faq;
+  assert.equal(s.type, 'collapsible-content');
+  assert.deepEqual(
+    [s.settings.caption, s.settings.heading, s.settings.heading_size, s.settings.layout, s.settings.color_scheme, s.settings.open_first_collapsible_row],
+    ['FAQ', 'Questions, Answered', 'h2', 'none', 'scheme-1', true],
+  );
+  const rows = blocksOf(s);
+  assert.deepEqual(rows.map((b) => b.settings.heading), [
+    'What are the stones?',
+    'Are the stones glued in?',
+    'Will the color last?',
+    'Which width and length should I choose?',
+    'How long does delivery take?',
+    'What if my chain arrives damaged?',
+  ]);
+  assert.ok(rows.every((b) => b.type === 'collapsible_row' && b.settings.icon === 'none'));
+  const all = rows.map((b) => b.settings.row_content).join(' ');
+  for (const fact of ['5A-grade cubic zirconia', 'prong', '10–15 business days', 'within 30 days of delivery', "can't be exchanged", 'href="/pages/size-guide"']) {
+    assert.ok(all.includes(fact), fact);
+  }
+  const link = home().faq_link;
+  assert.equal(link.type, 'rich-text');
+  assert.deepEqual(blocksOf(link).map((b) => [b.type, b.settings.button_label, b.settings.button_link, b.settings.button_style_secondary]), [
+    ['button', 'All questions', '/pages/faq', true],
+  ]);
+  assert.equal(link.settings.padding_top, 0);
+});
+
+test('homepage grid images are bundled at their section\'s pixel size', () => {
+  for (const id of ['size_worn', 'details', 'worn']) {
+    const s = home()[id];
+    for (const b of blocksOf(s)) {
+      const file = join(ROOT, 'assets', b.settings.fallback_image);
+      assert.ok(existsSync(file), `${b.settings.fallback_image} exists`);
+      assert.deepEqual(jpegSize(file), RATIO_PX[s.settings.image_ratio], b.settings.fallback_image);
+    }
+  }
 });
