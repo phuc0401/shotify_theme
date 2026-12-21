@@ -90,6 +90,8 @@ test('craft lists features and falls back', async () => {
   );
   assert.ok(html.includes('Prong-set stones'));
   assert.ok(html.includes('/assets/regnum-craft.jpg'));
+  assert.match(html, /<img[^>]*width="1350"[^>]*height="900"/);
+  assert.match(read('assets/regnum.css'), /\.regnum-craft__img \{[^}]*aspect-ratio: 3 \/ 2;/);
 });
 
 test('each section schema parses and has a preset', () => {
@@ -130,7 +132,7 @@ test('bundled photos offer smaller copies to phones and the full file to sharp s
 test('every section serves its bundled photo at the size it is shown', async () => {
   const cases = [
     ['sections/regnum-hero.liquid', sec({ fallback_image: 'a.jpg' }), 2000, '(min-width: 1170px) 55vw, (min-width: 750px) 640px, 100vw'],
-    ['sections/regnum-craft.liquid', sec({ fallback_image: 'a.jpg' }), 1200, '(min-width: 750px) 50vw, 100vw'],
+    ['sections/regnum-craft.liquid', sec({ fallback_image: 'a.jpg' }), 1350, '(min-width: 750px) 50vw, 100vw'],
     ['sections/regnum-width-tiles.liquid', sec({}, [{ type: 'width', settings: { width_label: '3mm', name: 'Subtle', fallback_image: 'a.jpg' } }]), 800, '(min-width: 990px) 25vw, 50vw'],
     [GRID, sec({ image_ratio: 'wide', columns_desktop: '4' }, gridItems()), 900, '(min-width: 990px) 25vw, 50vw'],
   ];

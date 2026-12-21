@@ -335,7 +335,7 @@ test('homepage: questions, answered', () => {
 });
 
 test('other bundled photos and the product photos are large enough for sharp screens', () => {
-  const sizes = { 'assets/regnum-hero.jpg': [2000, 2000], 'assets/regnum-craft.jpg': [1200, 900] };
+  const sizes = { 'assets/regnum-hero.jpg': [2000, 2000], 'assets/regnum-craft.jpg': [1350, 900] };
   for (const mm of [3, 4, 5, 6]) sizes[`assets/regnum-width-${mm}mm.jpg`] = [800, 400];
   for (const f of ['gold-1-flatlay', 'gold-2-model', 'silver-1-flatlay', 'silver-2-model', 'lifestyle', 'detail-clasp', 'detail-stones']) {
     sizes[`media/products/${f}.jpg`] = [2000, 2000];
