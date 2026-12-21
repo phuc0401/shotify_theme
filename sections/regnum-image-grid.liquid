@@ -2,15 +2,15 @@
   assign ratio = section.settings.image_ratio | default: 'square'
   case ratio
     when 'wide'
-      assign img_w = 600
-      assign img_h = 500
+      assign img_w = 900
+      assign img_h = 750
     when 'portrait'
-      assign img_w = 800
-      assign img_h = 1000
+      assign img_w = 1200
+      assign img_h = 1500
     else
       assign ratio = 'square'
-      assign img_w = 1000
-      assign img_h = 1000
+      assign img_w = 1500
+      assign img_h = 1500
   endcase
 
   assign cols = section.settings.columns_desktop | default: '4'
@@ -53,23 +53,24 @@
               {%- if block.settings.image != blank -%}
                 {{
                   block.settings.image
-                  | image_url: width: 1000
+                  | image_url: width: 1500
                   | image_tag:
                     class: 'regnum-grid__img',
-                    widths: '300, 450, 600, 800, 1000',
+                    widths: '300, 450, 600, 800, 1100, 1500',
                     sizes: grid_sizes,
                     alt: item_alt,
                     loading: 'lazy'
                 }}
               {%- else -%}
-                <img
-                  class="regnum-grid__img"
-                  src="{{ block.settings.fallback_image | asset_url }}"
-                  alt="{{ item_alt | escape }}"
-                  width="{{ img_w }}"
-                  height="{{ img_h }}"
-                  loading="lazy"
-                >
+                {%- render 'regnum-asset-img',
+                  file: block.settings.fallback_image,
+                  width: img_w,
+                  height: img_h,
+                  sizes: grid_sizes,
+                  class: 'regnum-grid__img',
+                  alt: item_alt,
+                  loading: 'lazy'
+                -%}
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -118,7 +119,7 @@
       "type": "select",
       "id": "image_ratio",
       "label": "Image shape",
-      "info": "Bundled images must have this shape: wide 600×500, square 1000×1000, portrait 800×1000.",
+      "info": "Bundled images must have this shape: wide 900×750, square 1500×1500, portrait 1200×1500.",
       "options": [
         { "value": "wide", "label": "Wide (6:5)" },
         { "value": "square", "label": "Square (1:1)" },

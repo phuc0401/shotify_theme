@@ -1,0 +1,44 @@
+{% doc %}
+  A photo bundled with the theme. Phones get a smaller copy, sharp screens get the full file.
+
+  @param {string} file - File name in assets/
+  @param {number} width - Pixel width of the file
+  @param {number} height - Pixel height of the file
+  @param {string} sizes - How wide the photo is shown, as an HTML sizes value
+  @param {string} class - CSS class
+  @param {string} alt - Description of the photo
+  @param {string} [loading] - Pass 'lazy' for photos below the first screen
+  @param {string} [fetchpriority] - Pass 'high' for the first photo on the page
+
+  @example
+  {% render 'regnum-asset-img', file: 'regnum-hero.jpg', width: 2000, height: 2000, sizes: '100vw', class: 'regnum-hero__img', alt: 'Chains' %}
+{% enddoc %}
+{%- liquid
+  assign steps = '400,600,800,1200,1600' | split: ','
+  assign srcset = ''
+  for step in steps
+    assign step_px = step | plus: 0
+    if step_px < width
+      assign step_size = step | append: 'x'
+      assign step_url = file | asset_img_url: step_size
+      assign srcset = srcset | append: step_url | append: ' ' | append: step | append: 'w, '
+    endif
+  endfor
+  assign full_url = file | asset_url
+  assign srcset = srcset | append: full_url | append: ' ' | append: width | append: 'w'
+-%}
+<img
+  class="{{ class }}"
+  src="{{ full_url }}"
+  srcset="{{ srcset }}"
+  sizes="{{ sizes }}"
+  alt="{{ alt | escape }}"
+  width="{{ width }}"
+  height="{{ height }}"
+  {%- if loading != blank %}
+    loading="{{ loading }}"
+  {%- endif -%}
+  {%- if fetchpriority != blank %}
+    fetchpriority="{{ fetchpriority }}"
+  {%- endif -%}
+>

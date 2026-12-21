@@ -17,6 +17,8 @@ const kw = (args) => Object.fromEntries(args.filter(Array.isArray));
 engine.registerFilter('money', (cents) => `$${(Number(cents) / 100).toFixed(2)}`);
 engine.registerFilter('t', (key) => key);
 engine.registerFilter('asset_url', (name) => `/assets/${name}`);
+// Shopify inserts the size before the extension: photo.jpg -> photo_400x.jpg
+engine.registerFilter('asset_img_url', (name, size = 'small') => `/assets/${name.replace(/(\.\w+)$/, `_${size}$1`)}`);
 engine.registerFilter('image_url', (img, ...args) => {
   const { width } = kw(args);
   const src = typeof img === 'string' ? img : img?.src;

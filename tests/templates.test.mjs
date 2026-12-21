@@ -199,7 +199,7 @@ test('footer lists the policies once, in the Legal menu', () => {
 
 // ---------- Sections after "Find Your Length" ----------
 const home = () => readJson('templates/index.json').sections;
-const RATIO_PX = { wide: [600, 500], square: [1000, 1000], portrait: [800, 1000] };
+const RATIO_PX = { wide: [900, 750], square: [1500, 1500], portrait: [1200, 1500] };
 
 function jpegSize(path) {
   const b = readFileSync(path);
@@ -329,6 +329,15 @@ test('homepage: questions, answered', () => {
     ['button', 'All questions', '/pages/faq', true],
   ]);
   assert.equal(link.settings.padding_top, 0);
+});
+
+test('other bundled photos and the product photos are large enough for sharp screens', () => {
+  const sizes = { 'assets/regnum-hero.jpg': [2000, 2000], 'assets/regnum-craft.jpg': [1200, 900] };
+  for (const mm of [3, 4, 5, 6]) sizes[`assets/regnum-width-${mm}mm.jpg`] = [800, 400];
+  for (const f of ['gold-1-flatlay', 'gold-2-model', 'silver-1-flatlay', 'silver-2-model', 'lifestyle', 'detail-clasp', 'detail-stones']) {
+    sizes[`media/products/${f}.jpg`] = [2000, 2000];
+  }
+  for (const [file, size] of Object.entries(sizes)) assert.deepEqual(jpegSize(join(ROOT, file)), size, file);
 });
 
 test('homepage grid images are bundled at their section\'s pixel size', () => {

@@ -63,7 +63,7 @@ test('width tiles render name, label and fallback per block', async () => {
 
 test('width tile fallback images are 2:1 strips', async () => {
   const html = await renderFile('sections/regnum-width-tiles.liquid', sec({ heading: 'Choose Your Presence' }, widthBlocks()));
-  assert.match(html, /regnum-width-3mm\.jpg"[^>]*width="600"[^>]*height="300"/);
+  assert.match(html, /regnum-width-3mm\.jpg"[^>]*width="800"[^>]*height="400"/);
 });
 
 test('length guide draws one arc per length', async () => {
@@ -108,6 +108,45 @@ test('hero alt text describes the photo: four gold chains', async () => {
   assert.ok(!/silver/i.test(alt), alt);
 });
 
+const srcset = (html) => html.match(/srcset="([^"]*)"/)?.[1].split(',').map((s) => s.trim().split(/\s+/)) ?? [];
+
+test('bundled photos offer smaller copies to phones and the full file to sharp screens', async () => {
+  const html = await renderFile('snippets/regnum-asset-img.liquid', {
+    file: 'a.jpg', width: 1500, height: 1000, sizes: '50vw', class: 'c', alt: 'Say "hi"', loading: 'lazy',
+  });
+  assert.deepEqual(srcset(html), [
+    ['/assets/a_400x.jpg', '400w'],
+    ['/assets/a_600x.jpg', '600w'],
+    ['/assets/a_800x.jpg', '800w'],
+    ['/assets/a_1200x.jpg', '1200w'],
+    ['/assets/a.jpg', '1500w'],
+  ]);
+  for (const s of ['src="/assets/a.jpg"', 'sizes="50vw"', 'class="c"', 'alt="Say &#34;hi&#34;"', 'width="1500"', 'height="1000"', 'loading="lazy"']) {
+    assert.ok(html.includes(s), `${s} in ${html}`);
+  }
+  assert.ok(!html.includes('fetchpriority'));
+});
+
+test('every section serves its bundled photo at the size it is shown', async () => {
+  const cases = [
+    ['sections/regnum-hero.liquid', sec({ fallback_image: 'a.jpg' }), 2000, '(min-width: 1170px) 55vw, (min-width: 750px) 640px, 100vw'],
+    ['sections/regnum-craft.liquid', sec({ fallback_image: 'a.jpg' }), 1200, '(min-width: 750px) 50vw, 100vw'],
+    ['sections/regnum-width-tiles.liquid', sec({}, [{ type: 'width', settings: { width_label: '3mm', name: 'Subtle', fallback_image: 'a.jpg' } }]), 800, '(min-width: 990px) 25vw, 50vw'],
+    [GRID, sec({ image_ratio: 'wide', columns_desktop: '4' }, gridItems()), 900, '(min-width: 990px) 25vw, 50vw'],
+  ];
+  for (const [file, ctx, full, sizes] of cases) {
+    const html = await renderFile(file, ctx);
+    assert.deepEqual(srcset(html).at(-1), ['/assets/a.jpg', `${full}w`], file);
+    assert.ok(html.includes(`sizes="${sizes}"`), `${file} sizes`);
+  }
+});
+
+test('hero photo loads first', async () => {
+  const html = await renderFile('sections/regnum-hero.liquid', sec({ fallback_image: 'a.jpg' }));
+  assert.match(html, /<img[^>]*fetchpriority="high"/);
+  assert.ok(!html.includes('loading="lazy"'));
+});
+
 test('no broken image when the fallback field is cleared', async () => {
   for (const name of ['regnum-hero', 'regnum-craft']) {
     const html = await renderFile(`sections/${name}.liquid`, sec({ image: null, fallback_image: '', heading: 'H' }));
@@ -147,11 +186,11 @@ test('image grid renders each item with its bundled image, title, subtitle and t
     assert.ok(html.includes(s), s);
   }
   assert.match(html, quoted('3mm · 18"'));
-  assert.match(html, /\/assets\/a\.jpg"[^>]*width="600"[^>]*height="500"/);
+  assert.match(html, /\/assets\/a\.jpg"[^>]*width="900"[^>]*height="750"/);
 });
 
 test('image grid declares each ratio\'s pixel size on bundled images', async () => {
-  for (const [ratio, w, h] of [['wide', 600, 500], ['square', 1000, 1000], ['portrait', 800, 1000]]) {
+  for (const [ratio, w, h] of [['wide', 900, 750], ['square', 1500, 1500], ['portrait', 1200, 1500]]) {
     const html = await renderFile(GRID, sec({ image_ratio: ratio }, gridItems()));
     assert.match(html, new RegExp(`/assets/a\\.jpg"[^>]*width="${w}"[^>]*height="${h}"`), ratio);
     assert.ok(html.includes(`regnum-grid--${ratio}`), ratio);

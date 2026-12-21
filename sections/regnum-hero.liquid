@@ -11,20 +11,21 @@
           | image_tag:
             class: 'regnum-hero__img',
             widths: '600, 900, 1200, 1600, 2000',
-            sizes: '(min-width: 750px) 55vw, 100vw',
+            sizes: '(min-width: 1170px) 55vw, (min-width: 750px) 640px, 100vw',
             alt: hero_alt,
             loading: 'eager',
             fetchpriority: 'high'
         }}
       {%- elsif section.settings.fallback_image != blank -%}
-        <img
-          class="regnum-hero__img"
-          src="{{ section.settings.fallback_image | asset_url }}"
-          alt="{{ hero_alt | escape }}"
-          width="1000"
-          height="1000"
-          fetchpriority="high"
-        >
+        {%- render 'regnum-asset-img',
+          file: section.settings.fallback_image,
+          width: 2000,
+          height: 2000,
+          sizes: '(min-width: 1170px) 55vw, (min-width: 750px) 640px, 100vw',
+          class: 'regnum-hero__img',
+          alt: hero_alt,
+          fetchpriority: 'high'
+        -%}
       {%- endif -%}
     </div>
     <div class="regnum-hero__content">

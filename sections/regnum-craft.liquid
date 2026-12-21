@@ -16,14 +16,15 @@
             loading: 'lazy'
         }}
       {%- elsif section.settings.fallback_image != blank -%}
-        <img
-          class="regnum-craft__img"
-          src="{{ section.settings.fallback_image | asset_url }}"
-          alt="{{ craft_alt | escape }}"
-          width="1000"
-          height="750"
-          loading="lazy"
-        >
+        {%- render 'regnum-asset-img',
+          file: section.settings.fallback_image,
+          width: 1200,
+          height: 900,
+          sizes: '(min-width: 750px) 50vw, 100vw',
+          class: 'regnum-craft__img',
+          alt: craft_alt,
+          loading: 'lazy'
+        -%}
       {%- endif -%}
     </div>
     <div class="regnum-craft__content">

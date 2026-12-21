@@ -26,14 +26,15 @@
                   loading: 'lazy'
               }}
             {%- elsif block.settings.fallback_image != blank -%}
-              <img
-                class="regnum-widths__img"
-                src="{{ block.settings.fallback_image | asset_url }}"
-                alt="{{ tile_alt | escape }}"
-                width="600"
-                height="300"
-                loading="lazy"
-              >
+              {%- render 'regnum-asset-img',
+                file: block.settings.fallback_image,
+                width: 800,
+                height: 400,
+                sizes: '(min-width: 990px) 25vw, 50vw',
+                class: 'regnum-widths__img',
+                alt: tile_alt,
+                loading: 'lazy'
+              -%}
             {%- endif -%}
           </div>
           {%- endif -%}
