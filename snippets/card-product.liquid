@@ -15,6 +15,8 @@
   @param {boolean} [horizontal_class] - Whether to add the `card--horizontal` class. Defaults to `false`.
   @param {boolean} [horizontal_quick_add] - Whether to use horizontal quick-add styles. Defaults to `false`.
   @param {string} [placeholder_image] - The placeholder SVG name. Defaults to `product-apparel-2`.
+  @param {number} [columns_desktop] - The number of grid columns from 990px up. The browser picks the photo file from it. Defaults to 4.
+  @param {number} [columns_mobile] - The number of grid columns below 990px. Defaults to 3 on tablets and 2 on phones.
   @param {string} [product_view_context] - The analytics context for the product-card view event, such as `collection`, `search`, or `recommendation`.
   @param {block} [block] - The current section block, used for optional card description content.
   @param {object} [section] - The current section context, supplied implicitly when rendered from a section and used by quick-add controls.
@@ -41,6 +43,16 @@
     if ratio == 0 or ratio == null
       assign ratio = 1
     endif
+
+    # The width of one card, so the browser downloads a photo that is large enough
+    assign photo_columns_desktop = columns_desktop | default: 4 | plus: 0
+    assign photo_columns_tablet = columns_mobile | default: 3 | plus: 0
+    assign photo_columns_phone = columns_mobile | default: 2 | plus: 0
+    assign photo_width = settings.page_width | minus: 100 | divided_by: photo_columns_desktop
+    assign photo_sizes = '(min-width: ' | append: settings.page_width | append: 'px) ' | append: photo_width | append: 'px, '
+    assign photo_sizes = photo_sizes | append: '(min-width: 990px) calc((100vw - 100px) / ' | append: photo_columns_desktop | append: '), '
+    assign photo_sizes = photo_sizes | append: '(min-width: 750px) calc((100vw - 100px) / ' | append: photo_columns_tablet | append: '), '
+    assign photo_sizes = photo_sizes | append: 'calc((100vw - 30px) / ' | append: photo_columns_phone | append: ')'
   -%}
 
   <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
@@ -73,10 +85,14 @@
                     {%- if card_product.featured_media.width >= 720 -%}{{ card_product.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
                     {%- if card_product.featured_media.width >= 940 -%}{{ card_product.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
                     {%- if card_product.featured_media.width >= 1066 -%}{{ card_product.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+                    {%- if card_product.featured_media.width >= 1500 -%}
+                      {{ card_product.featured_media | image_url: width: 1200 }} 1200w,
+                      {{ card_product.featured_media | image_url: width: 1500 }} 1500w,
+                    {%- endif -%}
                     {{ card_product.featured_media | image_url }} {{ card_product.featured_media.width }}w
                   "
                   src="{{ card_product.featured_media | image_url: width: 533 }}"
-                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                  sizes="{{ photo_sizes }}"
                   alt="{{ card_product.featured_media.alt | escape }}"
                   class="motion-reduce"
                   {% unless lazy_load == false %}
@@ -96,10 +112,14 @@
                       {%- if card_product.media[1].width >= 720 -%}{{ card_product.media[1] | image_url: width: 720 }} 720w,{%- endif -%}
                       {%- if card_product.media[1].width >= 940 -%}{{ card_product.media[1] | image_url: width: 940 }} 940w,{%- endif -%}
                       {%- if card_product.media[1].width >= 1066 -%}{{ card_product.media[1] | image_url: width: 1066 }} 1066w,{%- endif -%}
+                      {%- if card_product.media[1].width >= 1500 -%}
+                        {{ card_product.media[1] | image_url: width: 1200 }} 1200w,
+                        {{ card_product.media[1] | image_url: width: 1500 }} 1500w,
+                      {%- endif -%}
                       {{ card_product.media[1] | image_url }} {{ card_product.media[1].width }}w
                     "
                     src="{{ card_product.media[1] | image_url: width: 533 }}"
-                    sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                    sizes="{{ photo_sizes }}"
                     alt="{{ card_product.media[1].alt | escape }}"
                     class="motion-reduce"
                     loading="lazy"
@@ -484,10 +504,14 @@
                                     {%- if card_product.featured_media.width >= 720 -%}{{ card_product.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
                                     {%- if card_product.featured_media.width >= 940 -%}{{ card_product.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
                                     {%- if card_product.featured_media.width >= 1066 -%}{{ card_product.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+                                    {%- if card_product.featured_media.width >= 1500 -%}
+                                      {{ card_product.featured_media | image_url: width: 1200 }} 1200w,
+                                      {{ card_product.featured_media | image_url: width: 1500 }} 1500w,
+                                    {%- endif -%}
                                     {{ card_product.featured_media | image_url }} {{ card_product.featured_media.width }}w
                                   "
                                   src="{{ card_product.featured_media | image_url: width: 533 }}"
-                                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+                                  sizes="{{ photo_sizes }}"
                                   alt="{{ card_product.featured_media.alt | escape }}"
                                   class="motion-reduce"
                                   {% unless lazy_load == false %}

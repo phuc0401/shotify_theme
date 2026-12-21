@@ -15,7 +15,11 @@ const engine = new Liquid({
 const kw = (args) => Object.fromEntries(args.filter(Array.isArray));
 
 engine.registerFilter('money', (cents) => `$${(Number(cents) / 100).toFixed(2)}`);
+engine.registerFilter('money_with_currency', (cents) => `$${(Number(cents) / 100).toFixed(2)} USD`);
 engine.registerFilter('t', (key) => key);
+engine.registerFilter('standard_event_data', () => '{}');
+engine.registerFilter('inline_asset_content', () => '<svg></svg>');
+engine.registerFilter('placeholder_svg_tag', () => '<svg></svg>');
 engine.registerFilter('asset_url', (name) => `/assets/${name}`);
 // Shopify inserts the size before the extension: photo.jpg -> photo_400x.jpg
 engine.registerFilter('asset_img_url', (name, size = 'small') => `/assets/${name.replace(/(\.\w+)$/, `_${size}$1`)}`);
@@ -57,28 +61,35 @@ engine.registerTag('schema', skipTag('schema'));
 engine.registerTag('javascript', skipTag('javascript'));
 engine.registerTag('doc', skipTag('doc'));
 
-// Shopify's {% style %} renders its Liquid content inside a <style> element.
-engine.registerTag('style', {
-  parse(tagToken, remainTokens) {
-    this.tpls = [];
-    const stream = this.liquid.parser
-      .parseStream(remainTokens)
-      .on('tag:endstyle', () => stream.stop())
-      .on('template', (tpl) => this.tpls.push(tpl))
-      .on('end', () => {
-        throw new Error(`tag ${tagToken.getText()} not closed`);
-      });
-    stream.start();
-  },
-  *render(ctx, emitter) {
-    emitter.write('<style>');
-    yield this.liquid.renderer.renderTemplates(this.tpls, ctx, emitter);
-    emitter.write('</style>');
-  },
-});
+// Block tags that render their Liquid content, wrapped in `before` and `after`.
+function wrapTag(name, before = '', after = '') {
+  return {
+    parse(tagToken, remainTokens) {
+      this.tpls = [];
+      const stream = this.liquid.parser
+        .parseStream(remainTokens)
+        .on(`tag:end${name}`, () => stream.stop())
+        .on('template', (tpl) => this.tpls.push(tpl))
+        .on('end', () => {
+          throw new Error(`tag ${tagToken.getText()} not closed`);
+        });
+      stream.start();
+    },
+    *render(ctx, emitter) {
+      emitter.write(before);
+      yield this.liquid.renderer.renderTemplates(this.tpls, ctx, emitter);
+      emitter.write(after);
+    },
+  };
+}
+engine.registerTag('style', wrapTag('style', '<style>', '</style>'));
+engine.registerTag('form', wrapTag('form', '<form>', '</form>'));
+engine.registerTag('paginate', wrapTag('paginate'));
 
 export function renderString(src, context = {}) {
-  return engine.parseAndRender(src, context);
+  // Shopify exposes theme settings and the current section inside rendered snippets too.
+  const { settings, section } = context;
+  return engine.parseAndRender(src, context, { globals: { settings, section } });
 }
 
 export function renderFile(relPath, context = {}) {
