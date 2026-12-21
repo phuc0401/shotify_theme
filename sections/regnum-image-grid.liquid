@@ -44,7 +44,7 @@
             assign item_alt = block.settings.title
           endif
           if item_alt == blank
-            assign item_alt = section.settings.heading | default: 'REGNUM tennis chain'
+            assign item_alt = section.settings.heading | default: 'REXHELM tennis chain'
           endif
         -%}
         <li class="regnum-grid__item" {{ block.shopify_attributes }}>
@@ -96,7 +96,7 @@
 
 {% schema %}
 {
-  "name": "REGNUM image grid",
+  "name": "REXHELM image grid",
   "tag": "section",
   "class": "section",
   "max_blocks": 8,
@@ -151,7 +151,7 @@
   ],
   "presets": [
     {
-      "name": "REGNUM image grid",
+      "name": "REXHELM image grid",
       "settings": { "image_ratio": "portrait" },
       "blocks": [
         {

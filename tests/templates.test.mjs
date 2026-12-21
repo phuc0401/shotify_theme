@@ -176,7 +176,7 @@ test('footer group', () => {
   assert.equal(f.settings.color_scheme, 'scheme-2');
   assert.equal(f.settings.newsletter_enable, false);
   assert.deepEqual(blocksOf(f).map((b) => [b.type, b.settings.heading, b.settings.subtext ?? b.settings.menu]), [
-    ['text', 'REGNUM', '<p>Fine tennis chains. Designed for those who reign.</p>'],
+    ['text', 'REXHELM', '<p>Fine tennis chains. Designed for those who reign.</p>'],
     ['link_list', 'Shop', 'footer-shop'],
     ['link_list', 'Help', 'footer-help'],
     ['link_list', 'Legal', 'footer-legal'],

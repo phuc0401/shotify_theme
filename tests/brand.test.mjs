@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderFile, read, ROOT } from './helpers/liquid.mjs';
 import { presetDawn } from './helpers/json.mjs';
@@ -168,4 +168,16 @@ test('body-copy blocks are sized for Cormorant, which runs small', () => {
   }
   assert.ok(parseFloat(declsFor(css, 'body')['line-height']) <= 1.7);
   assert.equal(declsFor(css, '.regnum-swatches__label')['font-family'], 'var(--regnum-font-ui)');
+});
+
+test('the former shop name is written nowhere in the theme', () => {
+  // Lower-case regnum-* file names, CSS classes and ids are internal and stay.
+  const dirs = ['assets', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates'];
+  const hits = dirs.flatMap((dir) =>
+    readdirSync(join(ROOT, dir), { recursive: true })
+      .filter((f) => /\.(liquid|json|css|js)$/.test(f))
+      .filter((f) => readFileSync(join(ROOT, dir, f), 'utf8').includes('REGNUM'))
+      .map((f) => `${dir}/${f}`)
+  );
+  assert.deepEqual(hits, []);
 });
