@@ -14,6 +14,10 @@
           "type": "title",
           "settings": {}
         },
+        "review_stars": {
+          "type": "review_stars",
+          "settings": {}
+        },
         "price": {
           "type": "price",
           "settings": {
@@ -90,6 +94,7 @@
       "block_order": [
         "eyebrow",
         "title",
+        "review_stars",
         "price",
         "finish_swatches",
         "variant_picker",
@@ -123,10 +128,17 @@
         "padding_top": 36,
         "padding_bottom": 0
       }
+    },
+    "reviews": {
+      "type": "regnum-reviews",
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
     }
   },
   "order": [
     "main",
-    "disclosures"
+    "disclosures",
+    "reviews"
   ]
 }

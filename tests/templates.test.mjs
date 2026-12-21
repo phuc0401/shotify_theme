@@ -116,21 +116,24 @@ test('homepage trust bar and newsletter', () => {
 
 test('product page block order and settings', () => {
   const t = readJson('templates/product.json');
-  assert.deepEqual(t.order, ['main', 'disclosures']);
+  assert.deepEqual(t.order, ['main', 'disclosures', 'reviews']);
+  assert.deepEqual([t.sections.reviews.type, t.sections.reviews.settings.color_scheme], ['regnum-reviews', 'scheme-1']);
   assert.ok(!Object.values(t.sections).some((s) => s.type === 'related-products'));
   const main = t.sections.main;
   assert.equal(main.settings.color_scheme, 'scheme-1');
   const b = blocksOf(main);
   assert.deepEqual(b.map((x) => x.type), [
-    'text', 'title', 'price', 'finish_swatches', 'variant_picker', 'buy_buttons', 'description', 'icon-with-text',
+    'text', 'title', 'review_stars', 'price', 'finish_swatches', 'variant_picker', 'buy_buttons', 'description', 'icon-with-text',
     'collapsible_tab', 'collapsible_tab', 'collapsible_tab', 'collapsible_tab',
   ]);
   assert.deepEqual(b[0].settings, { text: 'Tennis Chain · 5A Cubic Zirconia', text_style: 'uppercase' });
-  assert.equal(b[2].settings.show_savings, true);
-  assert.equal(b[4].settings.picker_type, 'button');
-  assert.equal(b[5].settings.show_dynamic_checkout, true);
+  const only = (type) => b.find((x) => x.type === type).settings;
+  assert.equal(only('price').show_savings, true);
+  assert.equal(only('variant_picker').picker_type, 'button');
+  assert.equal(only('buy_buttons').show_dynamic_checkout, true);
+  const perks = only('icon-with-text');
   assert.deepEqual(
-    [b[7].settings.layout, b[7].settings.icon_1, b[7].settings.heading_1, b[7].settings.icon_2, b[7].settings.heading_2, b[7].settings.icon_3, b[7].settings.heading_3],
+    [perks.layout, perks.icon_1, perks.heading_1, perks.icon_2, perks.heading_2, perks.icon_3, perks.heading_3],
     ['horizontal', 'truck', 'Free US Shipping', 'check_mark', 'Quality Promise · Free replacement', 'box', 'Velvet Pouch Included'],
   );
 });
