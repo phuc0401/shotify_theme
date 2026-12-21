@@ -1,0 +1,10 @@
+{% doc %}
+  Star rating from the Judge.me app. Judge.me's own Liquid code; stays empty until the app is
+  installed and the product has a review.
+
+  @param {product} product - Product whose rating is shown
+
+  @example
+  {% render 'regnum-review-stars', product: product %}
+{% enddoc %}
+<div class='jdgm-widget jdgm-preview-badge' data-id='{{ product.id }}'>{{ product.metafields.judgeme.badge }}</div>

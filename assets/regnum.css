@@ -713,3 +713,13 @@ h5,
 .collapsible-content__heading {
   text-transform: uppercase;
 }
+
+/* ---------- Reviews (Judge.me app) ---------- */
+/* Both pieces are empty until the app fills them, so they must not leave a gap. */
+.product__info-container > .regnum-stars {
+  margin: 0;
+}
+
+.regnum-reviews .jdgm-review-widget:not(:empty) {
+  padding-block: 4.8rem;
+}

@@ -1,0 +1,50 @@
+{%- comment -%}
+  Review box of the Judge.me app: average rating, reviews and the "Write a review" button.
+  The markup is Judge.me's own Liquid code (judge.me/help, "Liquid code for Judge.me widgets").
+  The app fills it in once it is installed and its app embed is on; until then nothing shows.
+  Do not also add the app's Review Widget block to this page, or the box appears twice.
+{%- endcomment -%}
+{%- liquid
+  assign has_legacy = false
+  if product.metafields.judgeme.widget.size > 20
+    assign has_legacy = true
+  endif
+-%}
+<div class="regnum-reviews color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width">
+    <div style='clear:both'></div>
+    <div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>
+      {%- if has_legacy -%}
+        <div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>
+      {%- endif -%}
+    </div>
+    {%- if product.metafields.judgeme.review_widget_data -%}
+      <script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Reviews (Judge.me)",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1",
+      "info": "Reviews appear here once the Judge.me app is installed and switched on under App embeds."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews (Judge.me)"
+    }
+  ]
+}
+{% endschema %}

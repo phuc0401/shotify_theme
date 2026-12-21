@@ -106,6 +106,10 @@
                       </h2>
                     </a>
                   </div>
+                {%- when 'review_stars' -%}
+                  <div class="regnum-stars" {{ block.shopify_attributes }}>
+                    {%- render 'regnum-review-stars', product: product -%}
+                  </div>
                 {%- when 'finish_swatches' -%}
                   <div {{ block.shopify_attributes }}>
                     {%- render 'regnum-finish-swatches', product: product -%}
@@ -801,6 +805,11 @@
     {
       "type": "title",
       "name": "t:sections.main-product.blocks.title.name",
+      "limit": 1
+    },
+    {
+      "type": "review_stars",
+      "name": "Stars (Judge.me)",
       "limit": 1
     },
     {
