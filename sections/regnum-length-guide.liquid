@@ -5,7 +5,7 @@
   19 units per 2", so 16" sits at the base of the neck (73) and 24" on the upper chest (149).
 {%- endcomment -%}
 <div class="regnum-length color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width regnum-section">
+  <div class="page-width regnum-section{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     {%- if section.settings.heading != blank -%}
       <h2 class="regnum-section__heading h2">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}

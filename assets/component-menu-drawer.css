@@ -16,7 +16,7 @@
   opacity: 0;
   visibility: hidden;
   z-index: 2;
-  transition: opacity 0s, visibility 0s;
+  transition: opacity var(--duration-default) ease, visibility var(--duration-default) ease;
 }
 
 menu-drawer > details[open] > summary::before {
@@ -49,13 +49,14 @@ menu-drawer > details[open] > summary::before {
 
 .js details[open] > .menu-drawer,
 .js details[open] > .menu-drawer__submenu {
-  transition: transform var(--duration-default) ease, visibility var(--duration-default) ease;
+  transition: transform var(--duration-default) var(--ease-drawer), visibility var(--duration-default) var(--ease-drawer);
 }
 
 .js details[open].menu-opening > .menu-drawer,
 details[open].menu-opening > .menu-drawer__submenu {
   transform: translateX(0);
   visibility: visible;
+  transition-duration: var(--duration-medium);
 }
 
 .js .menu-drawer__navigation .submenu-open {

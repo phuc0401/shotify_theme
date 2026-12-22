@@ -7,7 +7,6 @@
   height: 100%;
   display: flex;
   justify-content: flex-end;
-  background-color: rgba(var(--color-foreground), 0.5);
   transition: visibility var(--duration-default) ease;
 }
 
@@ -26,7 +25,7 @@
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform var(--duration-default) ease;
+  transition: transform var(--duration-default) var(--ease-drawer);
 }
 
 .drawer__inner-empty {
@@ -66,6 +65,7 @@ cart-drawer:not(.is-empty) .cart-drawer__collection {
 
 .drawer.active .drawer__inner {
   transform: translateX(0);
+  transition-duration: var(--duration-medium);
 }
 
 .drawer__header {
@@ -147,12 +147,21 @@ cart-drawer {
   height: 100%;
 }
 
+/* The dim behind the cart fades in and out with it instead of popping. */
 .cart-drawer__overlay {
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
+  background-color: rgba(var(--color-foreground), 0.5);
+  opacity: 0;
+  transition: opacity var(--duration-default) ease;
+}
+
+.drawer.active .cart-drawer__overlay {
+  opacity: 1;
+  transition-duration: var(--duration-medium);
 }
 
 .cart-drawer__overlay:empty {

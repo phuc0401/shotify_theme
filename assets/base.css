@@ -601,6 +601,8 @@ details > * {
   --duration-extra-longer: 750ms;
   --duration-extended: 3s;
   --ease-out-slow: cubic-bezier(0, 0, 0.3, 1);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --animation-slide-in: slideIn var(--duration-extra-long) var(--ease-out-slow) forwards;
   --animation-fade-in: fadeIn var(--duration-extra-long) var(--ease-out-slow);
 }
@@ -2335,15 +2337,15 @@ input[type='checkbox'] {
 }
 
 .shopify-section-header-hidden {
-  top: calc(-1 * var(--header-height));
+  transform: translateY(-100%);
 }
 
 .shopify-section-header-hidden.menu-open {
-  top: 0;
+  transform: none;
 }
 
 .section-header.animate {
-  transition: top 0.15s ease-out;
+  transition: transform 0.15s ease-out;
 }
 
 .shopify-section-group-header-group {
@@ -2781,7 +2783,7 @@ details[open] > .header__icon--menu .icon-hamburger {
 
 .js details > .header__submenu {
   opacity: 0;
-  transform: translateY(-1.5rem);
+  transform: translateY(-0.8rem);
 }
 
 details[open] > .header__submenu {
@@ -2929,7 +2931,8 @@ details-disclosure > details {
 @keyframes animateMenuOpen {
   0% {
     opacity: 0;
-    transform: translateY(-1.5rem);
+    transform: translateY(-0.8rem);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   100% {
@@ -3319,7 +3322,7 @@ details-disclosure > details {
   }
 
   .scroll-trigger.animate--slide-in {
-    transform: translateY(2rem);
+    transform: translateY(0.8rem);
   }
 
   .scroll-trigger:not(.scroll-trigger--offscreen).animate--fade-in {
@@ -3348,7 +3351,7 @@ details-disclosure > details {
 
   @keyframes slideIn {
     from {
-      transform: translateY(2rem);
+      transform: translateY(0.8rem);
       opacity: 0.01;
     }
     to {

@@ -380,27 +380,19 @@
   outline: 0;
 }
 
-@media screen and (min-width: 990px) {
-  .card .media.media--hover-effect > img:only-child,
-  .card-wrapper .media.media--hover-effect > img:only-child {
-    transition: transform var(--duration-long) ease;
-  }
+/* The second photo fades over the front one, the same way in and out. The front photo stays
+   put underneath so the swap never dims, and neither photo zooms: quiet suits the brand. */
+.card-wrapper .media.media--hover-effect > img + img {
+  transition: opacity 250ms ease;
+}
 
-  .card:hover .media.media--hover-effect > img:first-child:only-child,
-  .card-wrapper:hover .media.media--hover-effect > img:first-child:only-child {
-    transform: scale(1.03);
-  }
-
-  .card-wrapper:hover .media.media--hover-effect > img:first-child:not(:only-child) {
-    opacity: 0;
-  }
-
+@media screen and (min-width: 990px) and (hover: hover) and (pointer: fine) {
   .card-wrapper:hover .media.media--hover-effect > img + img {
     opacity: 1;
-    transition: transform var(--duration-long) ease;
-    transform: scale(1.03);
   }
+}
 
+@media screen and (min-width: 990px) {
   .underline-links-hover:hover a {
     text-decoration: underline;
     text-underline-offset: 0.3rem;

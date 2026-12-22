@@ -35,6 +35,8 @@ if (!customElements.get('media-gallery')) {
         if (!activeMedia) {
           return;
         }
+        // Sizes that share the photo already on screen must not move the page or the photo strip.
+        const alreadyShown = activeMedia.classList.contains('is-active');
         this.elements.viewer.querySelectorAll('[data-media-id]').forEach((element) => {
           element.classList.remove('is-active');
         });
@@ -51,8 +53,9 @@ if (!customElements.get('media-gallery')) {
           if (this.elements.viewer.slider) this.elements.viewer.resetPages();
         }
 
-        this.preventStickyHeader();
+        if (!alreadyShown) this.preventStickyHeader();
         window.setTimeout(() => {
+          if (alreadyShown) return;
           if (!this.mql.matches || this.elements.thumbnails) {
             activeMedia.parentElement.scrollTo({ left: activeMedia.offsetLeft });
           }
@@ -60,7 +63,8 @@ if (!customElements.get('media-gallery')) {
           // Don't scroll if the image is already in view
           if (activeMediaRect.top > -0.5) return;
           const top = activeMediaRect.top + window.scrollY;
-          window.scrollTo({ top: top, behavior: 'smooth' });
+          const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: top, behavior: calm ? 'auto' : 'smooth' });
         });
         this.playActiveMedia(activeMedia);
 

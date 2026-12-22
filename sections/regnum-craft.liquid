@@ -2,7 +2,7 @@
   assign craft_alt = section.settings.image.alt | default: 'Close-up of prong-set cubic zirconia stones on a tennis chain'
 -%}
 <div class="regnum-craft color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width regnum-section regnum-craft__inner">
+  <div class="page-width regnum-section regnum-craft__inner{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     <div class="regnum-craft__media">
       {%- if section.settings.image != blank -%}
         {{

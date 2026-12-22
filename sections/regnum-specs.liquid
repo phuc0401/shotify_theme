@@ -1,5 +1,5 @@
 <div class="regnum-specs color-{{ section.settings.color_scheme }} gradient">
-  <div class="page-width regnum-section">
+  <div class="page-width regnum-section{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
     {%- if section.settings.eyebrow != blank -%}
       <p class="regnum-eyebrow regnum-eyebrow--center">{{ section.settings.eyebrow | escape }}</p>
     {%- endif -%}
