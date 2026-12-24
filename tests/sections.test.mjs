@@ -44,6 +44,11 @@ test('hero: one button to shop, then a text link to the size guide', async () =>
   assert.ok(!html.includes('button--secondary'));
 });
 
+test('hero photo is fetched for the full width of the screen', async () => {
+  const html = await renderFile('sections/regnum-hero.liquid', sec({ image: null, fallback_image: 'regnum-hero.jpg' }));
+  assert.match(html, /sizes="100vw"/);
+});
+
 test('hero heading wraps instead of overflowing', () => {
   assert.match(read('assets/regnum.css'), /\.regnum-hero__heading \{[^}]*overflow-wrap: break-word;/);
 });
@@ -194,7 +199,7 @@ test('bundled photos offer smaller copies to phones and the full file to sharp s
 
 test('every section serves its bundled photo at the size it is shown', async () => {
   const cases = [
-    ['sections/regnum-hero.liquid', sec({ fallback_image: 'a.jpg' }), 2000, '(min-width: 1170px) 55vw, (min-width: 750px) 640px, 100vw'],
+    ['sections/regnum-hero.liquid', sec({ fallback_image: 'a.jpg' }), 2000, '100vw'],
     ['sections/regnum-craft.liquid', sec({ fallback_image: 'a.jpg' }), 1350, '(min-width: 750px) 50vw, 100vw'],
     ['sections/regnum-width-tiles.liquid', sec({}, [{ type: 'width', settings: { width_label: '3mm', name: 'Subtle', fallback_image: 'a.jpg' } }]), 800, '(min-width: 990px) 720px, 100vw'],
     [GRID, sec({ image_ratio: 'wide', columns_desktop: '4' }, gridItems()), 900, '(min-width: 990px) 25vw, 50vw'],

@@ -43,8 +43,13 @@ test('spacing steps: 144 is 96 on phones, 72 is 48, 24 stays 24', () => {
   }
 });
 
-test('nothing is centred and no section has an eyebrow', () => {
-  assert.doesNotMatch(css(), /text-align:\s*center|justify-content:\s*center|regnum-eyebrow/);
+test('only the hero is centred, and no section has an eyebrow', () => {
+  for (const r of cssRules(css())) {
+    if (/text-align:\s*center|justify-content:\s*center/.test(r.body)) {
+      assert.ok(r.selectors.every((s) => s.startsWith('.regnum-hero')), r.selectors.join(', '));
+    }
+  }
+  assert.doesNotMatch(css(), /regnum-eyebrow/);
   for (const f of ['regnum-hero', 'regnum-craft', 'regnum-image-grid', 'regnum-specs']) {
     assert.ok(!schema(f).settings.some((s) => s.id === 'eyebrow'), f);
     assert.doesNotMatch(read(`sections/${f}.liquid`), /regnum-eyebrow/, f);
@@ -119,13 +124,28 @@ test('product title is h2-sized and prices use even-width numbers', () => {
   assert.match(css(), /\.price \{[^}]*font-variant-numeric: tabular-nums lining-nums;/);
 });
 
-// 100vw counts a classic scrollbar (Windows), while the page-width sections centre inside the
-// space next to it, so a vw-based hero inset sat 7.5px right of every section below it.
-test('the hero text lines up with the sections below when the browser shows a scrollbar', () => {
-  assert.equal(lastDecl('.regnum-hero', '', 'container-type'), 'inline-size');
-  const pad = lastDecl('.regnum-hero__content', DESK, 'padding');
-  assert.doesNotMatch(pad, /vw/);
-  assert.match(pad, /calc\(\(100cqw - var\(--page-width\)\) \/ 2 \+ 5rem\)/);
+// The hero is the one centred moment: the photo fills the band (nearly the whole first screen on a
+// computer), dimmed so the white capitals read over the stones, with the text centred on top.
+test('the hero photo fills the band, dimmed, with its text centred over it', () => {
+  assert.equal(lastDecl('.regnum-hero__inner', '', 'grid-template-areas'), "'stack'");
+  for (const sel of ['.regnum-hero__media', '.regnum-hero__content']) assert.equal(lastDecl(sel, '', 'grid-area'), 'stack', sel);
+  assert.equal(lastDecl('.regnum-hero__content', '', 'text-align'), 'center');
+  assert.equal(lastDecl('.regnum-hero__actions', '', 'justify-content'), 'center');
+  assert.match(lastDecl('.regnum-hero__img', '', 'filter'), /^brightness\(0\.[4-7]\d*\)$/);
+  assert.match(lastDecl('.regnum-hero__inner', '', 'min-height'), /svh/);
+  assert.match(lastDecl('.regnum-hero__inner', DESK, 'min-height'), /svh/);
+});
+
+test('the hero photo sits behind the text and never sets the height of the band', () => {
+  // A square photo left in the flow makes the band as tall as the screen is wide.
+  assert.equal(lastDecl('.regnum-hero__img', '', 'position'), 'absolute');
+  assert.equal(lastDecl('.regnum-hero__img', '', 'inset'), '0');
+  assert.equal(lastDecl('.regnum-hero__media', '', 'position'), 'relative');
+});
+
+test('the hero sentence is set in small spaced capitals, like an engraving under the line', () => {
+  assert.equal(lastDecl('.regnum-hero__text', '', 'text-transform'), 'uppercase');
+  assert.equal(lastDecl('.regnum-hero__text', '', 'letter-spacing'), '0.16em');
 });
 
 // ---------- Finishing touches (from the final review) ----------

@@ -345,74 +345,75 @@ h5,
 
 
 /* ---------- Hero ---------- */
-/* The hero measures its own width (cqw) rather than the viewport (vw): vw includes a classic
-   scrollbar, which put the text 7.5px right of the sections below on Windows. */
-.regnum-hero {
-  container-type: inline-size;
-}
-
+/* The one centred moment: the photo fills the band, dimmed so the white capitals read over the
+   stones, and the line, the sentence and the two links sit centred on top of it. */
 .regnum-hero__inner {
   display: grid;
-  grid-template-areas: 'media' 'content';
+  grid-template-areas: 'stack';
+  min-height: 76svh;
 }
 
 .regnum-hero__media {
-  grid-area: media;
+  grid-area: stack;
   position: relative;
-  aspect-ratio: 1 / 1;
   overflow: hidden;
 }
 
 .regnum-hero__img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 40%;
+  filter: brightness(0.55);
 }
 
 .regnum-hero__content {
-  grid-area: content;
-  padding: 3.2rem 1.5rem 5.6rem;
+  grid-area: stack;
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  max-width: 84rem;
+  padding: 6.4rem 2rem;
+  text-align: center;
 }
 
 .regnum-hero__heading {
-  margin: 0 0 2.4rem;
+  margin: 0 0 2rem;
   text-wrap: balance;
   overflow-wrap: break-word;
   color: rgb(var(--color-foreground));
 }
 
 .regnum-hero__text {
-  margin: 0 0 3.2rem;
-  max-width: 44rem;
-  font-size: 1.8rem;
-  line-height: 1.6;
-  color: var(--regnum-muted);
+  margin: 0 auto 3.6rem;
+  max-width: 60rem;
+  font-family: var(--regnum-font-ui);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.9;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.85);
 }
 
 .regnum-hero__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2.4rem;
+  justify-content: center;
+  gap: 2.4rem 3.2rem;
 }
 
 @media screen and (min-width: 750px) {
   .regnum-hero__inner {
-    grid-template-areas: 'content media';
-    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-    align-items: center;
-    min-height: 64rem;
+    min-height: max(56rem, calc(100svh - 14rem));
   }
 
-  .regnum-hero__media {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 64rem;
-  }
-
-  .regnum-hero__content {
-    padding: 8rem 4rem 8rem max(5rem, calc((100cqw - var(--page-width)) / 2 + 5rem));
+  .regnum-hero__text {
+    font-size: 1.3rem;
   }
 }
 

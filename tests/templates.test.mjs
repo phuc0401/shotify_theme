@@ -58,8 +58,8 @@ test('homepage hero copy and links', () => {
   assert.deepEqual(hero.settings, {
     color_scheme: 'scheme-2',
     fallback_image: 'regnum-hero.jpg',
-    heading: 'One line of light.',
-    text: 'Prong-set cubic zirconia, 3mm to 6mm wide, gold plated or silver-tone.',
+    heading: 'One line of light',
+    text: 'Prong-set cubic zirconia, 3mm to 6mm, gold plated or silver-tone',
     button_label_1: 'Shop the chains',
     button_link_1: '/collections/all',
     button_label_2: 'Find your size',
