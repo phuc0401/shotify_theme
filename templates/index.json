@@ -31,7 +31,7 @@
         "color_scheme": "scheme-1",
         "image_ratio": "square",
         "image_shape": "default",
-        "show_secondary_image": true,
+        "show_secondary_image": false,
         "show_vendor": false,
         "show_rating": false,
         "quick_add": "none",
@@ -289,7 +289,7 @@
         "color_scheme": "scheme-2",
         "heading": "How it's built",
         "text": "",
-        "fallback_image": "regnum-craft.jpg",
+        "fallback_image": "",
         "spacing_top": "72",
         "spacing_bottom": "72"
       }

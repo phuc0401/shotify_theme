@@ -71,7 +71,7 @@ test('homepage: the chains', () => {
   const s = readJson('templates/index.json').sections.shop_by_finish.settings;
   assert.deepEqual([s.title, s.heading_size, s.show_description, s.description, s.products_to_show, s.columns_desktop, s.color_scheme, s.padding_top, s.padding_bottom],
     ['The chains', 'h2', false, '', 2, 2, 'scheme-1', 100, 100]);
-  assert.deepEqual([s.collection, s.image_ratio, s.show_secondary_image, s.show_view_all], ['tennis-chains', 'square', true, false]);
+  assert.deepEqual([s.collection, s.image_ratio, s.show_secondary_image, s.show_view_all], ['tennis-chains', 'square', false, false]);
 });
 
 test('homepage widths and length guide', () => {
@@ -229,10 +229,10 @@ test('reviews slot accepts a review app block, not typed-in content', () => {
   assert.ok(!reviewSlotOk(withText), 'typed-in block rejected');
 });
 
-test("homepage: how it's built", () => {
+test("homepage: how it's built is a spec list with no photo, so no light picture sits on the black band", () => {
   const s = home().specs;
   assert.deepEqual([s.settings.color_scheme, s.settings.heading, s.settings.text, s.settings.fallback_image, s.settings.spacing_top, s.settings.spacing_bottom],
-    ['scheme-2', "How it's built", '', 'regnum-craft.jpg', '72', '72']);
+    ['scheme-2', "How it's built", '', '', '72', '72']);
   assert.deepEqual(blocksOf(s).map((b) => [b.type, b.settings.label, b.settings.value]), [
     ['row', 'Style', '1-row tennis chain'],
     ['row', 'Stones', '5A cubic zirconia, cut to catch the light'],
