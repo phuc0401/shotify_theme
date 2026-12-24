@@ -312,7 +312,7 @@ h5,
   color: var(--regnum-muted);
 }
 
-.regnum-section__heading + .regnum-widths__grid,
+.regnum-section__heading + .regnum-widths__list,
 .regnum-section__heading + .regnum-length__inner {
   margin-top: 4rem;
 }
@@ -403,27 +403,48 @@ h5,
   }
 }
 
-/* ---------- Width tiles ---------- */
-.regnum-widths__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.4rem 1.6rem;
+/* ---------- Loupe band (width tiles) ---------- */
+/* One row per width: the measurement on the left, the strip photo enlarged on the right,
+   a hairline above each row like a ruler mark. */
+.regnum-widths__list {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.15);
 }
 
-@media screen and (min-width: 990px) {
-  .regnum-widths__grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 3.2rem;
-  }
+.regnum-widths__row {
+  display: grid;
+  gap: 1.6rem;
+  padding: 2.4rem 0;
+  border-top: 1px solid rgba(var(--color-foreground), 0.15);
+}
+
+.regnum-widths__measure {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+}
+
+.regnum-widths__label {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: 3.6rem;
+  line-height: 1;
+  letter-spacing: var(--regnum-tracking-heading);
+  color: rgb(var(--color-foreground));
+}
+
+.regnum-widths__name {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--regnum-muted);
 }
 
 .regnum-widths__media {
   aspect-ratio: 2 / 1;
   overflow: hidden;
-  background: var(--regnum-white);
+  background: rgb(var(--color-background));
 }
 
 .regnum-widths__img {
@@ -433,18 +454,30 @@ h5,
   object-fit: cover;
 }
 
-.regnum-widths__label {
-  margin: 1.6rem 0 0.2rem;
-  font-family: var(--font-heading-family);
-  font-size: 2rem;
-  letter-spacing: var(--regnum-tracking-heading);
-  color: rgb(var(--color-foreground));
+.regnum-widths__more {
+  margin: 3.2rem 0 0;
 }
 
-.regnum-widths__name {
-  margin: 0;
-  font-size: 1.2rem;
-  color: var(--regnum-muted);
+@media screen and (min-width: 750px) {
+  .regnum-widths__label {
+    font-size: 4.8rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .regnum-widths__row {
+    grid-template-columns: 24rem minmax(0, 72rem);
+    gap: 4.8rem;
+    align-items: center;
+  }
+
+  .regnum-widths__measure {
+    display: block;
+  }
+
+  .regnum-widths__name {
+    margin-top: 0.8rem;
+  }
 }
 
 /* ---------- Craft ---------- */

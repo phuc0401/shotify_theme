@@ -26,7 +26,10 @@ const LENGTH_NOTE = '<p>Most men choose 20" or 22". Going wider? Go a little lon
 
 function assertWidthTiles(sec) {
   assert.equal(sec.type, 'regnum-width-tiles');
-  assert.equal(sec.settings.heading, 'Choose Your Presence');
+  assert.deepEqual(
+    [sec.settings.heading, sec.settings.subheading, sec.settings.color_scheme],
+    ['Four widths', 'Shown enlarged, so you can see every prong.', 'scheme-2'],
+  );
   assert.deepEqual(
     blocksOf(sec).map((b) => [b.type, b.settings.width_label, b.settings.name, b.settings.fallback_image]),
     WIDTHS.map(([w, n]) => ['width', w, n, `regnum-width-${w}.jpg`]),
@@ -84,7 +87,10 @@ test('homepage shop by finish', () => {
 test('homepage width tiles, craft and length guide', () => {
   const [, , widths, craft, length] = ordered(readJson('templates/index.json'));
   assertWidthTiles(widths);
-  assert.equal(widths.settings.color_scheme, 'scheme-1');
+  assert.deepEqual(
+    [widths.settings.link_label, widths.settings.link_url, widths.settings.spacing_top, widths.settings.spacing_bottom],
+    ['Compare widths in the size guide', '/pages/size-guide', '144', '144'],
+  );
   assert.equal(craft.settings.color_scheme, 'scheme-2');
   assert.equal(craft.settings.heading, 'Set to catch every light.');
   assert.deepEqual(blocksOf(craft).map((b) => b.settings.text), [
@@ -187,6 +193,7 @@ test('size guide page', () => {
   const s = ordered(t);
   assert.deepEqual(s.map((x) => x.type), ['main-page', 'regnum-width-tiles', 'regnum-length-guide']);
   assertWidthTiles(s[1]);
+  assert.ok(!s[1].settings.link_label, 'no link to the page it is on');
   assertLengthGuide(s[2]);
 });
 

@@ -4,24 +4,30 @@
       <h2 class="regnum-section__heading h2">{{ section.settings.heading | escape }}</h2>
     {%- endif -%}
     {%- if section.settings.subheading != blank -%}
-      <p class="regnum-section__sub">{{ section.settings.subheading | escape }}</p>
+      <p class="regnum-section__lede">{{ section.settings.subheading | escape }}</p>
     {%- endif -%}
-    <ul class="regnum-widths__grid" role="list">
+    <ul class="regnum-widths__list" role="list">
       {%- for block in section.blocks -%}
         {%- liquid
           assign tile_alt = block.settings.width_label | append: ' tennis chain, ' | append: block.settings.name
         -%}
-        <li class="regnum-widths__tile" {{ block.shopify_attributes }}>
+        <li class="regnum-widths__row" {{ block.shopify_attributes }}>
+          <div class="regnum-widths__measure">
+            <p class="regnum-widths__label">{{ block.settings.width_label | escape }}</p>
+            {%- if block.settings.name != blank -%}
+              <p class="regnum-widths__name">{{ block.settings.name | escape }}</p>
+            {%- endif -%}
+          </div>
           {%- if block.settings.image != blank or block.settings.fallback_image != blank -%}
           <div class="regnum-widths__media">
             {%- if block.settings.image != blank -%}
               {{
                 block.settings.image
-                | image_url: width: 900
+                | image_url: width: 1440
                 | image_tag:
                   class: 'regnum-widths__img',
-                  widths: '300, 450, 600, 900',
-                  sizes: '(min-width: 990px) 25vw, 50vw',
+                  widths: '400, 720, 1080, 1440',
+                  sizes: '(min-width: 990px) 720px, 100vw',
                   alt: tile_alt,
                   loading: 'lazy'
               }}
@@ -30,7 +36,7 @@
                 file: block.settings.fallback_image,
                 width: 800,
                 height: 400,
-                sizes: '(min-width: 990px) 25vw, 50vw',
+                sizes: '(min-width: 990px) 720px, 100vw',
                 class: 'regnum-widths__img',
                 alt: tile_alt,
                 loading: 'lazy'
@@ -38,11 +44,14 @@
             {%- endif -%}
           </div>
           {%- endif -%}
-          <p class="regnum-widths__label">{{ block.settings.width_label | escape }}</p>
-          <p class="regnum-widths__name">{{ block.settings.name | escape }}</p>
         </li>
       {%- endfor -%}
     </ul>
+    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+      <p class="regnum-widths__more">
+        <a class="regnum-link" href="{{ section.settings.link_url }}">{{ section.settings.link_label | escape }}</a>
+      </p>
+    {%- endif -%}
   </div>
 </div>
 
@@ -76,8 +85,10 @@
       ],
       "default": "72"
     },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose Your Presence" },
-    { "type": "text", "id": "subheading", "label": "Subheading" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Four widths" },
+    { "type": "text", "id": "subheading", "label": "Text" },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" }
   ],
   "blocks": [
     {

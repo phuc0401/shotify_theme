@@ -50,8 +50,11 @@
         "width_6mm"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
-        "heading": "Choose Your Presence"
+        "color_scheme": "scheme-2",
+        "heading": "Four widths",
+        "subheading": "Shown enlarged, so you can see every prong.",
+        "spacing_top": "72",
+        "spacing_bottom": "72"
       }
     },
     "length": {

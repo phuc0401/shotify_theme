@@ -84,8 +84,13 @@
         "width_6mm"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
-        "heading": "Choose Your Presence"
+        "color_scheme": "scheme-2",
+        "heading": "Four widths",
+        "subheading": "Shown enlarged, so you can see every prong.",
+        "link_label": "Compare widths in the size guide",
+        "link_url": "/pages/size-guide",
+        "spacing_top": "144",
+        "spacing_bottom": "144"
       }
     },
     "craft": {

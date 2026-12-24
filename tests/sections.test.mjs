@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderFile, read, ROOT } from './helpers/liquid.mjs';
+import { cssRules, decl } from './helpers/css.mjs';
 
 const sec = (settings, blocks = []) => ({
   section: {
@@ -54,11 +55,40 @@ test('hero buttons render only when labelled', async () => {
 });
 
 test('width tiles render name, label and fallback per block', async () => {
-  const html = await renderFile('sections/regnum-width-tiles.liquid', sec({ heading: 'Choose Your Presence' }, widthBlocks()));
-  for (const s of ['3mm', 'Subtle', '6mm', 'Statement', '/assets/regnum-width-3mm.jpg', 'Choose Your Presence']) {
+  const html = await renderFile('sections/regnum-width-tiles.liquid', sec({ heading: 'Four widths' }, widthBlocks()));
+  for (const s of ['3mm', 'Subtle', '6mm', 'Statement', '/assets/regnum-width-3mm.jpg', 'Four widths']) {
     assert.ok(html.includes(s), s);
   }
   assert.ok(!html.includes('placeholder'));
+});
+
+test('loupe band: one row per width, the measurement beside its photo', async () => {
+  const html = await renderFile('sections/regnum-width-tiles.liquid', sec({ heading: 'Four widths', subheading: 'Shown enlarged, so you can see every prong.' }, widthBlocks()));
+  assert.equal((html.match(/class="regnum-widths__row"/g) || []).length, 4);
+  assert.match(html, /<li class="regnum-widths__row"[^>]*>\s*<div class="regnum-widths__measure">\s*<p class="regnum-widths__label">3mm<\/p>\s*<p class="regnum-widths__name">Subtle<\/p>\s*<\/div>\s*<div class="regnum-widths__media">/);
+  assert.ok(html.includes('<p class="regnum-section__lede">Shown enlarged, so you can see every prong.</p>'));
+  assert.doesNotMatch(html.split('regnum-widths__list')[1].split('</ul>')[0], /<a\b/, 'rows are not links');
+});
+
+test('loupe band link renders only with both label and url', async () => {
+  const both = await renderFile('sections/regnum-width-tiles.liquid', sec({ heading: 'H', link_label: 'Compare widths in the size guide', link_url: '/pages/size-guide' }, widthBlocks()));
+  assert.match(both, /<a class="regnum-link" href="\/pages\/size-guide">Compare widths in the size guide<\/a>/);
+  const labelOnly = await renderFile('sections/regnum-width-tiles.liquid', sec({ heading: 'H', link_label: 'Compare', link_url: '' }, widthBlocks()));
+  assert.ok(!labelOnly.includes('regnum-link'));
+});
+
+test('a width row without a name shows only the measurement', async () => {
+  const html = await renderFile('sections/regnum-width-tiles.liquid', sec({ heading: 'H' }, [{ type: 'width', settings: { width_label: '7mm', name: '', image: null, fallback_image: 'regnum-width-6mm.jpg' } }]));
+  assert.ok(html.includes('7mm'));
+  assert.ok(!html.includes('regnum-widths__name'));
+});
+
+test('loupe band rows: a measurement column and a 2:1 photo column', () => {
+  const rules = cssRules(read('assets/regnum.css'));
+  const at = (sel, media, prop) => rules.filter((r) => r.selectors?.includes(sel) && r.media.join() === media).map((r) => decl(r.body, prop)).filter(Boolean).at(-1);
+  assert.equal(at('.regnum-widths__row', '@media screen and (min-width: 990px)', 'grid-template-columns'), '24rem minmax(0, 72rem)');
+  assert.equal(at('.regnum-widths__media', '', 'aspect-ratio'), '2 / 1');
+  assert.equal(at('.regnum-widths__row', '', 'border-top'), '1px solid rgba(var(--color-foreground), 0.15)');
 });
 
 test('width tile fallback images are 2:1 strips', async () => {
@@ -133,7 +163,7 @@ test('every section serves its bundled photo at the size it is shown', async () 
   const cases = [
     ['sections/regnum-hero.liquid', sec({ fallback_image: 'a.jpg' }), 2000, '(min-width: 1170px) 55vw, (min-width: 750px) 640px, 100vw'],
     ['sections/regnum-craft.liquid', sec({ fallback_image: 'a.jpg' }), 1350, '(min-width: 750px) 50vw, 100vw'],
-    ['sections/regnum-width-tiles.liquid', sec({}, [{ type: 'width', settings: { width_label: '3mm', name: 'Subtle', fallback_image: 'a.jpg' } }]), 800, '(min-width: 990px) 25vw, 50vw'],
+    ['sections/regnum-width-tiles.liquid', sec({}, [{ type: 'width', settings: { width_label: '3mm', name: 'Subtle', fallback_image: 'a.jpg' } }]), 800, '(min-width: 990px) 720px, 100vw'],
     [GRID, sec({ image_ratio: 'wide', columns_desktop: '4' }, gridItems()), 900, '(min-width: 990px) 25vw, 50vw'],
   ];
   for (const [file, ctx, full, sizes] of cases) {
