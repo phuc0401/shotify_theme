@@ -185,6 +185,52 @@ test('the newsletter keeps the left edge of the footer columns', () => {
   assert.equal(lastDecl('.footer .newsletter-form', '', 'margin'), '0');
 });
 
+// ---------- Product page ----------
+
+test('photos and details split the product page 55/45, so the title and size boxes have room', () => {
+  assert.equal(readJson('templates/product.json').sections.main.settings.media_size, 'medium');
+});
+
+test('size choices sit on one row in equal boxes', () => {
+  const box = '.product-form__input.product-form__input--pill';
+  assert.equal(lastDecl(box, '', 'display'), 'flex');
+  assert.equal(lastDecl(box, '', 'flex-wrap'), 'nowrap');
+  assert.equal(lastDecl(box, '', 'gap'), '0.8rem');
+  // Dawn's pill rule is (0,2,2) and loads after this file: the extra class wins.
+  const pill = `${box} input[type='radio'] + label`;
+  assert.deepEqual(['flex', 'min-width', 'margin', 'padding'].map((p) => lastDecl(pill, '', p)), ['1 1 0', '0', '0', '1.1rem 0.4rem']);
+});
+
+test('perk labels under the icons are small spaced capitals, not headings', () => {
+  const sel = '.icon-with-text .h4';
+  assert.equal(lastDecl(sel, '', 'font-family'), 'var(--regnum-font-ui)');
+  assert.equal(lastDecl(sel, '', 'font-size'), '1.1rem');
+  assert.equal(lastDecl(sel, '', 'font-weight'), '500');
+  assert.equal(lastDecl(sel, '', 'text-transform'), 'uppercase');
+  assert.equal(lastDecl(sel, '', 'letter-spacing'), 'var(--regnum-tracking-label)');
+});
+
+test('with two chains, the shop page shows them two to a row, as large as on the homepage', () => {
+  const grid = readJson('templates/collection.json').sections['product-grid'].settings;
+  assert.deepEqual([grid.columns_desktop, grid.columns_mobile], [2, '2']);
+});
+
+// Dawn tints these backdrops with the text colour, which is white on this theme. Each selector
+// outranks Dawn's own: several of Dawn's files load after this one.
+const SCRIMS = [
+  ['.drawer .cart-drawer__overlay', 'background-color'],
+  [".header__icon--menu[aria-expanded='true']::before", 'background'],
+  ['.mobile-facets__wrapper .mobile-facets', 'background-color'],
+  ['.js menu-drawer.mobile-facets__wrapper > details > summary::before', 'background'],
+  ['.js menu-drawer.mobile-facets__wrapper > details[open]:not(.menu-opening) > summary::before', 'background'],
+  ['body .cart-disclosure-modal', 'background'],
+];
+
+test('backdrops behind the cart, the phone menu and the filters darken the page', () => {
+  assert.match(css(), /--regnum-scrim: rgba\(0, 0, 0, 0\.6\);/);
+  for (const [sel, prop] of SCRIMS) assert.equal(lastDecl(sel, '', prop), 'var(--regnum-scrim)', sel);
+});
+
 // ---------- Finishing touches (from the final review) ----------
 
 test("cart table headings keep Dawn's capitals, like every other label", () => {
