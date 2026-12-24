@@ -49,7 +49,7 @@ test('homepage product photos declare the width they are shown at', async () => 
   assert.deepEqual([s.columns_desktop, s.columns_mobile, s.full_width], [2, '1', false]);
   const section = { id: 'main', settings: { ...s, collection: { products: [product, product], all_products_count: 2 } } };
   const sizes = sizesOf(await renderFile('sections/featured-collection.liquid', { section, settings }));
-  assert.equal(sizes.length, 4, 'front and hover photo of two products');
+  assert.equal(sizes.length, 2, 'one photo per product: the hover photo is off on the dark homepage');
   for (const v of sizes) assertFits(v, 2, 1);
 });
 
