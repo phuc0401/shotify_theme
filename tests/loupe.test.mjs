@@ -116,3 +116,18 @@ test('product title is h2-sized and prices use even-width numbers', () => {
   assert.match(css(), /\.product__title h1 \{[^}]*font-size: 3\.6rem;/);
   assert.match(css(), /\.price \{[^}]*font-variant-numeric: tabular-nums lining-nums;/);
 });
+
+// 100vw counts a classic scrollbar (Windows), while the page-width sections centre inside the
+// space next to it, so a vw-based hero inset sat 7.5px right of every section below it.
+test('the hero text lines up with the sections below when the browser shows a scrollbar', () => {
+  assert.equal(lastDecl('.regnum-hero', '', 'container-type'), 'inline-size');
+  const pad = lastDecl('.regnum-hero__content', DESK, 'padding');
+  assert.doesNotMatch(pad, /vw/);
+  assert.match(pad, /calc\(\(100cqw - var\(--page-width\)\) \/ 2 \+ 5rem\)/);
+});
+
+// At 24px, automatic optical sizing picks Bodoni's high-contrast cut, whose hairlines fade on
+// ordinary (1x) screens: "24" read as "21". The text cut keeps every stroke.
+test('length numerals keep their thin strokes on ordinary screens', () => {
+  assert.equal(lastDecl('.regnum-length__inches', '', 'font-variation-settings'), "'opsz' 11");
+});

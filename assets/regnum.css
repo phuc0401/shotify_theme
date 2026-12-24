@@ -319,6 +319,12 @@ h5,
 
 
 /* ---------- Hero ---------- */
+/* The hero measures its own width (cqw) rather than the viewport (vw): vw includes a classic
+   scrollbar, which put the text 7.5px right of the sections below on Windows. */
+.regnum-hero {
+  container-type: inline-size;
+}
+
 .regnum-hero__inner {
   display: grid;
   grid-template-areas: 'media' 'content';
@@ -379,7 +385,7 @@ h5,
   }
 
   .regnum-hero__content {
-    padding: 8rem 4rem 8rem max(5rem, calc((100vw - var(--page-width)) / 2 + 5rem));
+    padding: 8rem 4rem 8rem max(5rem, calc((100cqw - var(--page-width)) / 2 + 5rem));
   }
 }
 
@@ -566,9 +572,12 @@ h5,
   border-top: 1px solid rgba(var(--color-foreground), 0.15);
 }
 
+/* At 24px, automatic optical sizing picks the high-contrast cut, whose hairlines fade on 1x
+   screens ("24" read as "21"); the text cut keeps every stroke. */
 .regnum-length__inches {
   min-width: 6rem;
   font-family: var(--font-heading-family);
+  font-variation-settings: 'opsz' 11;
   font-size: 2.4rem;
   line-height: 1;
   color: rgb(var(--color-foreground));
