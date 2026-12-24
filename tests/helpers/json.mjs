@@ -8,3 +8,7 @@ export function readJson(relPath) {
 export function presetDawn() {
   return readJson('config/settings_data.json').presets.Dawn;
 }
+
+export function currentSettings() {
+  return readJson('config/settings_data.json').current;
+}

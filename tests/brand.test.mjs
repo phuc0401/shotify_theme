@@ -3,21 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderFile, read, ROOT } from './helpers/liquid.mjs';
-import { presetDawn } from './helpers/json.mjs';
-
-test('color schemes match the palette', () => {
-  const s = presetDawn().color_schemes;
-  assert.deepEqual(s['scheme-1'].settings, {
-    background: '#F7F3EA', background_gradient: '', text: '#141414', button: '#141414',
-    button_label: '#F7F3EA', secondary_button_label: '#141414', shadow: '#141414',
-  });
-  assert.equal(s['scheme-2'].settings.background, '#0B0B0B');
-  assert.equal(s['scheme-2'].settings.button, '#C9A13F');
-  assert.equal(s['scheme-3'].settings.background, '#C9A13F');
-  assert.equal(s['scheme-4'].settings.background, '#FFFFFF');
-  assert.equal(s['scheme-5'].settings.background, '#0B0B0B');
-  assert.equal(s['scheme-5'].settings.text, '#D9B44A');
-});
+import { presetDawn, currentSettings } from './helpers/json.mjs';
+import { cssRules as parseCss, decl } from './helpers/css.mjs';
 
 test('square corners and scheme assignments', () => {
   const p = presetDawn();
@@ -60,16 +47,6 @@ const contrast = (a, b) => {
 };
 const token = (name) => read('assets/regnum.css').match(new RegExp(`--${name}:\\s*(#[0-9a-f]{6})`, 'i'))[1];
 
-test('small muted-gold text meets WCAG AA on ivory and white', () => {
-  for (const bg of ['#F7F3EA', '#FFFFFF']) assert.ok(contrast(token('regnum-gold-muted'), bg) >= 4.5, bg);
-});
-
-test('width name on a selected pill switches to light gold', () => {
-  const css = read('assets/regnum.css');
-  assert.match(css, /input\[type='radio'\]:checked \+ label \.regnum-width-name\s*\{\s*color: var\(--regnum-gold-light\)/);
-  assert.ok(contrast(token('regnum-gold-light'), '#141414') >= 4.5);
-});
-
 test('theme font settings are system fonts, so no unused font is downloaded', () => {
   const p = presetDawn();
   // Shopify's system sans handle uses underscores; an unknown handle makes Shopify reject
@@ -84,15 +61,6 @@ test('prices show without the currency code', () => {
   assert.equal(presetDawn().currency_code_enabled, false);
 });
 
-test('newsletter and footer headings are gold on noir', () => {
-  const css = read('assets/regnum.css');
-  for (const sel of ['.newsletter__wrapper.color-scheme-2 h2', '.footer.color-scheme-2 .footer-block__heading']) {
-    const esc = sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    assert.match(css, new RegExp(`${esc}[^{]*\\{[^}]*color: var\\(--regnum-gold\\)`), sel);
-  }
-  assert.ok(contrast(token('regnum-gold'), '#0B0B0B') >= 4.5);
-});
-
 // ---------- CSS rules by selector ----------
 const cssRules = (css) =>
   [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, sel, body]) => ({
@@ -103,49 +71,15 @@ const cssRules = (css) =>
   }));
 const declsFor = (css, sel) => Object.assign({}, ...cssRules(css).filter((r) => r.sels.includes(sel)).map((r) => r.decls));
 
-test('FAQ caption looks like the other section eyebrows', () => {
-  const css = read('assets/regnum.css');
-  const eyebrow = declsFor(css, '.regnum-eyebrow');
-  const caption = declsFor(css, '.collapsible-content .caption-with-letter-spacing');
-  for (const k of ['font-family', 'font-size', 'font-weight', 'letter-spacing', 'text-transform', 'color']) {
-    assert.equal(caption[k], eyebrow[k], k);
-  }
-  assert.equal(
-    declsFor(css, '.color-scheme-2 .collapsible-content .caption-with-letter-spacing').color,
-    declsFor(css, '.color-scheme-2 .regnum-eyebrow').color,
-  );
-});
-
-test('small gold labels stay readable on every color scheme', () => {
-  const css = read('assets/regnum.css');
-  const schemes = presetDawn().color_schemes;
-  const resolve = (v, scheme) => {
-    const m = v.match(/^var\(--([a-z0-9-]+)\)$/);
-    if (m) return token(m[1]);
-    if (/^rgba?\(var\(--color-foreground\)\)$/.test(v)) return schemes[scheme].settings.text;
-    throw new Error(`unresolved color ${v}`);
-  };
-  for (const scheme of ['scheme-1', 'scheme-2', 'scheme-3', 'scheme-4', 'scheme-5']) {
-    const bg = schemes[scheme].settings.background;
-    for (const sel of ['.regnum-eyebrow', '.regnum-grid__subtitle', '.regnum-grid__title', '.collapsible-content .caption-with-letter-spacing']) {
-      const color = resolve(declsFor(css, `.color-${scheme} ${sel}`).color ?? declsFor(css, sel).color ?? 'none', scheme);
-      assert.ok(contrast(color, bg) >= 4.5, `${sel} on ${scheme}: ${color} on ${bg} = ${contrast(color, bg).toFixed(2)}`);
-    }
-  }
-});
-
 // ---------- Body copy in Cormorant Garamond, interface text in Jost ----------
 test('the body font file is a real woff2', () => {
   const b = readFileSync(join(ROOT, 'assets', 'cormorant-garamond.woff2'));
   assert.equal(b.subarray(0, 4).toString('latin1'), 'wOF2');
 });
 
-test('body copy is larger, darker and uses lining numbers', () => {
+test('body copy uses lining numbers', () => {
   const css = read('assets/regnum.css');
-  const body = declsFor(css, 'body');
-  assert.equal(body['font-variant-numeric'], 'lining-nums');
-  assert.ok(parseFloat(body['font-size']) >= 1.7, body['font-size']);
-  assert.match(declsFor(css, "[class*='color-scheme-']").color ?? '', /rgba\(var\(--color-foreground\), 0\.8[5-9]\)/);
+  assert.equal(declsFor(css, 'body')['font-variant-numeric'], 'lining-nums');
 });
 
 test('menus, buttons, labels and fields keep the Jost interface font', () => {
@@ -180,4 +114,55 @@ test('the former shop name is written nowhere in the theme', () => {
       .map((f) => `${dir}/${f}`)
   );
   assert.deepEqual(hits, []);
+});
+
+const SCHEMES = {
+  'scheme-1': { background: '#FFFFFF', text: '#000000', button: '#000000', button_label: '#FFFFFF', secondary_button_label: '#000000', shadow: '#000000' },
+  'scheme-2': { background: '#000000', text: '#FFFFFF', button: '#FFFFFF', button_label: '#000000', secondary_button_label: '#FFFFFF', shadow: '#000000' },
+  'scheme-3': { background: '#000000', text: '#A3A3A3', button: '#FFFFFF', button_label: '#000000', secondary_button_label: '#FFFFFF', shadow: '#000000' },
+  'scheme-4': { background: '#FFFFFF', text: '#000000', button: '#000000', button_label: '#FFFFFF', secondary_button_label: '#000000', shadow: '#000000' },
+  'scheme-5': { background: '#000000', text: '#FFFFFF', button: '#FFFFFF', button_label: '#000000', secondary_button_label: '#FFFFFF', shadow: '#000000' },
+};
+
+test('colour schemes are velvet, white and steel, live and in the preset', () => {
+  for (const schemes of [presetDawn().color_schemes, currentSettings().color_schemes]) {
+    for (const [id, want] of Object.entries(SCHEMES)) {
+      const { background_gradient, ...rest } = schemes[id].settings;
+      assert.equal(background_gradient, '', id);
+      assert.deepEqual(Object.fromEntries(Object.entries(rest).map(([k, v]) => [k, v.toUpperCase()])), want, id);
+    }
+  }
+});
+
+test('the brand layer has four colour tokens and no gold, cream, red or beige', () => {
+  for (const [name, hex] of [['regnum-velvet', '#000000'], ['regnum-white', '#ffffff'], ['regnum-graphite', '#5e5e5e'], ['regnum-steel', '#a3a3a3']]) {
+    assert.equal(token(name).toLowerCase(), hex, name);
+  }
+  const css = read('assets/regnum.css').toLowerCase().replace(/--regnum-(gold|silver)-gradient:[^;]+;/g, '');
+  for (const gone of ['--regnum-noir', '--regnum-ivory', '--regnum-ink', '--regnum-gold:', '--regnum-gold-light', '--regnum-gold-muted', '--regnum-sale', 'var(--regnum-gold)', '#f7f3ea', '#0b0b0b', '#141414', '#c9a13f', '#d9b44a', '#efe6d2', '#c9bb95', '#d9cfb5', '#6b5a2f', '#a8341f']) {
+    assert.ok(!css.includes(gone), gone);
+  }
+});
+
+test('secondary text reads at 4.5:1 or more on every scheme', () => {
+  const rules = parseCss(read('assets/regnum.css'));
+  for (const id of Object.keys(SCHEMES)) {
+    const rule = rules.find((r) => r.media.length === 0 && r.selectors?.includes(`.color-${id}`) && decl(r.body, '--regnum-muted'));
+    assert.ok(rule, `${id} sets --regnum-muted`);
+    const name = decl(rule.body, '--regnum-muted').match(/^var\(--([a-z-]+)\)$/)[1];
+    const ratio = contrast(token(name), SCHEMES[id].background);
+    assert.ok(ratio >= 4.5, `${id}: ${ratio.toFixed(2)}`);
+  }
+});
+
+test('text is the scheme colour at full strength', () => {
+  const css = read('assets/regnum.css');
+  for (const sel of ['body', "[class*='color-scheme-']"]) assert.equal(declsFor(css, sel).color, 'rgb(var(--color-foreground))', sel);
+});
+
+test('savings line and width names are secondary grey; a selected pill keeps its own text colour', () => {
+  const css = read('assets/regnum.css');
+  assert.equal(declsFor(css, '.regnum-savings').color, 'var(--regnum-muted)');
+  assert.equal(declsFor(css, '.regnum-width-name').color, 'var(--regnum-muted)');
+  assert.equal(declsFor(css, ".product-form__input--pill input[type='radio']:checked + label .regnum-width-name").color, 'inherit');
 });

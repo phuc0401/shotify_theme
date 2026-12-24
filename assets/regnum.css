@@ -1,18 +1,28 @@
 /* REXHELM brand layer on top of Dawn. Loaded after base.css (snippets/regnum-head.liquid). */
 
 :root {
-  --regnum-noir: #0b0b0b;
-  --regnum-ivory: #f7f3ea;
-  --regnum-ink: #141414;
-  --regnum-gold: #c9a13f;
-  --regnum-gold-light: #d9b44a;
-  --regnum-gold-muted: #786a47; /* small text: 4.8:1 on ivory, 5.3:1 on white */
-  --regnum-sale: #a8341f;
+  --regnum-velvet: #000000;
   --regnum-white: #ffffff;
+  --regnum-graphite: #5e5e5e; /* secondary text on white: 6.5:1 */
+  --regnum-steel: #a3a3a3; /* secondary text on black: 8.3:1 */
   --regnum-gold-gradient: linear-gradient(180deg, #f7e7a9 0%, #d9b44a 35%, #a97e22 70%, #e9cb72 100%);
   --regnum-silver-gradient: linear-gradient(180deg, #f6f6f6 0%, #cfd2d6 35%, #8e9298 70%, #e6e8eb 100%);
   --regnum-tracking-wide: 0.22em;
   --regnum-tracking-heading: 0.06em;
+}
+
+/* Secondary text: graphite on the white schemes, steel on the black ones.
+   Gold has no token: it lives only in the logo and the gold finish swatch. */
+:root,
+.color-scheme-1,
+.color-scheme-4 {
+  --regnum-muted: var(--regnum-graphite);
+}
+
+.color-scheme-2,
+.color-scheme-3,
+.color-scheme-5 {
+  --regnum-muted: var(--regnum-steel);
 }
 
 /* Type: body copy in Cormorant Garamond, a little larger and darker than Dawn's default,
@@ -32,7 +42,7 @@ body {
 
 body,
 [class*='color-scheme-'] {
-  color: rgba(var(--color-foreground), 0.88);
+  color: rgb(var(--color-foreground));
 }
 
 /* Interface text (menus, buttons, labels, fields, small capitals) stays in Jost. */
@@ -85,14 +95,7 @@ h5,
   font-weight: 500;
   letter-spacing: var(--regnum-tracking-wide);
   text-transform: uppercase;
-  color: var(--regnum-gold-muted);
-}
-
-.color-scheme-2 .regnum-eyebrow,
-.color-scheme-5 .regnum-eyebrow,
-.color-scheme-2 .collapsible-content .caption-with-letter-spacing,
-.color-scheme-5 .collapsible-content .caption-with-letter-spacing {
-  color: var(--regnum-gold);
+  color: var(--regnum-muted);
 }
 
 /* Buttons: uppercase, widely tracked */
@@ -132,7 +135,7 @@ h5,
   font-size: 1.6rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: var(--regnum-sale);
+  color: var(--regnum-muted);
 }
 
 /* Width name under each width pill */
@@ -143,18 +146,12 @@ h5,
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--regnum-gold-muted);
+  color: var(--regnum-muted);
 }
 
-/* Selected pill is ink-filled: the muted gold would fall to 3.5:1 there */
+/* A selected pill is filled with the text colour: the name takes the pill's own label colour */
 .product-form__input--pill input[type='radio']:checked + label .regnum-width-name {
-  color: var(--regnum-gold-light);
-}
-
-/* Gold headings on the noir newsletter band and the footer */
-.newsletter__wrapper.color-scheme-2 h2,
-.footer.color-scheme-2 .footer-block__heading {
-  color: var(--regnum-gold);
+  color: inherit;
 }
 
 /* Finish swatches */
@@ -290,7 +287,7 @@ h5,
 
 .regnum-hero__heading {
   margin: 0 0 1.6rem;
-  color: var(--regnum-gold-light);
+  color: rgb(var(--color-foreground));
 }
 
 .regnum-hero__text {
@@ -387,7 +384,7 @@ h5,
   font-size: 1.2rem;
   letter-spacing: var(--regnum-tracking-wide);
   text-transform: uppercase;
-  color: var(--regnum-gold-muted);
+  color: var(--regnum-muted);
 }
 
 /* ---------- Craft ---------- */
@@ -425,22 +422,11 @@ h5,
 
 .regnum-craft__item {
   position: relative;
-  padding: 1.4rem 0 1.4rem 2.4rem;
+  padding: 1.4rem 0;
   border-bottom: 1px solid rgba(var(--color-foreground), 0.12);
   font-size: 1.7rem;
   letter-spacing: 0.04em;
   color: rgba(var(--color-foreground), 0.85);
-}
-
-.regnum-craft__item::before {
-  content: '';
-  position: absolute;
-  left: 0.2rem;
-  top: 50%;
-  width: 0.7rem;
-  height: 0.7rem;
-  background: var(--regnum-gold);
-  transform: translateY(-50%) rotate(45deg);
 }
 
 /* ---------- Length guide ---------- */
@@ -469,20 +455,20 @@ h5,
 }
 
 .regnum-length__body {
-  fill: #efe6d2;
-  stroke: #c9bb95;
+  fill: none;
+  stroke: var(--regnum-muted);
 }
 
 .regnum-arc {
   fill: none;
-  stroke: var(--regnum-gold);
+  stroke: rgb(var(--color-foreground));
   stroke-width: 2.5;
 }
 
 .regnum-length__mark {
   font-family: var(--regnum-font-ui);
   font-size: 10px;
-  fill: #6b5a2f;
+  fill: var(--regnum-muted);
 }
 
 .regnum-length__tiles {
@@ -496,7 +482,7 @@ h5,
 
 .regnum-length__tile {
   padding: 1.6rem 0.4rem;
-  border: 1px solid #d9cfb5;
+  border: 1px solid rgba(var(--color-foreground), 0.15);
   text-align: center;
 }
 
@@ -551,11 +537,11 @@ h5,
   text-transform: uppercase;
   text-decoration: none;
   color: rgb(var(--color-foreground));
-  border-bottom: 1px solid var(--regnum-gold);
+  border-bottom: 1px solid currentColor;
 }
 
 .regnum-link:hover {
-  color: var(--regnum-gold-muted);
+  color: var(--regnum-muted);
 }
 
 /* ---------- Image grid ---------- */
@@ -624,28 +610,12 @@ h5,
   color: rgb(var(--color-foreground));
 }
 
-.color-scheme-2 .regnum-grid__title {
-  color: var(--regnum-gold-light);
-}
-
 .regnum-grid__subtitle {
   margin: 0;
   font-size: 1.2rem;
   letter-spacing: var(--regnum-tracking-wide);
   text-transform: uppercase;
-  color: var(--regnum-gold-muted);
-}
-
-.color-scheme-2 .regnum-grid__subtitle,
-.color-scheme-5 .regnum-grid__subtitle {
-  color: var(--regnum-gold);
-}
-
-/* Gold labels disappear on the gold scheme: use its own dark text there. */
-.color-scheme-3 .regnum-eyebrow,
-.color-scheme-3 .regnum-grid__subtitle,
-.color-scheme-3 .collapsible-content .caption-with-letter-spacing {
-  color: rgb(var(--color-foreground));
+  color: var(--regnum-muted);
 }
 
 .regnum-grid__text {
@@ -686,7 +656,7 @@ h5,
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--regnum-gold-muted);
+  color: var(--regnum-muted);
 }
 
 .regnum-specs__value {
@@ -694,7 +664,7 @@ h5,
   padding: 1.4rem 2.2rem;
   font-size: 1.7rem;
   line-height: 1.5;
-  color: var(--regnum-ink);
+  color: rgb(var(--color-foreground));
 }
 
 @media screen and (max-width: 749px) {
