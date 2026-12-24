@@ -338,37 +338,30 @@ h5,
   object-fit: cover;
 }
 
-.regnum-hero__media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(0deg, rgb(var(--color-background)) 0%, rgba(var(--color-background), 0) 30%);
-}
-
 .regnum-hero__content {
   grid-area: content;
-  padding: 0 2rem 5.6rem;
+  padding: 3.2rem 1.5rem 5.6rem;
 }
 
 .regnum-hero__heading {
-  margin: 0 0 1.6rem;
+  margin: 0 0 2.4rem;
+  overflow-wrap: break-word;
   color: rgb(var(--color-foreground));
 }
 
 .regnum-hero__text {
   margin: 0 0 3.2rem;
   max-width: 44rem;
-  font-size: 1.9rem;
-  line-height: 1.7;
+  font-size: 1.8rem;
+  line-height: 1.6;
   color: var(--regnum-muted);
 }
 
-.regnum-hero__buttons {
+.regnum-hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.2rem;
-  justify-content: flex-start;
+  align-items: center;
+  gap: 2.4rem;
 }
 
 @media screen and (min-width: 750px) {
@@ -385,21 +378,8 @@ h5,
     min-height: 64rem;
   }
 
-  .regnum-hero__media::after {
-    background: linear-gradient(90deg, rgb(var(--color-background)) 0%, rgba(var(--color-background), 0) 40%);
-  }
-
   .regnum-hero__content {
     padding: 8rem 4rem 8rem max(5rem, calc((100vw - var(--page-width)) / 2 + 5rem));
-    text-align: left;
-  }
-
-  .regnum-hero__text {
-    margin-left: 0;
-  }
-
-  .regnum-hero__buttons {
-    justify-content: flex-start;
   }
 }
 

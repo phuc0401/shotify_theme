@@ -61,9 +61,9 @@ test('homepage hero copy and links', () => {
   assert.deepEqual(hero.settings, {
     color_scheme: 'scheme-2',
     fallback_image: 'regnum-hero.jpg',
-    heading: 'Wear Your Reign.',
-    text: 'Prong-set 5A cubic zirconia in gold plated and silver-tone finishes.',
-    button_label_1: 'Shop the collection',
+    heading: 'One line of light.',
+    text: 'Prong-set cubic zirconia, 3mm to 6mm wide, gold plated or silver-tone.',
+    button_label_1: 'Shop the chains',
     button_link_1: '/collections/all',
     button_label_2: 'Find your size',
     button_link_2: '/pages/size-guide',

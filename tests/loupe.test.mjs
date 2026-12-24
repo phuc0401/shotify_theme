@@ -63,3 +63,8 @@ test('the FAQ column starts at the same left edge as every other section', () =>
 test('keyboard focus stays visible: the brand layer never removes outlines', () => {
   assert.doesNotMatch(css(), /outline:\s*(none|0)\b/);
 });
+
+test('no gradient anywhere except the metal swatches', () => {
+  assert.doesNotMatch(css().replace(/--regnum-(gold|silver)-gradient:[^;]+;/g, ''), /gradient\(/);
+  assert.doesNotMatch(css(), /regnum-hero__media::after/);
+});

@@ -29,11 +29,23 @@ const lengthBlocks = (inches) =>
   inches.map((n) => ({ type: 'length', settings: { inches: n, label: `Label ${n}` } }));
 
 test('hero uses the bundled image when none is picked', async () => {
-  const html = await renderFile('sections/regnum-hero.liquid', sec({ image: null, fallback_image: 'regnum-hero.jpg', heading: 'Wear Your Reign.' }));
+  const html = await renderFile('sections/regnum-hero.liquid', sec({ image: null, fallback_image: 'regnum-hero.jpg', heading: 'One line of light.' }));
   assert.ok(html.includes('/assets/regnum-hero.jpg'));
-  assert.ok(html.includes('Wear Your Reign.'));
+  assert.ok(html.includes('One line of light.'));
   assert.ok(!html.includes('placeholder'));
   assert.ok(html.includes('color-scheme-2'));
+});
+
+test('hero: one button to shop, then a text link to the size guide', async () => {
+  const html = await renderFile('sections/regnum-hero.liquid', sec({ fallback_image: 'regnum-hero.jpg', heading: 'One line of light.', button_label_1: 'Shop the chains', button_link_1: '/collections/all', button_label_2: 'Find your size', button_link_2: '/pages/size-guide' }));
+  assert.equal((html.match(/class="button"/g) || []).length, 1);
+  assert.match(html, /<a class="button" href="\/collections\/all">Shop the chains<\/a>/);
+  assert.match(html, /<a class="regnum-link regnum-hero__link" href="\/pages\/size-guide">Find your size<\/a>/);
+  assert.ok(!html.includes('button--secondary'));
+});
+
+test('hero heading wraps instead of overflowing', () => {
+  assert.match(read('assets/regnum.css'), /\.regnum-hero__heading \{[^}]*overflow-wrap: break-word;/);
 });
 
 test('hero prefers the picked image', async () => {
