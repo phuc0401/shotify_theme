@@ -105,8 +105,10 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "heading": "Find Your Length",
-        "note": "<p>Most men choose 20\" or 22\". Going wider? Go a little longer: 3mm sits well at 18\", 6mm at 24\".</p>"
+        "heading": "Find your length",
+        "note": "<p>Most men choose 20\" or 22\". Going wider? Go a little longer: 3mm sits well at 18\", 6mm at 24\".</p>",
+        "spacing_top": "72",
+        "spacing_bottom": "72"
       }
     }
   },

@@ -38,7 +38,7 @@ function assertWidthTiles(sec) {
 
 function assertLengthGuide(sec) {
   assert.equal(sec.type, 'regnum-length-guide');
-  assert.equal(sec.settings.heading, 'Find Your Length');
+  assert.equal(sec.settings.heading, 'Find your length');
   assert.equal(sec.settings.note, LENGTH_NOTE);
   assert.deepEqual(
     blocksOf(sec).map((b) => [b.type, b.settings.inches, b.settings.label]),
@@ -98,6 +98,7 @@ test('homepage width tiles, craft and length guide', () => {
   ]);
   assertLengthGuide(length);
   assert.equal(length.settings.color_scheme, 'scheme-1');
+  assert.deepEqual([length.settings.spacing_top, length.settings.spacing_bottom], ['72', '24']);
 });
 
 test('homepage trust bar and newsletter', () => {
@@ -232,15 +233,16 @@ test('homepage: every size, worn', () => {
   assert.equal(s.type, 'regnum-image-grid');
   assert.deepEqual(
     [s.settings.color_scheme, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio, s.settings.link_label, s.settings.link_url],
-    ['scheme-1', 'Every Size, Worn', 'Each width shown at one length. All four come in 16" to 24".', '4', 'wide', 'Read the Size Guide', '/pages/size-guide'],
+    ['scheme-1', 'Each width, worn', 'Each width shown at one length. All four come in 16" to 24".', '4', 'wide', 'Read the size guide', '/pages/size-guide'],
   );
+  assert.deepEqual([s.settings.spacing_top, s.settings.spacing_bottom], ['24', '72']);
   assert.deepEqual(
     blocksOf(s).map((b) => [b.type, b.settings.title, b.settings.subtitle, b.settings.fallback_image]),
     [
-      ['item', '3mm · 18"', 'Subtle', 'regnum-size-3mm-18.jpg'],
-      ['item', '4mm · 20"', 'Classic', 'regnum-size-4mm-20.jpg'],
-      ['item', '5mm · 22"', 'Signature', 'regnum-size-5mm-22.jpg'],
-      ['item', '6mm · 24"', 'Statement', 'regnum-size-6mm-24.jpg'],
+      ['item', '3mm at 18"', 'Subtle', 'regnum-size-3mm-18.jpg'],
+      ['item', '4mm at 20"', 'Classic', 'regnum-size-4mm-20.jpg'],
+      ['item', '5mm at 22"', 'Signature', 'regnum-size-5mm-22.jpg'],
+      ['item', '6mm at 24"', 'Statement', 'regnum-size-6mm-24.jpg'],
     ],
   );
 });

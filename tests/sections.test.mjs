@@ -125,6 +125,20 @@ test('length guide arcs sit lower as inches grow', async () => {
   assert.ok(depth(24) > depth(16));
 });
 
+test('length guide lists each length as a plain row', async () => {
+  const html = await renderFile('sections/regnum-length-guide.liquid', sec({ heading: 'Find your length' }, lengthBlocks([16, 18, 20, 22, 24])));
+  assert.equal((html.match(/class="regnum-length__row"/g) || []).length, 5);
+  assert.match(html, /<li class="regnum-length__row"[^>]*>\s*<span class="regnum-length__inches">16"<\/span>\s*<span class="regnum-length__label">Label 16<\/span>/);
+  assert.ok(!html.includes('regnum-length__tile'));
+});
+
+test('length diagram is a line drawing: no filled body, black arcs', () => {
+  const css = read('assets/regnum.css');
+  assert.match(css, /\.regnum-length__body \{[^}]*fill: none;/);
+  assert.match(css, /\.regnum-arc \{[^}]*stroke: rgb\(var\(--color-foreground\)\);/);
+  assert.doesNotMatch(css, /regnum-length__tile/);
+});
+
 test('craft lists features and falls back', async () => {
   const html = await renderFile(
     'sections/regnum-craft.liquid',

@@ -188,8 +188,10 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "heading": "Find Your Length",
-        "note": "<p>Most men choose 20\" or 22\". Going wider? Go a little longer: 3mm sits well at 18\", 6mm at 24\".</p>"
+        "heading": "Find your length",
+        "note": "<p>Most men choose 20\" or 22\". Going wider? Go a little longer: 3mm sits well at 18\", 6mm at 24\".</p>",
+        "spacing_top": "72",
+        "spacing_bottom": "24"
       }
     },
     "trust": {
@@ -296,7 +298,7 @@
           "settings": {
             "fallback_image": "regnum-size-3mm-18.jpg",
             "alt": "3mm tennis chain at 18 inches, worn over a black T-shirt",
-            "title": "3mm · 18\"",
+            "title": "3mm at 18\"",
             "subtitle": "Subtle",
             "text": ""
           }
@@ -306,7 +308,7 @@
           "settings": {
             "fallback_image": "regnum-size-4mm-20.jpg",
             "alt": "4mm tennis chain at 20 inches, worn over a black T-shirt",
-            "title": "4mm · 20\"",
+            "title": "4mm at 20\"",
             "subtitle": "Classic",
             "text": ""
           }
@@ -316,7 +318,7 @@
           "settings": {
             "fallback_image": "regnum-size-5mm-22.jpg",
             "alt": "5mm tennis chain at 22 inches, worn over a black T-shirt",
-            "title": "5mm · 22\"",
+            "title": "5mm at 22\"",
             "subtitle": "Signature",
             "text": ""
           }
@@ -326,7 +328,7 @@
           "settings": {
             "fallback_image": "regnum-size-6mm-24.jpg",
             "alt": "6mm tennis chain at 24 inches, worn over a black T-shirt",
-            "title": "6mm · 24\"",
+            "title": "6mm at 24\"",
             "subtitle": "Statement",
             "text": ""
           }
@@ -340,12 +342,14 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "heading": "Every Size, Worn",
+        "heading": "Each width, worn",
         "text": "Each width shown at one length. All four come in 16\" to 24\".",
         "columns_desktop": "4",
         "image_ratio": "wide",
-        "link_label": "Read the Size Guide",
-        "link_url": "/pages/size-guide"
+        "link_label": "Read the size guide",
+        "link_url": "/pages/size-guide",
+        "spacing_top": "24",
+        "spacing_bottom": "72"
       }
     },
     "details": {

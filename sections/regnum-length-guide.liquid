@@ -31,9 +31,9 @@
         </svg>
       </div>
       <div class="regnum-length__info">
-        <ul class="regnum-length__tiles" role="list">
+        <ul class="regnum-length__list" role="list">
           {%- for block in section.blocks -%}
-            <li class="regnum-length__tile" {{ block.shopify_attributes }}>
+            <li class="regnum-length__row" {{ block.shopify_attributes }}>
               <span class="regnum-length__inches">{{ block.settings.inches }}"</span>
               <span class="regnum-length__label">{{ block.settings.label | escape }}</span>
             </li>
@@ -77,7 +77,7 @@
       ],
       "default": "72"
     },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Find Your Length" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your length" },
     { "type": "text", "id": "subheading", "label": "Subheading" },
     { "type": "richtext", "id": "note", "label": "Note" }
   ],

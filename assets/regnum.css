@@ -530,12 +530,13 @@ h5,
 .regnum-length__body {
   fill: none;
   stroke: var(--regnum-muted);
+  stroke-width: 1;
 }
 
 .regnum-arc {
   fill: none;
   stroke: rgb(var(--color-foreground));
-  stroke-width: 2.5;
+  stroke-width: 1.5;
 }
 
 .regnum-length__mark {
@@ -544,39 +545,40 @@ h5,
   fill: var(--regnum-muted);
 }
 
-.regnum-length__tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.6rem, 1fr));
-  gap: 0.8rem;
+/* Lengths as a plain list: the inches in Bodoni, where it sits in grey, a hairline between rows. */
+.regnum-length__list {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.15);
 }
 
-.regnum-length__tile {
-  padding: 1.6rem 0.4rem;
-  border: 1px solid rgba(var(--color-foreground), 0.15);
+.regnum-length__row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid rgba(var(--color-foreground), 0.15);
 }
 
 .regnum-length__inches {
-  display: block;
+  min-width: 6rem;
   font-family: var(--font-heading-family);
-  font-size: 2rem;
+  font-size: 2.4rem;
+  line-height: 1;
   color: rgb(var(--color-foreground));
 }
 
 .regnum-length__label {
-  display: block;
-  margin-top: 0.4rem;
-  font-size: 1.2rem;
-  color: rgba(var(--color-foreground), 0.7);
+  font-size: 1.6rem;
+  color: var(--regnum-muted);
 }
 
 .regnum-length__note {
   margin-top: 2.4rem;
   font-size: 1.6rem;
-  line-height: 1.7;
-  color: rgba(var(--color-foreground), 0.75);
+  line-height: 1.6;
+  color: var(--regnum-muted);
 }
 
 /* ---------- Section lede and text link ---------- */
@@ -661,16 +663,16 @@ h5,
 
 .regnum-grid__title {
   margin: 1.6rem 0 0.4rem;
-  font-family: var(--font-heading-family);
-  font-size: 1.8rem;
+  font-family: var(--regnum-font-ui);
+  font-size: 1.6rem;
   font-weight: 500;
-  letter-spacing: var(--regnum-tracking-heading);
+  letter-spacing: 0;
   color: rgb(var(--color-foreground));
 }
 
 .regnum-grid__subtitle {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   color: var(--regnum-muted);
 }
 
