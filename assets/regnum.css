@@ -120,16 +120,6 @@ h5,
   text-transform: none;
 }
 
-.regnum-eyebrow,
-.collapsible-content .caption-with-letter-spacing {
-  display: block;
-  margin: 0 0 1rem;
-  font-family: var(--regnum-font-ui);
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--regnum-muted);
-}
-
 /* Buttons: Jost, sentence case */
 .button,
 .shopify-challenge__button,
@@ -249,21 +239,77 @@ h5,
 }
 
 /* ---------- Shared section layout ---------- */
+/* Everything starts at the left edge of the page width. Space above and below comes in
+   three steps chosen per section: 144, 72 or 24 px on desktop (96, 48, 24 on phones). */
 .regnum-section {
-  padding-top: 7.2rem;
-  padding-bottom: 7.2rem;
+  padding-top: 4.8rem;
+  padding-bottom: 4.8rem;
+}
+
+.regnum-section--pt-144 {
+  padding-top: 9.6rem;
+}
+
+.regnum-section--pb-144 {
+  padding-bottom: 9.6rem;
+}
+
+.regnum-section--pt-72 {
+  padding-top: 4.8rem;
+}
+
+.regnum-section--pb-72 {
+  padding-bottom: 4.8rem;
+}
+
+.regnum-section--pt-24 {
+  padding-top: 2.4rem;
+}
+
+.regnum-section--pb-24 {
+  padding-bottom: 2.4rem;
+}
+
+@media screen and (min-width: 750px) {
+  .regnum-section {
+    padding-top: 7.2rem;
+    padding-bottom: 7.2rem;
+  }
+
+  .regnum-section--pt-144 {
+    padding-top: 14.4rem;
+  }
+
+  .regnum-section--pb-144 {
+    padding-bottom: 14.4rem;
+  }
+
+  .regnum-section--pt-72 {
+    padding-top: 7.2rem;
+  }
+
+  .regnum-section--pb-72 {
+    padding-bottom: 7.2rem;
+  }
+
+  .regnum-section--pt-24 {
+    padding-top: 2.4rem;
+  }
+
+  .regnum-section--pb-24 {
+    padding-bottom: 2.4rem;
+  }
 }
 
 .regnum-section__heading {
   margin: 0 0 1.2rem;
-  text-align: center;
 }
 
 .regnum-section__sub {
-  margin: 0 0 4rem;
-  text-align: center;
+  max-width: 60rem;
+  margin: 0 0 4.8rem;
   font-size: 1.4rem;
-  color: rgba(var(--color-foreground), 0.65);
+  color: var(--regnum-muted);
 }
 
 .regnum-section__heading + .regnum-widths__grid,
@@ -271,12 +317,6 @@ h5,
   margin-top: 4rem;
 }
 
-@media screen and (max-width: 749px) {
-  .regnum-section {
-    padding-top: 5.2rem;
-    padding-bottom: 5.2rem;
-  }
-}
 
 /* ---------- Hero ---------- */
 .regnum-hero__inner {
@@ -309,7 +349,6 @@ h5,
 .regnum-hero__content {
   grid-area: content;
   padding: 0 2rem 5.6rem;
-  text-align: center;
 }
 
 .regnum-hero__heading {
@@ -318,18 +357,18 @@ h5,
 }
 
 .regnum-hero__text {
-  margin: 0 auto 3.2rem;
+  margin: 0 0 3.2rem;
   max-width: 44rem;
   font-size: 1.9rem;
   line-height: 1.7;
-  color: rgba(var(--color-foreground), 0.8);
+  color: var(--regnum-muted);
 }
 
 .regnum-hero__buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 1.2rem;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 @media screen and (min-width: 750px) {
@@ -379,10 +418,6 @@ h5,
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 3.2rem;
   }
-}
-
-.regnum-widths__tile {
-  text-align: center;
 }
 
 .regnum-widths__media {
@@ -470,7 +505,7 @@ h5,
 
 .regnum-length__diagram {
   max-width: 30rem;
-  margin: 0 auto;
+  margin: 0;
 }
 
 .regnum-length__diagram svg {
@@ -508,7 +543,6 @@ h5,
 .regnum-length__tile {
   padding: 1.6rem 0.4rem;
   border: 1px solid rgba(var(--color-foreground), 0.15);
-  text-align: center;
 }
 
 .regnum-length__inches {
@@ -532,18 +566,13 @@ h5,
   color: rgba(var(--color-foreground), 0.75);
 }
 
-/* ---------- Section lede, centred eyebrow and text link ---------- */
-.regnum-eyebrow--center {
-  text-align: center;
-}
-
+/* ---------- Section lede and text link ---------- */
 .regnum-section__lede {
   max-width: 60rem;
-  margin: 0 auto 4rem;
-  text-align: center;
+  margin: 0 0 4.8rem;
   font-size: 1.8rem;
   line-height: 1.6;
-  color: rgba(var(--color-foreground), 0.8);
+  color: var(--regnum-muted);
 }
 
 .regnum-section__heading + .regnum-grid__list,
@@ -596,10 +625,6 @@ h5,
   }
 }
 
-.regnum-grid__item {
-  text-align: center;
-}
-
 .regnum-grid__media {
   aspect-ratio: 1 / 1;
   overflow: hidden;
@@ -638,21 +663,20 @@ h5,
 
 .regnum-grid__text {
   max-width: 36rem;
-  margin: 0.4rem auto 0;
+  margin: 0.4rem 0 0;
   font-size: 1.7rem;
   line-height: 1.6;
-  color: rgba(var(--color-foreground), 0.8);
+  color: var(--regnum-muted);
 }
 
 .regnum-grid__more {
   margin: 3.6rem 0 0;
-  text-align: center;
 }
 
 /* ---------- Specs ---------- */
 .regnum-specs__list {
   max-width: 76rem;
-  margin: 0 auto;
+  margin: 0;
   background: var(--regnum-white);
   border: 1px solid rgba(var(--color-foreground), 0.12);
 }
@@ -703,4 +727,23 @@ h5,
 
 .regnum-reviews .jdgm-review-widget:not(:empty) {
   padding-block: 4.8rem;
+}
+
+/* ---------- FAQ (Dawn collapsible content) ---------- */
+/* Dawn centres the questions in a narrow column; start them at the page edge like every
+   other section, and keep the rows at a readable width. */
+.collapsible-content-wrapper-narrow {
+  max-width: var(--page-width);
+  padding: 0 1.5rem;
+}
+
+.collapsible-content-wrapper-narrow .collapsible-content__grid,
+.collapsible-content-wrapper-narrow .accordion {
+  max-width: 76rem;
+}
+
+@media screen and (min-width: 750px) {
+  .collapsible-content-wrapper-narrow {
+    padding: 0 5rem;
+  }
 }

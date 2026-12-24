@@ -183,8 +183,8 @@ const gridItems = () => [
 ];
 
 test('image grid renders each item with its bundled image, title, subtitle and text', async () => {
-  const html = await renderFile(GRID, sec({ eyebrow: 'Sizing', heading: 'Every Size, Worn', text: 'Four widths.', columns_desktop: '4', image_ratio: 'wide' }, gridItems()));
-  for (const s of ['Sizing', 'Every Size, Worn', 'Four widths.', '/assets/a.jpg', '/assets/b.jpg', 'Subtle', 'Prong-set, never glued', 'Every stone sits in its own metal prongs.', 'regnum-grid__list--4', 'regnum-grid--wide', 'color-scheme-2']) {
+  const html = await renderFile(GRID, sec({ heading: 'Every Size, Worn', text: 'Four widths.', columns_desktop: '4', image_ratio: 'wide' }, gridItems()));
+  for (const s of ['Every Size, Worn', 'Four widths.', '/assets/a.jpg', '/assets/b.jpg', 'Subtle', 'Prong-set, never glued', 'Every stone sits in its own metal prongs.', 'regnum-grid__list--4', 'regnum-grid--wide', 'color-scheme-2']) {
     assert.ok(html.includes(s), s);
   }
   assert.match(html, quoted('3mm · 18"'));
@@ -281,7 +281,7 @@ test('image grid preset shows bundled photos, so a new section is never an empty
 
 // ---------- regnum-specs ----------
 test('specs render label and value rows and skip incomplete rows', async () => {
-  const html = await renderFile('sections/regnum-specs.liquid', sec({ eyebrow: 'Specifications', heading: 'The Specs', text: 'Everything in one place.' }, [
+  const html = await renderFile('sections/regnum-specs.liquid', sec({ heading: 'The Specs', text: 'Everything in one place.' }, [
     { type: 'row', settings: { label: 'Stones', value: '5A cubic zirconia, prong-set' } },
     { type: 'row', settings: { label: 'Clasp', value: '' } },
     { type: 'row', settings: { label: '', value: 'Orphan value' } },
@@ -289,7 +289,7 @@ test('specs render label and value rows and skip incomplete rows', async () => {
   assert.equal((html.match(/<dt/g) || []).length, 1);
   assert.match(html, /<dt[^>]*>Stones<\/dt>\s*<dd[^>]*>5A cubic zirconia, prong-set<\/dd>/);
   assert.ok(!html.includes('Orphan value'));
-  for (const s of ['Specifications', 'The Specs', 'Everything in one place.', 'color-scheme-2']) assert.ok(html.includes(s), s);
+  for (const s of ['The Specs', 'Everything in one place.', 'color-scheme-2']) assert.ok(html.includes(s), s);
 });
 
 test('specs render no empty table when no row is complete', async () => {

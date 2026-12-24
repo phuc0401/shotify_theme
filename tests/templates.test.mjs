@@ -58,7 +58,6 @@ test('homepage hero copy and links', () => {
   assert.deepEqual(hero.settings, {
     color_scheme: 'scheme-2',
     fallback_image: 'regnum-hero.jpg',
-    eyebrow: 'The Tennis Chain',
     heading: 'Wear Your Reign.',
     text: 'Prong-set 5A cubic zirconia in gold plated and silver-tone finishes.',
     button_label_1: 'Shop the collection',
@@ -225,8 +224,8 @@ test('homepage: every size, worn', () => {
   const s = home().size_worn;
   assert.equal(s.type, 'regnum-image-grid');
   assert.deepEqual(
-    [s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio, s.settings.link_label, s.settings.link_url],
-    ['scheme-1', 'Sizing', 'Every Size, Worn', 'Each width shown at one length. All four come in 16" to 24".', '4', 'wide', 'Read the Size Guide', '/pages/size-guide'],
+    [s.settings.color_scheme, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio, s.settings.link_label, s.settings.link_url],
+    ['scheme-1', 'Every Size, Worn', 'Each width shown at one length. All four come in 16" to 24".', '4', 'wide', 'Read the Size Guide', '/pages/size-guide'],
   );
   assert.deepEqual(
     blocksOf(s).map((b) => [b.type, b.settings.title, b.settings.subtitle, b.settings.fallback_image]),
@@ -243,8 +242,8 @@ test('homepage: the details that matter', () => {
   const s = home().details;
   assert.equal(s.type, 'regnum-image-grid');
   assert.deepEqual(
-    [s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio],
-    ['scheme-2', 'Up Close', 'The Details That Matter', 'What to look for in a tennis chain, and how ours is made.', '3', 'square'],
+    [s.settings.color_scheme, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio],
+    ['scheme-2', 'The Details That Matter', 'What to look for in a tennis chain, and how ours is made.', '3', 'square'],
   );
   assert.deepEqual(
     blocksOf(s).map((b) => [b.settings.title, b.settings.text, b.settings.fallback_image]),
@@ -260,8 +259,8 @@ test('homepage: worn your way', () => {
   const s = home().worn;
   assert.equal(s.type, 'regnum-image-grid');
   assert.deepEqual(
-    [s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio],
-    ['scheme-1', 'Styled', 'Worn Your Way', 'Layer two or three, in one finish or both.', '4', 'portrait'],
+    [s.settings.color_scheme, s.settings.heading, s.settings.text, s.settings.columns_desktop, s.settings.image_ratio],
+    ['scheme-1', 'Worn Your Way', 'Layer two or three, in one finish or both.', '4', 'portrait'],
   );
   const items = blocksOf(s);
   assert.deepEqual(items.map((b) => b.settings.fallback_image), ['regnum-worn-1.jpg', 'regnum-worn-2.jpg', 'regnum-worn-3.jpg', 'regnum-worn-4.jpg']);
@@ -287,7 +286,7 @@ test('reviews slot accepts a review app block, not typed-in content', () => {
 test('homepage: the specs', () => {
   const s = home().specs;
   assert.equal(s.type, 'regnum-specs');
-  assert.deepEqual([s.settings.color_scheme, s.settings.eyebrow, s.settings.heading, s.settings.text], ['scheme-1', 'Specifications', 'The Specs', 'Everything in one place.']);
+  assert.deepEqual([s.settings.color_scheme, s.settings.heading, s.settings.text], ['scheme-1', 'The Specs', 'Everything in one place.']);
   assert.deepEqual(blocksOf(s).map((b) => [b.type, b.settings.label, b.settings.value]), [
     ['row', 'Style', '1-row tennis chain'],
     ['row', 'Stones', '5A cubic zirconia, prong-set'],
@@ -306,7 +305,7 @@ test('homepage: questions, answered', () => {
   assert.equal(s.type, 'collapsible-content');
   assert.deepEqual(
     [s.settings.caption, s.settings.heading, s.settings.heading_size, s.settings.layout, s.settings.color_scheme, s.settings.open_first_collapsible_row],
-    ['FAQ', 'Questions, Answered', 'h2', 'none', 'scheme-1', true],
+    ['', 'Questions, Answered', 'h2', 'none', 'scheme-1', true],
   );
   const rows = blocksOf(s);
   assert.deepEqual(rows.map((b) => b.settings.heading), [

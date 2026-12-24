@@ -5,7 +5,6 @@
       "settings": {
         "color_scheme": "scheme-2",
         "fallback_image": "regnum-hero.jpg",
-        "eyebrow": "The Tennis Chain",
         "heading": "Wear Your Reign.",
         "text": "Prong-set 5A cubic zirconia in gold plated and silver-tone finishes.",
         "button_label_1": "Shop the collection",
@@ -133,7 +132,6 @@
       "settings": {
         "color_scheme": "scheme-2",
         "fallback_image": "regnum-craft.jpg",
-        "eyebrow": "The Craft",
         "heading": "Set to catch every light."
       }
     },
@@ -337,7 +335,6 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "eyebrow": "Sizing",
         "heading": "Every Size, Worn",
         "text": "Each width shown at one length. All four come in 16\" to 24\".",
         "columns_desktop": "4",
@@ -387,7 +384,6 @@
       ],
       "settings": {
         "color_scheme": "scheme-2",
-        "eyebrow": "Up Close",
         "heading": "The Details That Matter",
         "text": "What to look for in a tennis chain, and how ours is made.",
         "columns_desktop": "3",
@@ -448,7 +444,6 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "eyebrow": "Styled",
         "heading": "Worn Your Way",
         "text": "Layer two or three, in one finish or both.",
         "columns_desktop": "4",
@@ -543,7 +538,6 @@
       ],
       "settings": {
         "color_scheme": "scheme-1",
-        "eyebrow": "Specifications",
         "heading": "The Specs",
         "text": "Everything in one place."
       }
@@ -609,10 +603,10 @@
         "faq_damaged"
       ],
       "settings": {
-        "caption": "FAQ",
+        "caption": "",
         "heading": "Questions, Answered",
         "heading_size": "h2",
-        "heading_alignment": "center",
+        "heading_alignment": "left",
         "layout": "none",
         "container_color_scheme": "scheme-1",
         "color_scheme": "scheme-1",
@@ -642,8 +636,8 @@
         "faq_button"
       ],
       "settings": {
-        "desktop_content_position": "center",
-        "content_alignment": "center",
+        "desktop_content_position": "left",
+        "content_alignment": "left",
         "color_scheme": "scheme-1",
         "full_width": true,
         "padding_top": 0,

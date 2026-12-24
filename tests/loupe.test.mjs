@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { read, renderFile } from './helpers/liquid.mjs';
+import { readJson, presetDawn, currentSettings } from './helpers/json.mjs';
+import { cssRules, decl } from './helpers/css.mjs';
+
+// Rules of the "Under the Loupe" redesign that cut across sections.
+
+const css = () => read('assets/regnum.css');
+const schema = (name) => JSON.parse(read(`sections/${name}.liquid`).split('{% schema %}')[1].split('{% endschema %}')[0]);
+const DESK = '@media screen and (min-width: 750px)';
+const lastDecl = (sel, media, prop) =>
+  cssRules(css()).filter((r) => r.selectors?.includes(sel) && r.media.join() === media).map((r) => decl(r.body, prop)).filter(Boolean).at(-1);
+
+test('sections no longer rise in on scroll', () => {
+  for (const s of [presetDawn(), currentSettings()]) assert.equal(s.animations_reveal_on_scroll, false);
+});
+
+test('REXHELM sections offer space above and below in three steps', () => {
+  for (const name of ['regnum-width-tiles', 'regnum-length-guide', 'regnum-image-grid', 'regnum-specs']) {
+    for (const id of ['spacing_top', 'spacing_bottom']) {
+      const s = schema(name).settings.find((x) => x.id === id);
+      assert.ok(s, `${name} ${id}`);
+      assert.deepEqual([s.type, s.options.map((o) => o.value), s.default], ['select', ['144', '72', '24'], '72'], `${name} ${id}`);
+    }
+  }
+});
+
+test('the spacing setting becomes a class, 72 when unset', async () => {
+  const html = await renderFile('sections/regnum-specs.liquid', { section: { id: 's', settings: { heading: 'H', spacing_top: '144' }, blocks: [] } });
+  assert.match(html, /regnum-section regnum-section--pt-144 regnum-section--pb-72/);
+});
+
+test('spacing steps: 144 is 96 on phones, 72 is 48, 24 stays 24', () => {
+  for (const [n, phone, desk] of [['144', '9.6rem', '14.4rem'], ['72', '4.8rem', '7.2rem'], ['24', '2.4rem', '2.4rem']]) {
+    for (const [side, prop] of [['pt', 'padding-top'], ['pb', 'padding-bottom']]) {
+      const sel = `.regnum-section--${side}-${n}`;
+      assert.equal(lastDecl(sel, '', prop), phone, `${sel} phone`);
+      assert.equal(lastDecl(sel, DESK, prop) ?? lastDecl(sel, '', prop), desk, `${sel} desktop`);
+    }
+  }
+});
+
+test('nothing is centred and no section has an eyebrow', () => {
+  assert.doesNotMatch(css(), /text-align:\s*center|justify-content:\s*center|regnum-eyebrow/);
+  for (const f of ['regnum-hero', 'regnum-craft', 'regnum-image-grid', 'regnum-specs']) {
+    assert.ok(!schema(f).settings.some((s) => s.id === 'eyebrow'), f);
+    assert.doesNotMatch(read(`sections/${f}.liquid`), /regnum-eyebrow/, f);
+  }
+  const home = readJson('templates/index.json');
+  for (const [k, s] of Object.entries(home.sections)) assert.ok(!('eyebrow' in (s.settings ?? {})), k);
+  assert.deepEqual([home.sections.faq.settings.caption, home.sections.faq.settings.heading_alignment], ['', 'left']);
+  assert.deepEqual([home.sections.faq_link.settings.content_alignment, home.sections.faq_link.settings.desktop_content_position], ['left', 'left']);
+});
+
+test('the FAQ column starts at the same left edge as every other section', () => {
+  const sel = '.collapsible-content-wrapper-narrow';
+  assert.equal(lastDecl(sel, '', 'max-width'), 'var(--page-width)');
+  assert.equal(lastDecl(sel, '', 'padding'), '0 1.5rem');
+  assert.equal(lastDecl(sel, DESK, 'padding'), '0 5rem');
+});
+
+test('keyboard focus stays visible: the brand layer never removes outlines', () => {
+  assert.doesNotMatch(css(), /outline:\s*(none|0)\b/);
+});

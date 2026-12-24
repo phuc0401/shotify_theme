@@ -29,9 +29,6 @@
       {%- endif -%}
     </div>
     <div class="regnum-hero__content">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="regnum-eyebrow">{{ section.settings.eyebrow | escape }}</p>
-      {%- endif -%}
       {%- if section.settings.heading != blank -%}
         <h2 class="regnum-hero__heading h0">{{ section.settings.heading | escape }}</h2>
       {%- endif -%}
@@ -70,7 +67,6 @@
       "label": "Bundled image used when no image is picked",
       "default": "regnum-hero.jpg"
     },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Tennis Chain" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Wear Your Reign." },
     { "type": "text", "id": "text", "label": "Text" },
     { "type": "text", "id": "button_label_1", "label": "First button label", "default": "Shop the collection" },
