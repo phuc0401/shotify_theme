@@ -688,27 +688,37 @@ h5,
   margin: 3.6rem 0 0;
 }
 
-/* ---------- Specs ---------- */
+/* ---------- How it's built (specs) ---------- */
+/* The build photo on the left, the spec list on the right; rows split by hairlines. */
+.regnum-specs__layout--media {
+  display: grid;
+  gap: 4rem;
+}
+
+.regnum-specs__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
 .regnum-specs__list {
   max-width: 76rem;
   margin: 0;
-  background: var(--regnum-white);
-  border: 1px solid rgba(var(--color-foreground), 0.12);
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.15);
 }
 
 .regnum-specs__row {
   display: grid;
-  grid-template-columns: 20rem minmax(0, 1fr);
-  border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
-}
-
-.regnum-specs__row:last-child {
-  border-bottom: 0;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  border-top: 1px solid rgba(var(--color-foreground), 0.15);
 }
 
 .regnum-specs__label {
   margin: 0;
-  padding: 1.7rem 2.2rem 1.5rem;
+  padding: 1.6rem 1.6rem 1.6rem 0;
+  font-family: var(--regnum-font-ui);
   font-size: 1.4rem;
   font-weight: 500;
   color: var(--regnum-muted);
@@ -716,21 +726,23 @@ h5,
 
 .regnum-specs__value {
   margin: 0;
-  padding: 1.4rem 2.2rem;
-  font-size: 1.7rem;
+  padding: 1.6rem 0;
+  font-size: 1.6rem;
   line-height: 1.5;
   color: rgb(var(--color-foreground));
 }
 
 @media screen and (max-width: 749px) {
   .regnum-specs__row {
-    grid-template-columns: 12rem minmax(0, 1fr);
+    grid-template-columns: 11rem minmax(0, 1fr);
   }
+}
 
-  .regnum-specs__label,
-  .regnum-specs__value {
-    padding-left: 1.4rem;
-    padding-right: 1.4rem;
+@media screen and (min-width: 750px) {
+  .regnum-specs__layout--media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 6.4rem;
+    align-items: start;
   }
 }
 

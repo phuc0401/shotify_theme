@@ -16,10 +16,10 @@
     "shop_by_finish": {
       "type": "featured-collection",
       "settings": {
-        "title": "Shop by Finish",
-        "heading_size": "h1",
-        "description": "<p>Two finishes · four widths · five lengths</p>",
-        "show_description": true,
+        "title": "The chains",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
         "description_style": "body",
         "collection": "tennis-chains",
         "products_to_show": 2,
@@ -37,8 +37,8 @@
         "quick_add": "none",
         "columns_mobile": "1",
         "swipe_on_mobile": false,
-        "padding_top": 72,
-        "padding_bottom": 72
+        "padding_top": 100,
+        "padding_bottom": 100
       }
     },
     "widths": {
@@ -93,53 +93,6 @@
         "spacing_bottom": "144"
       }
     },
-    "craft": {
-      "type": "regnum-craft",
-      "blocks": {
-        "feature_1": {
-          "type": "feature",
-          "settings": {
-            "text": "5A cubic zirconia"
-          }
-        },
-        "feature_2": {
-          "type": "feature",
-          "settings": {
-            "text": "Prong-set stones"
-          }
-        },
-        "feature_3": {
-          "type": "feature",
-          "settings": {
-            "text": "Double-locking fold-over clasp"
-          }
-        },
-        "feature_4": {
-          "type": "feature",
-          "settings": {
-            "text": "Gold plated or silver-tone plated finish"
-          }
-        },
-        "feature_5": {
-          "type": "feature",
-          "settings": {
-            "text": "Velvet pouch included"
-          }
-        }
-      },
-      "block_order": [
-        "feature_1",
-        "feature_2",
-        "feature_3",
-        "feature_4",
-        "feature_5"
-      ],
-      "settings": {
-        "color_scheme": "scheme-2",
-        "fallback_image": "regnum-craft.jpg",
-        "heading": "Set to catch every light."
-      }
-    },
     "length": {
       "type": "regnum-length-guide",
       "blocks": {
@@ -192,102 +145,6 @@
         "note": "<p>Most men choose 20\" or 22\". Going wider? Go a little longer: 3mm sits well at 18\", 6mm at 24\".</p>",
         "spacing_top": "72",
         "spacing_bottom": "24"
-      }
-    },
-    "trust": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_1": {
-          "type": "column",
-          "settings": {
-            "title": "Free US Shipping",
-            "text": "<p>Contiguous U.S., with tracking</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_2": {
-          "type": "column",
-          "settings": {
-            "title": "Quality Promise",
-            "text": "<p>Free replacement if it arrives damaged</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_3": {
-          "type": "column",
-          "settings": {
-            "title": "Velvet Pouch Included",
-            "text": "<p>Ready to gift</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_4": {
-          "type": "column",
-          "settings": {
-            "title": "Secure Checkout",
-            "text": "<p>Encrypted payment</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_1",
-        "column_2",
-        "column_3",
-        "column_4"
-      ],
-      "settings": {
-        "title": "",
-        "heading_size": "h1",
-        "image_width": "third",
-        "image_ratio": "adapt",
-        "columns_desktop": 4,
-        "column_alignment": "center",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-2",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 48,
-        "padding_bottom": 48
-      }
-    },
-    "newsletter": {
-      "type": "newsletter",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Join the Court",
-            "heading_size": "h1"
-          }
-        },
-        "paragraph": {
-          "type": "paragraph",
-          "settings": {
-            "text": "<p>Private offers and new arrivals, first.</p>"
-          }
-        },
-        "email_form": {
-          "type": "email_form",
-          "settings": {}
-        }
-      },
-      "block_order": [
-        "heading",
-        "paragraph",
-        "email_form"
-      ],
-      "settings": {
-        "color_scheme": "scheme-2",
-        "full_width": true,
-        "padding_top": 72,
-        "padding_bottom": 72
       }
     },
     "size_worn": {
@@ -352,115 +209,6 @@
         "spacing_bottom": "72"
       }
     },
-    "details": {
-      "type": "regnum-image-grid",
-      "blocks": {
-        "detail_prongs": {
-          "type": "item",
-          "settings": {
-            "fallback_image": "regnum-detail-prongs.jpg",
-            "alt": "Close-up of prong-set cubic zirconia stones and the box clasp",
-            "title": "Prong-set, never glued",
-            "subtitle": "",
-            "text": "Every stone sits in its own metal prongs. Glued stones can loosen and fall out."
-          }
-        },
-        "detail_clasp": {
-          "type": "item",
-          "settings": {
-            "fallback_image": "regnum-detail-clasp.jpg",
-            "alt": "Double-locking fold-over clasp, open",
-            "title": "A clasp that locks twice",
-            "subtitle": "",
-            "text": "A box clasp plus a fold-over safety latch: two locks, not one."
-          }
-        },
-        "detail_finish": {
-          "type": "item",
-          "settings": {
-            "fallback_image": "regnum-detail-finish.jpg",
-            "alt": "Gold plated cubic zirconia tennis chain, coiled",
-            "title": "Cubic zirconia, not acrylic",
-            "subtitle": "",
-            "text": "5A-grade cubic zirconia, cut to catch the light. Gold plated or silver-tone, over a copper base."
-          }
-        }
-      },
-      "block_order": [
-        "detail_prongs",
-        "detail_clasp",
-        "detail_finish"
-      ],
-      "settings": {
-        "color_scheme": "scheme-2",
-        "heading": "The Details That Matter",
-        "text": "What to look for in a tennis chain, and how ours is made.",
-        "columns_desktop": "3",
-        "image_ratio": "square",
-        "link_label": "",
-        "link_url": ""
-      }
-    },
-    "worn": {
-      "type": "regnum-image-grid",
-      "blocks": {
-        "worn_1": {
-          "type": "item",
-          "settings": {
-            "fallback_image": "regnum-worn-1.jpg",
-            "alt": "Three silver tone tennis chains layered over a black T-shirt",
-            "title": "",
-            "subtitle": "",
-            "text": ""
-          }
-        },
-        "worn_2": {
-          "type": "item",
-          "settings": {
-            "fallback_image": "regnum-worn-2.jpg",
-            "alt": "Silver tone tennis chains layered, close up on the neck",
-            "title": "",
-            "subtitle": "",
-            "text": ""
-          }
-        },
-        "worn_3": {
-          "type": "item",
-          "settings": {
-            "fallback_image": "regnum-worn-3.jpg",
-            "alt": "Three silver tone tennis chains layered on bare skin",
-            "title": "",
-            "subtitle": "",
-            "text": ""
-          }
-        },
-        "worn_4": {
-          "type": "item",
-          "settings": {
-            "fallback_image": "regnum-worn-4.jpg",
-            "alt": "Gold plated and silver tone tennis chains worn together over a navy T-shirt",
-            "title": "",
-            "subtitle": "",
-            "text": ""
-          }
-        }
-      },
-      "block_order": [
-        "worn_1",
-        "worn_2",
-        "worn_3",
-        "worn_4"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "heading": "Worn Your Way",
-        "text": "Layer two or three, in one finish or both.",
-        "columns_desktop": "4",
-        "image_ratio": "portrait",
-        "link_label": "",
-        "link_url": ""
-      }
-    },
     "reviews": {
       "type": "apps",
       "settings": {
@@ -470,106 +218,85 @@
     "specs": {
       "type": "regnum-specs",
       "blocks": {
-        "spec_style": {
+        "row-style": {
           "type": "row",
           "settings": {
             "label": "Style",
             "value": "1-row tennis chain"
           }
         },
-        "spec_stones": {
+        "row-stones": {
           "type": "row",
           "settings": {
             "label": "Stones",
-            "value": "5A cubic zirconia, prong-set"
+            "value": "5A cubic zirconia, cut to catch the light"
           }
         },
-        "spec_base": {
+        "row-setting": {
           "type": "row",
           "settings": {
-            "label": "Base metal",
-            "value": "Copper"
+            "label": "Setting",
+            "value": "Each stone sits in its own metal prongs, never glued"
           }
         },
-        "spec_finish": {
-          "type": "row",
-          "settings": {
-            "label": "Finish",
-            "value": "Gold plated · Silver-tone plated"
-          }
-        },
-        "spec_clasp": {
+        "row-clasp": {
           "type": "row",
           "settings": {
             "label": "Clasp",
-            "value": "Double-locking fold-over box clasp"
+            "value": "Box clasp with a fold-over safety latch: two locks, not one"
           }
         },
-        "spec_widths": {
+        "row-finish": {
+          "type": "row",
+          "settings": {
+            "label": "Finish",
+            "value": "Gold plated or silver-tone plated, over a copper base"
+          }
+        },
+        "row-widths": {
           "type": "row",
           "settings": {
             "label": "Widths",
-            "value": "3mm · 4mm · 5mm · 6mm"
+            "value": "3mm, 4mm, 5mm or 6mm"
           }
         },
-        "spec_lengths": {
+        "row-lengths": {
           "type": "row",
           "settings": {
             "label": "Lengths",
-            "value": "16\" · 18\" · 20\" · 22\" · 24\""
+            "value": "16\", 18\", 20\", 22\" or 24\""
           }
         },
-        "spec_pouch": {
+        "row-comes-in": {
           "type": "row",
           "settings": {
             "label": "Comes in",
-            "value": "Velvet pouch"
-          }
-        },
-        "row_quality": {
-          "type": "row",
-          "settings": {
-            "label": "Quality check",
-            "value": "Checked before packing"
+            "value": "A velvet pouch"
           }
         }
       },
       "block_order": [
-        "spec_style",
-        "spec_stones",
-        "spec_base",
-        "spec_finish",
-        "spec_clasp",
-        "spec_widths",
-        "spec_lengths",
-        "spec_pouch",
-        "row_quality"
+        "row-style",
+        "row-stones",
+        "row-setting",
+        "row-clasp",
+        "row-finish",
+        "row-widths",
+        "row-lengths",
+        "row-comes-in"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
-        "heading": "The Specs",
-        "text": "Everything in one place."
+        "color_scheme": "scheme-2",
+        "heading": "How it's built",
+        "text": "",
+        "fallback_image": "regnum-craft.jpg",
+        "spacing_top": "72",
+        "spacing_bottom": "72"
       }
     },
     "faq": {
       "type": "collapsible-content",
       "blocks": {
-        "faq_stones": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "What are the stones?",
-            "icon": "none",
-            "row_content": "<p>Every stone is 5A-grade cubic zirconia, cut to catch the light. Each one sits in its own prong setting.</p>"
-          }
-        },
-        "faq_glue": {
-          "type": "collapsible_row",
-          "settings": {
-            "heading": "Are the stones glued in?",
-            "icon": "none",
-            "row_content": "<p>No. Every stone is held by metal prongs, so there is no glue to wear out.</p>"
-          }
-        },
         "faq_color": {
           "type": "collapsible_row",
           "settings": {
@@ -604,8 +331,6 @@
         }
       },
       "block_order": [
-        "faq_stones",
-        "faq_glue",
         "faq_color",
         "faq_size",
         "faq_delivery",
@@ -613,7 +338,7 @@
       ],
       "settings": {
         "caption": "",
-        "heading": "Questions, Answered",
+        "heading": "Questions",
         "heading_size": "h2",
         "heading_alignment": "left",
         "layout": "none",
@@ -656,18 +381,13 @@
   },
   "order": [
     "hero",
-    "shop_by_finish",
     "widths",
-    "craft",
+    "shop_by_finish",
     "length",
     "size_worn",
-    "details",
-    "worn",
-    "reviews",
     "specs",
+    "reviews",
     "faq",
-    "faq_link",
-    "trust",
-    "newsletter"
+    "faq_link"
   ]
 }

@@ -206,7 +206,7 @@ test('hero photo loads first', async () => {
 });
 
 test('no broken image when the fallback field is cleared', async () => {
-  for (const name of ['regnum-hero', 'regnum-craft']) {
+  for (const name of ['regnum-hero', 'regnum-craft', 'regnum-specs']) {
     const html = await renderFile(`sections/${name}.liquid`, sec({ image: null, fallback_image: '', heading: 'H' }));
     assert.ok(!html.includes('<img'), name);
   }
@@ -346,6 +346,28 @@ test('specs render label and value rows and skip incomplete rows', async () => {
   assert.match(html, /<dt[^>]*>Stones<\/dt>\s*<dd[^>]*>5A cubic zirconia, prong-set<\/dd>/);
   assert.ok(!html.includes('Orphan value'));
   for (const s of ['The Specs', 'Everything in one place.', 'color-scheme-2']) assert.ok(html.includes(s), s);
+});
+
+test('specs show the build photo beside the list when one is set', async () => {
+  const html = await renderFile('sections/regnum-specs.liquid', sec({ heading: "How it's built", image: null, fallback_image: 'regnum-craft.jpg' }, [{ type: 'row', settings: { label: 'Clasp', value: 'Box clasp' } }]));
+  assert.match(html, /class="regnum-specs__layout regnum-specs__layout--media"/);
+  assert.match(html, /<div class="regnum-specs__media">\s*<img\s+class="regnum-specs__img"[^>]*src="\/assets\/regnum-craft\.jpg"[^>]*width="1350"[^>]*height="900"[^>]*loading="lazy"/);
+  assert.ok(html.includes('sizes="(min-width: 750px) 50vw, 100vw"'));
+  assert.ok(html.includes('alt="Close-up of prong-set cubic zirconia stones on a tennis chain"'));
+});
+
+test('specs without a photo render no media column', async () => {
+  const html = await renderFile('sections/regnum-specs.liquid', sec({ heading: 'H', image: null, fallback_image: '' }, [{ type: 'row', settings: { label: 'Clasp', value: 'Box clasp' } }]));
+  assert.ok(!html.includes('regnum-specs__media'));
+  assert.ok(!html.includes('regnum-specs__layout--media'));
+});
+
+test('a picked build photo of any shape is cropped to 3:2', async () => {
+  const html = await renderFile('sections/regnum-specs.liquid', sec({ heading: 'H', image: { src: 'https://cdn/tall.jpg', alt: 'Tall', width: 1000, height: 3000 } }, []));
+  const img = html.match(/<img[^>]*>/)[0];
+  assert.ok(img.includes('https://cdn/tall.jpg') && img.includes('regnum-specs__img'), img);
+  const css = read('assets/regnum.css');
+  assert.match(css, /\.regnum-specs__img \{[^}]*aspect-ratio: 3 \/ 2;[^}]*object-fit: cover;/);
 });
 
 test('specs render no empty table when no row is complete', async () => {

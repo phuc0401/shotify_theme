@@ -1,12 +1,11 @@
 <div class="regnum-specs color-{{ section.settings.color_scheme }} gradient">
   <div class="page-width regnum-section regnum-section--pt-{{ section.settings.spacing_top | default: '72' }} regnum-section--pb-{{ section.settings.spacing_bottom | default: '72' }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-    {%- if section.settings.heading != blank -%}
-      <h2 class="regnum-section__heading h2">{{ section.settings.heading | escape }}</h2>
-    {%- endif -%}
-    {%- if section.settings.text != blank -%}
-      <p class="regnum-section__lede">{{ section.settings.text | escape }}</p>
-    {%- endif -%}
     {%- liquid
+      assign has_media = false
+      if section.settings.image != blank or section.settings.fallback_image != blank
+        assign has_media = true
+      endif
+      assign build_alt = section.settings.image.alt | default: 'Close-up of prong-set cubic zirconia stones on a tennis chain'
       assign has_rows = false
       for block in section.blocks
         if block.settings.label != blank and block.settings.value != blank
@@ -15,18 +14,54 @@
         endif
       endfor
     -%}
-    {%- if has_rows -%}
-      <dl class="regnum-specs__list">
-        {%- for block in section.blocks -%}
-          {%- if block.settings.label != blank and block.settings.value != blank -%}
-            <div class="regnum-specs__row" {{ block.shopify_attributes }}>
-              <dt class="regnum-specs__label">{{ block.settings.label | escape }}</dt>
-              <dd class="regnum-specs__value">{{ block.settings.value | escape }}</dd>
-            </div>
+    <div class="regnum-specs__layout{% if has_media %} regnum-specs__layout--media{% endif %}">
+      {%- if has_media -%}
+        <div class="regnum-specs__media">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 1500
+              | image_tag:
+                class: 'regnum-specs__img',
+                widths: '600, 900, 1200, 1500',
+                sizes: '(min-width: 750px) 50vw, 100vw',
+                alt: build_alt,
+                loading: 'lazy'
+            }}
+          {%- else -%}
+            {%- render 'regnum-asset-img',
+              file: section.settings.fallback_image,
+              width: 1350,
+              height: 900,
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              class: 'regnum-specs__img',
+              alt: build_alt,
+              loading: 'lazy'
+            -%}
           {%- endif -%}
-        {%- endfor -%}
-      </dl>
-    {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="regnum-specs__content">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="regnum-section__heading h2">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="regnum-section__lede">{{ section.settings.text | escape }}</p>
+        {%- endif -%}
+        {%- if has_rows -%}
+          <dl class="regnum-specs__list">
+            {%- for block in section.blocks -%}
+              {%- if block.settings.label != blank and block.settings.value != blank -%}
+                <div class="regnum-specs__row" {{ block.shopify_attributes }}>
+                  <dt class="regnum-specs__label">{{ block.settings.label | escape }}</dt>
+                  <dd class="regnum-specs__value">{{ block.settings.value | escape }}</dd>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+      </div>
+    </div>
   </div>
 </div>
 
@@ -38,6 +73,8 @@
   "max_blocks": 16,
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "fallback_image", "label": "Bundled image used when no image is picked" },
     {
       "type": "select",
       "id": "spacing_top",
@@ -60,7 +97,7 @@
       ],
       "default": "72"
     },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "The Specs" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How it's built" },
     { "type": "text", "id": "text", "label": "Text" }
   ],
   "blocks": [

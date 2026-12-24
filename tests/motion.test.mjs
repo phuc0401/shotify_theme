@@ -120,7 +120,7 @@ const reveals = (html) => (html.match(/scroll-trigger animate--slide-in/g) || []
 
 test('each REXHELM homepage section below the hero rises in once, only when the theme setting is on', async () => {
   const below = home.order.filter((k) => home.sections[k].type.startsWith('regnum-') && k !== 'hero');
-  assert.deepEqual(below, ['widths', 'craft', 'length', 'size_worn', 'details', 'worn', 'specs']);
+  assert.deepEqual(below, ['widths', 'length', 'size_worn', 'specs']);
   for (const key of below) {
     const file = `sections/${home.sections[key].type}.liquid`;
     const on = await renderFile(file, { section: homeSection(key), settings: { animations_reveal_on_scroll: true } });
