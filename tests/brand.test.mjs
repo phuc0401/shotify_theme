@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderFile, read, ROOT } from './helpers/liquid.mjs';
 import { presetDawn, currentSettings } from './helpers/json.mjs';
@@ -15,13 +15,6 @@ test('square corners and scheme assignments', () => {
   assert.equal(p.sale_badge_color_scheme, 'scheme-5');
   assert.equal(p.cart_color_scheme, 'scheme-1');
   assert.equal(p.cart_type, 'drawer');
-});
-
-test('regnum-head loads fonts, css and fallback favicon', async () => {
-  const html = await renderFile('snippets/regnum-head.liquid', { settings: { favicon: null } });
-  for (const s of ["font-family: 'Cinzel'", "font-family: 'Jost'", "font-family: 'Cormorant Garamond'", '/assets/cinzel-500.woff2', '/assets/jost.woff2', '/assets/cormorant-garamond.woff2', '/assets/regnum.css', '/assets/regnum-favicon.png', '--font-heading-family', "--font-body-family: 'Cormorant Garamond', serif", "--regnum-font-ui: 'Jost', sans-serif"]) {
-    assert.ok(html.includes(s), s);
-  }
 });
 
 test('no fallback favicon when one is set', async () => {
@@ -72,36 +65,9 @@ const cssRules = (css) =>
 const declsFor = (css, sel) => Object.assign({}, ...cssRules(css).filter((r) => r.sels.includes(sel)).map((r) => r.decls));
 
 // ---------- Body copy in Cormorant Garamond, interface text in Jost ----------
-test('the body font file is a real woff2', () => {
-  const b = readFileSync(join(ROOT, 'assets', 'cormorant-garamond.woff2'));
-  assert.equal(b.subarray(0, 4).toString('latin1'), 'wOF2');
-});
-
 test('body copy uses lining numbers', () => {
   const css = read('assets/regnum.css');
   assert.equal(declsFor(css, 'body')['font-variant-numeric'], 'lining-nums');
-});
-
-test('menus, buttons, labels and fields keep the Jost interface font', () => {
-  const css = read('assets/regnum.css');
-  for (const sel of [
-    '.regnum-eyebrow', '.collapsible-content .caption-with-letter-spacing', '.button', '.regnum-length__mark',
-    '.regnum-width-name', '.regnum-section__sub', '.regnum-widths__name', '.regnum-length__label', '.regnum-link',
-    '.regnum-grid__subtitle', '.regnum-specs__label', '.header__menu-item', '.menu-drawer__menu-item', '.form__label',
-    ".product-form__input input[type='radio'] + label", '.field__input', '.select__select', '.quantity__input', '.badge',
-  ]) {
-    assert.equal(declsFor(css, sel)['font-family'], 'var(--regnum-font-ui)', sel);
-  }
-});
-
-test('body-copy blocks are sized for Cormorant, which runs small', () => {
-  const css = read('assets/regnum.css');
-  const rem = (sel) => parseFloat(declsFor(css, sel)['font-size']);
-  for (const sel of ['.regnum-savings', '.regnum-hero__text', '.regnum-craft__item', '.regnum-length__note', '.regnum-section__lede', '.regnum-grid__text', '.regnum-specs__value']) {
-    assert.ok(rem(sel) >= 1.6, `${sel}: ${declsFor(css, sel)['font-size']}`);
-  }
-  assert.ok(parseFloat(declsFor(css, 'body')['line-height']) <= 1.7);
-  assert.equal(declsFor(css, '.regnum-swatches__label')['font-family'], 'var(--regnum-font-ui)');
 });
 
 test('the former shop name is written nowhere in the theme', () => {
@@ -165,4 +131,48 @@ test('savings line and width names are secondary grey; a selected pill keeps its
   assert.equal(declsFor(css, '.regnum-savings').color, 'var(--regnum-muted)');
   assert.equal(declsFor(css, '.regnum-width-name').color, 'var(--regnum-muted)');
   assert.equal(declsFor(css, ".product-form__input--pill input[type='radio']:checked + label .regnum-width-name").color, 'inherit');
+});
+
+test('regnum-head loads Bodoni Moda for display and Jost for text, and nothing else', async () => {
+  const html = await renderFile('snippets/regnum-head.liquid', { settings: { favicon: null } });
+  for (const s of ["font-family: 'Bodoni Moda'", "font-family: 'Jost'", '/assets/bodoni-moda.woff2', '/assets/jost.woff2', '/assets/regnum.css', '/assets/regnum-favicon.png', "--font-heading-family: 'Bodoni Moda', serif", "--font-body-family: 'Jost', sans-serif", "--regnum-font-ui: 'Jost', sans-serif"]) {
+    assert.ok(html.includes(s), s);
+  }
+  assert.doesNotMatch(html, /cinzel|cormorant/i);
+});
+
+test('display font swaps in, so text never waits for it', async () => {
+  const html = await renderFile('snippets/regnum-head.liquid', { settings: { favicon: null } });
+  assert.match(html, /font-family: 'Bodoni Moda';[^}]*font-display: swap;/);
+});
+
+test('the display font is a real woff2 under 150 KB and the old fonts are gone', () => {
+  const b = readFileSync(join(ROOT, 'assets', 'bodoni-moda.woff2'));
+  assert.equal(b.subarray(0, 4).toString('latin1'), 'wOF2');
+  assert.ok(b.length < 150 * 1024, `${b.length} bytes`);
+  for (const f of ['cinzel-500.woff2', 'cormorant-garamond.woff2']) assert.ok(!existsSync(join(ROOT, 'assets', f)), f);
+  assert.doesNotMatch(read('assets/regnum.css'), /cinzel|cormorant/i);
+});
+
+const DESK = '@media screen and (min-width: 750px)';
+const lastDecl = (sel, media, prop) =>
+  parseCss(read('assets/regnum.css')).filter((r) => r.selectors?.includes(sel) && r.media.join() === media).map((r) => decl(r.body, prop)).filter(Boolean).at(-1);
+
+test('type scale: display 72/48, h1 48/36, h2 36/24, h3 24/21, body 18/16', () => {
+  for (const [sel, phone, desk] of [['.h0', '4.8rem', '7.2rem'], ['h1', '3.6rem', '4.8rem'], ['.h1', '3.6rem', '4.8rem'], ['h2', '2.4rem', '3.6rem'], ['.h2', '2.4rem', '3.6rem'], ['h3', '2.1rem', '2.4rem'], ['.h3', '2.1rem', '2.4rem'], ['body', '1.6rem', '1.8rem']]) {
+    assert.equal(lastDecl(sel, '', 'font-size'), phone, `${sel} phone`);
+    assert.equal(lastDecl(sel, DESK, 'font-size'), desk, `${sel} desktop`);
+  }
+});
+
+test('nothing in the brand layer is set in capitals, and Dawn captions are not either', () => {
+  const css = read('assets/regnum.css');
+  assert.doesNotMatch(css, /uppercase/);
+  assert.equal(declsFor(css, '.caption-with-letter-spacing')['text-transform'], 'none');
+});
+
+test('small headings, card titles and accordion titles use Jost; big headings use Bodoni', () => {
+  const css = read('assets/regnum.css');
+  for (const sel of ['h4', 'h5', '.h4', '.h5', '.card__heading', '.accordion__title']) assert.equal(declsFor(css, sel)['font-family'], 'var(--regnum-font-ui)', sel);
+  for (const sel of ['.regnum-widths__label', '.regnum-length__inches']) assert.equal(declsFor(css, sel)['font-family'], 'var(--font-heading-family)', sel);
 });

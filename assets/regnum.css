@@ -7,8 +7,7 @@
   --regnum-steel: #a3a3a3; /* secondary text on black: 8.3:1 */
   --regnum-gold-gradient: linear-gradient(180deg, #f7e7a9 0%, #d9b44a 35%, #a97e22 70%, #e9cb72 100%);
   --regnum-silver-gradient: linear-gradient(180deg, #f6f6f6 0%, #cfd2d6 35%, #8e9298 70%, #e6e8eb 100%);
-  --regnum-tracking-wide: 0.22em;
-  --regnum-tracking-heading: 0.06em;
+  --regnum-tracking-heading: -0.01em;
 }
 
 /* Secondary text: graphite on the white schemes, steel on the black ones.
@@ -25,18 +24,57 @@
   --regnum-muted: var(--regnum-steel);
 }
 
-/* Type: body copy in Cormorant Garamond, a little larger and darker than Dawn's default,
-   with numbers that sit on the line so prices read cleanly. */
+/* Type: Jost text at 16px on phones and 18px from 750px; Bodoni Moda for display and h1 to h3.
+   Numbers sit on the line so prices read cleanly. */
 body {
-  font-size: 1.7rem;
-  line-height: 1.65;
-  letter-spacing: 0.01em;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  letter-spacing: 0;
   font-variant-numeric: lining-nums;
+}
+
+.h0 {
+  font-size: 4.8rem;
+  line-height: 1.05;
+}
+
+h1,
+.h1 {
+  font-size: 3.6rem;
+}
+
+h2,
+.h2 {
+  font-size: 2.4rem;
+}
+
+h3,
+.h3 {
+  font-size: 2.1rem;
 }
 
 @media screen and (min-width: 750px) {
   body {
     font-size: 1.8rem;
+  }
+
+  .h0 {
+    font-size: 7.2rem;
+  }
+
+  h1,
+  .h1 {
+    font-size: 4.8rem;
+  }
+
+  h2,
+  .h2 {
+    font-size: 3.6rem;
+  }
+
+  h3,
+  .h3 {
+    font-size: 2.4rem;
   }
 }
 
@@ -45,27 +83,7 @@ body,
   color: rgb(var(--color-foreground));
 }
 
-/* Interface text (menus, buttons, labels, fields, small capitals) stays in Jost. */
-.regnum-width-name,
-.regnum-section__sub,
-.regnum-widths__name,
-.regnum-length__label,
-.regnum-link,
-.regnum-grid__subtitle,
-.regnum-specs__label,
-.regnum-swatches__label,
-.header__menu-item,
-.menu-drawer__menu-item,
-.form__label,
-.product-form__input input[type='radio'] + label,
-.field__input,
-.select__select,
-.quantity__input,
-.badge {
-  font-family: var(--regnum-font-ui);
-}
-
-/* These inherited the old body size; keep them at Dawn's interface size. */
+/* Menu items and form labels stay at Dawn's interface size. */
 .header__menu-item,
 .form__label {
   font-size: 1.5rem;
@@ -75,15 +93,31 @@ body,
 h1,
 h2,
 h3,
-h4,
-h5,
 .h0,
 .h1,
 .h2,
-.h3,
-.h4,
-.h5 {
+.h3 {
+  font-weight: 400;
   letter-spacing: var(--regnum-tracking-heading);
+}
+
+/* Bodoni Moda is for big headings only: small headings, card and accordion titles use Jost. */
+h4,
+h5,
+.h4,
+.h5,
+.card__heading,
+.accordion__title {
+  font-family: var(--regnum-font-ui);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* Dawn sets its caption style in capitals; the shop uses sentence case everywhere. */
+.caption-with-letter-spacing {
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 
 .regnum-eyebrow,
@@ -93,21 +127,18 @@ h5,
   font-family: var(--regnum-font-ui);
   font-size: 1.2rem;
   font-weight: 500;
-  letter-spacing: var(--regnum-tracking-wide);
-  text-transform: uppercase;
   color: var(--regnum-muted);
 }
 
-/* Buttons: uppercase, widely tracked */
+/* Buttons: Jost, sentence case */
 .button,
 .shopify-challenge__button,
 .customer button,
 .product-form .shopify-payment-button__button--unbranded {
   font-family: var(--regnum-font-ui);
   font-weight: 500;
-  font-size: 1.3rem;
-  letter-spacing: var(--regnum-tracking-wide);
-  text-transform: uppercase;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
 }
 
 /* Product form: "Add to cart" solid ink, "Buy it now" outlined (Dawn ships the reverse). */
@@ -142,10 +173,9 @@ h5,
 .regnum-width-name {
   display: block;
   margin-top: 0.2rem;
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--regnum-muted);
 }
 
@@ -227,15 +257,12 @@ h5,
 .regnum-section__heading {
   margin: 0 0 1.2rem;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .regnum-section__sub {
   margin: 0 0 4rem;
   text-align: center;
   font-size: 1.4rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: rgba(var(--color-foreground), 0.65);
 }
 
@@ -382,8 +409,6 @@ h5,
 .regnum-widths__name {
   margin: 0;
   font-size: 1.2rem;
-  letter-spacing: var(--regnum-tracking-wide);
-  text-transform: uppercase;
   color: var(--regnum-muted);
 }
 
@@ -497,8 +522,6 @@ h5,
   display: block;
   margin-top: 0.4rem;
   font-size: 1.2rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: rgba(var(--color-foreground), 0.7);
 }
 
@@ -531,10 +554,8 @@ h5,
 .regnum-link {
   display: inline-block;
   padding-bottom: 0.2rem;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   text-decoration: none;
   color: rgb(var(--color-foreground));
   border-bottom: 1px solid currentColor;
@@ -606,15 +627,12 @@ h5,
   font-size: 1.8rem;
   font-weight: 500;
   letter-spacing: var(--regnum-tracking-heading);
-  text-transform: uppercase;
   color: rgb(var(--color-foreground));
 }
 
 .regnum-grid__subtitle {
   margin: 0;
   font-size: 1.2rem;
-  letter-spacing: var(--regnum-tracking-wide);
-  text-transform: uppercase;
   color: var(--regnum-muted);
 }
 
@@ -652,10 +670,8 @@ h5,
 .regnum-specs__label {
   margin: 0;
   padding: 1.7rem 2.2rem 1.5rem;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--regnum-muted);
 }
 
@@ -677,11 +693,6 @@ h5,
     padding-left: 1.4rem;
     padding-right: 1.4rem;
   }
-}
-
-/* ---------- FAQ (Dawn collapsible content) ---------- */
-.collapsible-content__heading {
-  text-transform: uppercase;
 }
 
 /* ---------- Reviews (Judge.me app) ---------- */
