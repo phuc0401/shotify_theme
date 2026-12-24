@@ -40,7 +40,7 @@ test('hero: one button to shop, then a text link to the size guide', async () =>
   const html = await renderFile('sections/regnum-hero.liquid', sec({ fallback_image: 'regnum-hero.jpg', heading: 'One line of light.', button_label_1: 'Shop the chains', button_link_1: '/collections/all', button_label_2: 'Find your size', button_link_2: '/pages/size-guide' }));
   assert.equal((html.match(/class="button"/g) || []).length, 1);
   assert.match(html, /<a class="button" href="\/collections\/all">Shop the chains<\/a>/);
-  assert.match(html, /<a class="regnum-link regnum-hero__link" href="\/pages\/size-guide">Find your size<\/a>/);
+  assert.match(html, /<a class="regnum-link" href="\/pages\/size-guide">Find your size<\/a>/);
   assert.ok(!html.includes('button--secondary'));
 });
 
@@ -93,6 +93,13 @@ test('a width row without a name shows only the measurement', async () => {
   const html = await renderFile('sections/regnum-width-tiles.liquid', sec({ heading: 'H' }, [{ type: 'width', settings: { width_label: '7mm', name: '', image: null, fallback_image: 'regnum-width-6mm.jpg' } }]));
   assert.ok(html.includes('7mm'));
   assert.ok(!html.includes('regnum-widths__name'));
+  assert.match(html, /alt="7mm tennis chain"/, 'no dangling comma in the alt text');
+});
+
+test('the length guide text uses the same lede as the other sections', async () => {
+  const html = await renderFile('sections/regnum-length-guide.liquid', sec({ heading: 'H', subheading: 'Measure where it sits.' }, lengthBlocks([16, 24])));
+  assert.match(html, /<p class="regnum-section__lede">Measure where it sits\.<\/p>/);
+  assert.doesNotMatch(read('assets/regnum.css'), /regnum-section__sub\b/);
 });
 
 test('loupe band rows: a measurement column and a 2:1 photo column', () => {

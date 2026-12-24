@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { read, renderFile } from './helpers/liquid.mjs';
+import { readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { read, renderFile, ROOT } from './helpers/liquid.mjs';
 import { readJson, presetDawn, currentSettings } from './helpers/json.mjs';
 import { cssRules, decl } from './helpers/css.mjs';
 
@@ -130,4 +132,94 @@ test('the hero text lines up with the sections below when the browser shows a sc
 // ordinary (1x) screens: "24" read as "21". The text cut keeps every stroke.
 test('length numerals keep their thin strokes on ordinary screens', () => {
   assert.equal(lastDecl('.regnum-length__inches', '', 'font-variation-settings'), "'opsz' 11");
+});
+
+// ---------- Finishing touches (from the final review) ----------
+
+// [ids, classes/attributes/pseudo-classes, elements] for the simple selectors used here.
+const specificity = (sel) => [
+  (sel.match(/#[\w-]+/g) || []).length,
+  (sel.match(/\.[\w-]+|\[[^\]]+\]|:(?!:)[\w-]+/g) || []).length,
+  (sel.replace(/#[\w-]+|\.[\w-]+|\[[^\]]+\]|::?[\w-]+/g, ' ').match(/(^|[\s>+~])[a-z][\w-]*/gi) || []).length,
+];
+const beats = (a, b) => {
+  for (let i = 0; i < 3; i += 1) if (a[i] !== b[i]) return a[i] > b[i];
+  return false;
+};
+
+// Dawn's cart stylesheet loads after the brand layer, so the override needs more weight than Dawn's rule.
+test("cart table headings are in sentence case, outranking Dawn's capitals", () => {
+  const dawn = cssRules(read('assets/component-cart-items.css')).filter((r) => /text-transform:\s*uppercase/.test(r.body));
+  assert.ok(dawn.length > 0);
+  const ours = cssRules(css()).filter((r) => decl(r.body, 'text-transform') === 'none').flatMap((r) => r.selectors);
+  for (const d of dawn.flatMap((r) => r.selectors)) {
+    assert.ok(ours.some((s) => s.includes('.cart-items') && s.endsWith(' th') && beats(specificity(s), specificity(d))), d);
+  }
+});
+
+test('a loupe band added from the editor starts on velvet, where its photos belong', () => {
+  assert.equal(schema('regnum-width-tiles').settings.find((x) => x.id === 'color_scheme').default, 'scheme-2');
+});
+
+test('editor defaults are in sentence case', () => {
+  const titleCase = (v) => {
+    const words = String(v).split(/\s+/).filter((w) => /^[A-Za-z]/.test(w));
+    return words.length >= 2 && words.every((w) => /^[A-Z]/.test(w));
+  };
+  const names = readdirSync(join(ROOT, 'sections')).filter((f) => /^regnum-.*\.liquid$/.test(f)).map((f) => f.replace('.liquid', ''));
+  for (const name of names) {
+    const sc = schema(name);
+    const values = [
+      ...(sc.settings || []).map((x) => x.default),
+      ...(sc.blocks || []).flatMap((b) => (b.settings || []).map((x) => x.default)),
+      ...(sc.presets || []).flatMap((p) => [...Object.values(p.settings || {}), ...(p.blocks || []).flatMap((b) => Object.values(b.settings || {}))]),
+    ].filter((v) => typeof v === 'string' && !/^(scheme-|#|\/|shopify:)/.test(v));
+    for (const v of values) assert.ok(!titleCase(v), `${name}: "${v}"`);
+  }
+});
+
+test('no text in the brand layer is tracked wider than 0.02em', () => {
+  for (const r of cssRules(css())) {
+    const v = decl(r.body, 'letter-spacing');
+    if (!v || v === '0' || v.startsWith('var(')) continue;
+    const m = v.match(/^(-?[\d.]+)em$/);
+    assert.ok(m, `${r.selectors.join(', ')}: ${v} (use em)`);
+    assert.ok(Number(m[1]) <= 0.02, `${r.selectors.join(', ')}: ${v}`);
+  }
+});
+
+test('product option labels are 14px like every other label', () => {
+  assert.equal(lastDecl('.regnum-swatches__label', '', 'font-size'), '1.4rem');
+});
+
+test('big headings set close at 1.05; small Jost headings keep Dawn line spacing', () => {
+  for (const sel of ['h1', 'h2', 'h3', '.h1', '.h2', '.h3']) assert.equal(lastDecl(sel, '', 'line-height'), '1.05', sel);
+  for (const sel of ['.card__heading', '.accordion__title', '.footer-block__heading']) {
+    assert.equal(lastDecl(sel, '', 'line-height'), 'calc(1 + 0.3 / max(1, var(--font-heading-scale)))', sel);
+  }
+});
+
+test('footer headings are small headings, so they use Jost', () => {
+  assert.equal(lastDecl('.footer-block__heading', '', 'font-family'), 'var(--regnum-font-ui)');
+});
+
+test('the hero heading wraps into even lines', () => {
+  assert.equal(lastDecl('.regnum-hero__heading', '', 'text-wrap'), 'balance');
+});
+
+test('the 24 spacing step is one rule for every screen size', () => {
+  assert.equal(lastDecl('.regnum-section--pt-24', DESK, 'padding-top'), undefined);
+  assert.equal(lastDecl('.regnum-section--pb-24', DESK, 'padding-bottom'), undefined);
+});
+
+test('every self-hosted font ships with its licence', () => {
+  const fonts = readdirSync(join(ROOT, 'assets')).filter((f) => f.endsWith('.woff2'));
+  assert.ok(fonts.length > 0);
+  for (const f of fonts) {
+    const lic = join(ROOT, 'licenses', f.replace('.woff2', '-OFL.txt'));
+    assert.ok(existsSync(lic), lic);
+    const text = read(join('licenses', f.replace('.woff2', '-OFL.txt')));
+    assert.match(text, /SIL OPEN FONT LICENSE Version 1\.1/);
+    assert.match(text, /^Copyright \d{4} The .+ Project Authors/);
+  }
 });

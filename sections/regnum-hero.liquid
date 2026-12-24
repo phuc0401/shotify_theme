@@ -43,7 +43,7 @@
             </a>
           {%- endif -%}
           {%- if section.settings.button_label_2 != blank -%}
-            <a class="regnum-link regnum-hero__link" href="{{ section.settings.button_link_2 | default: routes.root_url }}">
+            <a class="regnum-link" href="{{ section.settings.button_link_2 | default: routes.root_url }}">
               {{- section.settings.button_label_2 | escape -}}
             </a>
           {%- endif -%}

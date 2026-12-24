@@ -9,7 +9,10 @@
     <ul class="regnum-widths__list" role="list">
       {%- for block in section.blocks -%}
         {%- liquid
-          assign tile_alt = block.settings.width_label | append: ' tennis chain, ' | append: block.settings.name
+          assign tile_alt = block.settings.width_label | append: ' tennis chain'
+          if block.settings.name != blank
+            assign tile_alt = tile_alt | append: ', ' | append: block.settings.name
+          endif
         -%}
         <li class="regnum-widths__row" {{ block.shopify_attributes }}>
           <div class="regnum-widths__measure">
@@ -62,7 +65,7 @@
   "class": "section",
   "max_blocks": 6,
   "settings": [
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" },
     {
       "type": "select",
       "id": "spacing_top",
