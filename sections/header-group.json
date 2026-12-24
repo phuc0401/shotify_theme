@@ -31,7 +31,7 @@
       "settings": {
         "color_scheme": "scheme-2",
         "menu_color_scheme": "scheme-2",
-        "logo_position": "middle-center",
+        "logo_position": "middle-left",
         "menu": "main-menu",
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "on-scroll-up",

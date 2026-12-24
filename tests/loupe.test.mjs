@@ -148,6 +148,43 @@ test('the hero sentence is set in small spaced capitals, like an engraving under
   assert.equal(lastDecl('.regnum-hero__text', '', 'letter-spacing'), '0.16em');
 });
 
+// ---------- Header, announcement bar and footer ----------
+
+const WIDE = '@media screen and (min-width: 990px)';
+
+test('the header puts the logo on the left, the menu in the middle and the icons on the right', () => {
+  const h = readJson('sections/header-group.json').sections.header.settings;
+  assert.deepEqual([h.logo_position, h.mobile_logo_position], ['middle-left', 'center']);
+  // Dawn's middle-left keeps the menu beside the logo (auto auto 1fr); equal outer columns centre it.
+  assert.equal(lastDecl('.header--middle-left.header--has-menu:not(.drawer-menu)', WIDE, 'grid-template-columns'), '1fr auto 1fr');
+});
+
+test('the announcement is a small spaced label in Jost capitals', () => {
+  const sel = '.announcement-bar__message';
+  assert.equal(lastDecl(sel, '', 'font-family'), 'var(--regnum-font-ui)');
+  assert.equal(lastDecl(sel, '', 'font-size'), '1.1rem');
+  assert.equal(lastDecl(sel, '', 'font-weight'), '500');
+  assert.equal(lastDecl(sel, '', 'text-transform'), 'uppercase');
+  assert.equal(lastDecl(sel, '', 'letter-spacing'), 'var(--regnum-tracking-label)');
+});
+
+test('footer links and the copyright line are small spaced capitals', () => {
+  // Scoped under .footer: section-footer.css loads after regnum.css and sets the link size at (0,2,0).
+  for (const [sel, size] of [['.footer .footer-block__details-content .list-menu__item--link', '1.2rem'], ['.footer .copyright__content', '1.1rem']]) {
+    assert.equal(lastDecl(sel, '', 'font-family'), 'var(--regnum-font-ui)', sel);
+    assert.equal(lastDecl(sel, '', 'font-size'), size, sel);
+    assert.equal(lastDecl(sel, '', 'text-transform'), 'uppercase', sel);
+    assert.equal(lastDecl(sel, '', 'letter-spacing'), 'var(--regnum-tracking-label)', sel);
+  }
+});
+
+test('the newsletter keeps the left edge of the footer columns', () => {
+  assert.equal(lastDecl('.footer .footer-block--newsletter', '', 'align-items'), 'flex-start');
+  assert.equal(lastDecl('.footer .footer-block__newsletter', '', 'text-align'), 'left');
+  assert.equal(lastDecl('.footer .newsletter-form', '', 'align-items'), 'flex-start');
+  assert.equal(lastDecl('.footer .newsletter-form', '', 'margin'), '0');
+});
+
 // ---------- Finishing touches (from the final review) ----------
 
 test("cart table headings keep Dawn's capitals, like every other label", () => {

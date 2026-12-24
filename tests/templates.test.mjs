@@ -139,7 +139,7 @@ test('header group: black announcement and velvet header', () => {
   assert.equal(bar.settings.color_scheme, 'scheme-3');
   assert.deepEqual(blocksOf(bar).map((b) => b.settings.text), ['Launch offer: up to 25% off, free US shipping']);
   const h = g.sections.header.settings;
-  assert.deepEqual([h.color_scheme, h.menu_color_scheme, h.logo_position, h.menu, h.sticky_header_type], ['scheme-2', 'scheme-2', 'middle-center', 'main-menu', 'on-scroll-up']);
+  assert.deepEqual([h.color_scheme, h.menu_color_scheme, h.logo_position, h.menu, h.sticky_header_type], ['scheme-2', 'scheme-2', 'middle-left', 'main-menu', 'on-scroll-up']);
 });
 
 test('footer group', () => {
