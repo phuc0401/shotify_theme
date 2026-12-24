@@ -3,13 +3,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "eyebrow": {
-          "type": "text",
-          "settings": {
-            "text": "Tennis Chain · 5A Cubic Zirconia",
-            "text_style": "uppercase"
-          }
-        },
         "title": {
           "type": "title",
           "settings": {}
@@ -51,11 +44,11 @@
           "settings": {
             "layout": "horizontal",
             "icon_1": "truck",
-            "heading_1": "Free US Shipping",
+            "heading_1": "Free US shipping",
             "icon_2": "check_mark",
-            "heading_2": "Quality Promise · Free replacement",
+            "heading_2": "Free replacement if damaged",
             "icon_3": "box",
-            "heading_3": "Velvet Pouch Included"
+            "heading_3": "Velvet pouch included"
           }
         },
         "details": {
@@ -79,7 +72,7 @@
           "settings": {
             "heading": "Size guide",
             "icon": "ruler",
-            "content": "<p>Widths: 3mm Subtle · 4mm Classic · 5mm Signature · 6mm Statement. Lengths: 16\" choker to 24\" upper chest. Most men choose 20\" or 22\".</p><p>Sizes can't be exchanged, so check the <a href=\"/pages/size-guide\">full size guide</a> before you order.</p>"
+            "content": "<p>Widths: 3mm Subtle, 4mm Classic, 5mm Signature, 6mm Statement. Lengths: 16\" choker to 24\" upper chest. Most men choose 20\" or 22\".</p><p>Sizes can't be exchanged, so check the <a href=\"/pages/size-guide\">full size guide</a> before you order.</p>"
           }
         },
         "shipping_returns": {
@@ -92,7 +85,6 @@
         }
       },
       "block_order": [
-        "eyebrow",
         "title",
         "review_stars",
         "price",

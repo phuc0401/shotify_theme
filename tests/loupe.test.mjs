@@ -68,3 +68,19 @@ test('no gradient anywhere except the metal swatches', () => {
   assert.doesNotMatch(css().replace(/--regnum-(gold|silver)-gradient:[^;]+;/g, ''), /gradient\(/);
   assert.doesNotMatch(css(), /regnum-hero__media::after/);
 });
+
+const SHOP_COPY = ['templates/index.json', 'templates/product.json', 'templates/page.size-guide.json', 'sections/header-group.json', 'sections/footer-group.json',
+  ...['regnum-hero', 'regnum-width-tiles', 'regnum-length-guide', 'regnum-image-grid', 'regnum-specs'].map((n) => `sections/${n}.liquid`)];
+
+test('shop copy has no middle dots and no king puns', () => {
+  for (const f of SHOP_COPY) {
+    const t = read(f);
+    assert.doesNotMatch(t, /·|\\u00b7/, `${f}: middle dot`);
+    assert.doesNotMatch(t, /\breign|\bcourt\b|presence/i, `${f}: pun`);
+  }
+});
+
+test('product title is h2-sized and prices use even-width numbers', () => {
+  assert.match(css(), /\.product__title h1 \{[^}]*font-size: 3\.6rem;/);
+  assert.match(css(), /\.price \{[^}]*font-variant-numeric: tabular-nums lining-nums;/);
+});

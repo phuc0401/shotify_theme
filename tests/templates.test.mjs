@@ -95,10 +95,9 @@ test('product page block order and settings', () => {
   assert.equal(main.settings.color_scheme, 'scheme-1');
   const b = blocksOf(main);
   assert.deepEqual(b.map((x) => x.type), [
-    'text', 'title', 'review_stars', 'price', 'finish_swatches', 'variant_picker', 'buy_buttons', 'description', 'icon-with-text',
+    'title', 'review_stars', 'price', 'finish_swatches', 'variant_picker', 'buy_buttons', 'description', 'icon-with-text',
     'collapsible_tab', 'collapsible_tab', 'collapsible_tab', 'collapsible_tab',
   ]);
-  assert.deepEqual(b[0].settings, { text: 'Tennis Chain · 5A Cubic Zirconia', text_style: 'uppercase' });
   const only = (type) => b.find((x) => x.type === type).settings;
   assert.equal(only('price').show_savings, true);
   assert.equal(only('variant_picker').picker_type, 'button');
@@ -106,7 +105,7 @@ test('product page block order and settings', () => {
   const perks = only('icon-with-text');
   assert.deepEqual(
     [perks.layout, perks.icon_1, perks.heading_1, perks.icon_2, perks.heading_2, perks.icon_3, perks.heading_3],
-    ['horizontal', 'truck', 'Free US Shipping', 'check_mark', 'Quality Promise · Free replacement', 'box', 'Velvet Pouch Included'],
+    ['horizontal', 'truck', 'Free US shipping', 'check_mark', 'Free replacement if damaged', 'box', 'Velvet pouch included'],
   );
 });
 
@@ -120,7 +119,7 @@ test('product accordions copy', () => {
   assert.equal(tabs[1].settings.content,
     '<p>Keep it dry: take it off before you shower, swim or train. Keep perfume and lotion away from the stones. Wipe with a soft, dry cloth and store it in its pouch.</p>');
   assert.equal(tabs[2].settings.content,
-    '<p>Widths: 3mm Subtle · 4mm Classic · 5mm Signature · 6mm Statement. Lengths: 16" choker to 24" upper chest. Most men choose 20" or 22".</p><p>Sizes can\'t be exchanged, so check the <a href="/pages/size-guide">full size guide</a> before you order.</p>');
+    '<p>Widths: 3mm Subtle, 4mm Classic, 5mm Signature, 6mm Statement. Lengths: 16" choker to 24" upper chest. Most men choose 20" or 22".</p><p>Sizes can\'t be exchanged, so check the <a href="/pages/size-guide">full size guide</a> before you order.</p>');
   assert.equal(tabs[3].settings.content,
     '<p>Free shipping within the contiguous U.S. Delivered in 10–15 business days, with tracking.</p><p>Quality Promise: if your chain arrives damaged, defective or not what you ordered, email us within 30 days of delivery with a photo and we\'ll send a free replacement or a full refund. Nothing to send back.</p><p>We don\'t accept returns or exchanges for a change of mind or a size chosen by mistake.</p>');
 });
@@ -134,11 +133,11 @@ test('product icons are valid schema options', () => {
   for (const t of b.filter((x) => x.type === 'collapsible_tab')) assert.ok(opts('collapsible_tab', 'icon').includes(t.settings.icon), t.settings.icon);
 });
 
-test('header group: gold announcement and noir header', () => {
+test('header group: black announcement and velvet header', () => {
   const g = readJson('sections/header-group.json');
   const bar = g.sections['announcement-bar'];
   assert.equal(bar.settings.color_scheme, 'scheme-3');
-  assert.deepEqual(blocksOf(bar).map((b) => b.settings.text), ['Launch Offer · Up to 25% off · Free US Shipping']);
+  assert.deepEqual(blocksOf(bar).map((b) => b.settings.text), ['Launch offer: up to 25% off, free US shipping']);
   const h = g.sections.header.settings;
   assert.deepEqual([h.color_scheme, h.menu_color_scheme, h.logo_position, h.menu, h.sticky_header_type], ['scheme-2', 'scheme-2', 'middle-center', 'main-menu', 'on-scroll-up']);
 });
@@ -146,9 +145,10 @@ test('header group: gold announcement and noir header', () => {
 test('footer group', () => {
   const f = readJson('sections/footer-group.json').sections.footer;
   assert.equal(f.settings.color_scheme, 'scheme-2');
-  assert.equal(f.settings.newsletter_enable, false);
+  assert.equal(f.settings.newsletter_enable, true);
+  assert.equal(f.settings.newsletter_heading, 'Hear about new chains first');
   assert.deepEqual(blocksOf(f).map((b) => [b.type, b.settings.heading, b.settings.subtext ?? b.settings.menu]), [
-    ['text', 'REXHELM', '<p>Fine tennis chains. Designed for those who reign.</p>'],
+    ['text', 'REXHELM', '<p>Free shipping in the contiguous U.S., with tracking.</p><p>Free replacement or refund if it arrives damaged.</p><p>Comes in a velvet pouch.</p>'],
     ['link_list', 'Shop', 'footer-shop'],
     ['link_list', 'Help', 'footer-help'],
     ['link_list', 'Legal', 'footer-legal'],

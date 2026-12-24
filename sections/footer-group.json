@@ -9,7 +9,7 @@
           "type": "text",
           "settings": {
             "heading": "REXHELM",
-            "subtext": "<p>Fine tennis chains. Designed for those who reign.</p>"
+            "subtext": "<p>Free shipping in the contiguous U.S., with tracking.</p><p>Free replacement or refund if it arrives damaged.</p><p>Comes in a velvet pouch.</p>"
           }
         },
         "shop": {
@@ -45,8 +45,8 @@
       ],
       "settings": {
         "color_scheme": "scheme-2",
-        "newsletter_enable": false,
-        "newsletter_heading": "Subscribe to our emails",
+        "newsletter_enable": true,
+        "newsletter_heading": "Hear about new chains first",
         "enable_follow_on_shop": false,
         "show_social": true,
         "enable_country_selector": false,

@@ -746,6 +746,17 @@ h5,
   }
 }
 
+/* ---------- Product page ---------- */
+/* The product title sits at h2 size: the page is about the photos and the choices. */
+.product__title h1 {
+  font-size: 3.6rem;
+}
+
+/* Prices line up digit for digit. */
+.price {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
 /* ---------- Reviews (Judge.me app) ---------- */
 /* Both pieces are empty until the app fills them, so they must not leave a gap. */
 .product__info-container > .regnum-stars {
