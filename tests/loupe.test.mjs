@@ -53,11 +53,17 @@ test('nothing is centred and no section has an eyebrow', () => {
   assert.deepEqual([home.sections.faq_link.settings.content_alignment, home.sections.faq_link.settings.desktop_content_position], ['left', 'left']);
 });
 
+// Dawn's section stylesheets load after the brand layer (they are linked inside each section),
+// so these overrides need one more class than Dawn's own rule to win.
 test('the FAQ column starts at the same left edge as every other section', () => {
-  const sel = '.collapsible-content-wrapper-narrow';
+  const sel = '.collapsible-content .collapsible-content-wrapper-narrow';
   assert.equal(lastDecl(sel, '', 'max-width'), 'var(--page-width)');
   assert.equal(lastDecl(sel, '', 'padding'), '0 1.5rem');
   assert.equal(lastDecl(sel, DESK, 'padding'), '0 5rem');
+});
+
+test('a full-width text section (the "All questions" button) starts at the page edge on phones too', () => {
+  assert.equal(lastDecl('.rich-text--full-width .rich-text__wrapper', '', 'width'), '100%');
 });
 
 test('keyboard focus stays visible: the brand layer never removes outlines', () => {

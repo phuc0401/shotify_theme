@@ -769,19 +769,26 @@ h5,
 
 /* ---------- FAQ (Dawn collapsible content) ---------- */
 /* Dawn centres the questions in a narrow column; start them at the page edge like every
-   other section, and keep the rows at a readable width. */
-.collapsible-content-wrapper-narrow {
+   other section, and keep the rows at a readable width. Dawn's section stylesheet loads
+   after this file, so each selector carries the section class to outrank it. */
+.collapsible-content .collapsible-content-wrapper-narrow {
   max-width: var(--page-width);
   padding: 0 1.5rem;
 }
 
-.collapsible-content-wrapper-narrow .collapsible-content__grid,
-.collapsible-content-wrapper-narrow .accordion {
+.collapsible-content .collapsible-content-wrapper-narrow .collapsible-content__grid,
+.collapsible-content .collapsible-content-wrapper-narrow .accordion {
   max-width: 76rem;
 }
 
 @media screen and (min-width: 750px) {
-  .collapsible-content-wrapper-narrow {
+  .collapsible-content .collapsible-content-wrapper-narrow {
     padding: 0 5rem;
   }
+}
+
+/* Dawn narrows full-width text sections on phones (100% - 4rem), which pushed the
+   "All questions" button 20px in from every other section's edge. */
+.rich-text--full-width .rich-text__wrapper {
+  width: 100%;
 }
