@@ -901,6 +901,19 @@ body .cart-disclosure-modal {
   padding-block: 4.8rem;
 }
 
+/* Judge.me paints its stars and buttons with colours chosen in the app; black ones would
+   vanish on these dark pages. Its settings style is (0,1,0) and loads later, so these
+   carry the widget class. */
+.jdgm-widget .jdgm-star {
+  color: rgb(var(--color-foreground));
+}
+
+.jdgm-widget .jdgm-write-rev-link {
+  background-color: rgb(var(--color-button));
+  color: rgb(var(--color-button-text));
+  border-color: rgb(var(--color-button));
+}
+
 /* ---------- FAQ (Dawn collapsible content) ---------- */
 /* Dawn centres the questions in a narrow column; start them at the page edge like every
    other section, and keep the rows at a readable width. Dawn's section stylesheet loads

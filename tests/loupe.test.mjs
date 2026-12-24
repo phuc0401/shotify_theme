@@ -231,6 +231,15 @@ test('backdrops behind the cart, the phone menu and the filters darken the page'
   for (const [sel, prop] of SCRIMS) assert.equal(lastDecl(sel, '', prop), 'var(--regnum-scrim)', sel);
 });
 
+test('Judge.me stars and the write-a-review button stay visible on the dark pages', () => {
+  // Judge.me paints them with colours chosen in the app; black ones would vanish here.
+  // Its settings style is (0,1,0) and loads later, so these carry the widget class.
+  assert.equal(lastDecl('.jdgm-widget .jdgm-star', '', 'color'), 'rgb(var(--color-foreground))');
+  const btn = '.jdgm-widget .jdgm-write-rev-link';
+  assert.deepEqual(['background-color', 'color', 'border-color'].map((p) => lastDecl(btn, '', p)),
+    ['rgb(var(--color-button))', 'rgb(var(--color-button-text))', 'rgb(var(--color-button))']);
+});
+
 // ---------- Finishing touches (from the final review) ----------
 
 test("cart table headings keep Dawn's capitals, like every other label", () => {
