@@ -159,12 +159,12 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#FFFFFF",
+          "background": "#121212",
           "background_gradient": "",
-          "text": "#000000",
-          "button": "#000000",
-          "button_label": "#FFFFFF",
-          "secondary_button_label": "#000000",
+          "text": "#FFFFFF",
+          "button": "#FFFFFF",
+          "button_label": "#121212",
+          "secondary_button_label": "#FFFFFF",
           "shadow": "#000000"
         }
       },
@@ -192,12 +192,12 @@
       },
       "scheme-4": {
         "settings": {
-          "background": "#FFFFFF",
+          "background": "#121212",
           "background_gradient": "",
-          "text": "#000000",
-          "button": "#000000",
-          "button_label": "#FFFFFF",
-          "secondary_button_label": "#000000",
+          "text": "#FFFFFF",
+          "button": "#FFFFFF",
+          "button_label": "#121212",
+          "secondary_button_label": "#FFFFFF",
           "shadow": "#000000"
         }
       },
@@ -221,12 +221,12 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#FFFFFF",
+            "background": "#121212",
             "background_gradient": "",
-            "text": "#000000",
-            "button": "#000000",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#000000",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#121212",
+            "secondary_button_label": "#FFFFFF",
             "shadow": "#000000"
           }
         },
@@ -254,12 +254,12 @@
         },
         "scheme-4": {
           "settings": {
-            "background": "#FFFFFF",
+            "background": "#121212",
             "background_gradient": "",
-            "text": "#000000",
-            "button": "#000000",
-            "button_label": "#FFFFFF",
-            "secondary_button_label": "#000000",
+            "text": "#FFFFFF",
+            "button": "#FFFFFF",
+            "button_label": "#121212",
+            "secondary_button_label": "#FFFFFF",
             "shadow": "#000000"
           }
         },

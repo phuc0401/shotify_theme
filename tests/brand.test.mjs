@@ -82,15 +82,17 @@ test('the former shop name is written nowhere in the theme', () => {
   assert.deepEqual(hits, []);
 });
 
+const NIGHT = { background: '#121212', text: '#FFFFFF', button: '#FFFFFF', button_label: '#121212', secondary_button_label: '#FFFFFF', shadow: '#000000' };
+const PITCH = { background: '#000000', text: '#FFFFFF', button: '#FFFFFF', button_label: '#000000', secondary_button_label: '#FFFFFF', shadow: '#000000' };
 const SCHEMES = {
-  'scheme-1': { background: '#FFFFFF', text: '#000000', button: '#000000', button_label: '#FFFFFF', secondary_button_label: '#000000', shadow: '#000000' },
-  'scheme-2': { background: '#000000', text: '#FFFFFF', button: '#FFFFFF', button_label: '#000000', secondary_button_label: '#FFFFFF', shadow: '#000000' },
-  'scheme-3': { background: '#000000', text: '#A3A3A3', button: '#FFFFFF', button_label: '#000000', secondary_button_label: '#FFFFFF', shadow: '#000000' },
-  'scheme-4': { background: '#FFFFFF', text: '#000000', button: '#000000', button_label: '#FFFFFF', secondary_button_label: '#000000', shadow: '#000000' },
-  'scheme-5': { background: '#000000', text: '#FFFFFF', button: '#FFFFFF', button_label: '#000000', secondary_button_label: '#FFFFFF', shadow: '#000000' },
+  'scheme-1': NIGHT,
+  'scheme-2': PITCH,
+  'scheme-3': { ...PITCH, text: '#A3A3A3' },
+  'scheme-4': NIGHT,
+  'scheme-5': PITCH,
 };
 
-test('colour schemes are velvet, white and steel, live and in the preset', () => {
+test('colour schemes are night and pitch black, live and in the preset: no light background anywhere', () => {
   for (const schemes of [presetDawn().color_schemes, currentSettings().color_schemes]) {
     for (const [id, want] of Object.entries(SCHEMES)) {
       const { background_gradient, ...rest } = schemes[id].settings;
@@ -100,12 +102,12 @@ test('colour schemes are velvet, white and steel, live and in the preset', () =>
   }
 });
 
-test('the brand layer has four colour tokens and no gold, cream, red or beige', () => {
-  for (const [name, hex] of [['regnum-velvet', '#000000'], ['regnum-white', '#ffffff'], ['regnum-graphite', '#5e5e5e'], ['regnum-steel', '#a3a3a3']]) {
+test('the brand layer has four colour tokens (night, pitch, white, steel) and no gold, cream, red or graphite', () => {
+  for (const [name, hex] of [['regnum-night', '#121212'], ['regnum-pitch', '#000000'], ['regnum-white', '#ffffff'], ['regnum-steel', '#a3a3a3']]) {
     assert.equal(token(name).toLowerCase(), hex, name);
   }
   const css = read('assets/regnum.css').toLowerCase().replace(/--regnum-(gold|silver)-gradient:[^;]+;/g, '');
-  for (const gone of ['--regnum-noir', '--regnum-ivory', '--regnum-ink', '--regnum-gold:', '--regnum-gold-light', '--regnum-gold-muted', '--regnum-sale', 'var(--regnum-gold)', '#f7f3ea', '#0b0b0b', '#141414', '#c9a13f', '#d9b44a', '#efe6d2', '#c9bb95', '#d9cfb5', '#6b5a2f', '#a8341f']) {
+  for (const gone of ['--regnum-noir', '--regnum-ivory', '--regnum-ink', '--regnum-velvet', '--regnum-graphite', '--regnum-gold:', '--regnum-gold-light', '--regnum-gold-muted', '--regnum-sale', 'var(--regnum-gold)', '#5e5e5e', '#f7f3ea', '#0b0b0b', '#141414', '#c9a13f', '#d9b44a', '#efe6d2', '#c9bb95', '#d9cfb5', '#6b5a2f', '#a8341f']) {
     assert.ok(!css.includes(gone), gone);
   }
 });
@@ -121,9 +123,10 @@ test('secondary text reads at 4.5:1 or more on every scheme', () => {
   }
 });
 
-test('text is the scheme colour at full strength', () => {
+test('running text is the scheme colour at 80%; headings at full strength', () => {
   const css = read('assets/regnum.css');
-  for (const sel of ['body', "[class*='color-scheme-']"]) assert.equal(declsFor(css, sel).color, 'rgb(var(--color-foreground))', sel);
+  for (const sel of ['body', "[class*='color-scheme-']"]) assert.equal(declsFor(css, sel).color, 'rgba(var(--color-foreground), 0.8)', sel);
+  for (const sel of ['h1', 'h2', 'h3', '.h0']) assert.equal(declsFor(css, sel).color, 'rgb(var(--color-foreground))', sel);
 });
 
 test('savings line and width names are secondary grey; a selected pill keeps its own text colour', () => {
@@ -133,46 +136,55 @@ test('savings line and width names are secondary grey; a selected pill keeps its
   assert.equal(declsFor(css, ".product-form__input--pill input[type='radio']:checked + label .regnum-width-name").color, 'inherit');
 });
 
-test('regnum-head loads Bodoni Moda for display and Jost for text, and nothing else', async () => {
+test('regnum-head loads Spectral SC for display and Jost for text, and nothing else', async () => {
   const html = await renderFile('snippets/regnum-head.liquid', { settings: { favicon: null } });
-  for (const s of ["font-family: 'Bodoni Moda'", "font-family: 'Jost'", '/assets/bodoni-moda.woff2', '/assets/jost.woff2', '/assets/regnum.css', '/assets/regnum-favicon.png', "--font-heading-family: 'Bodoni Moda', serif", "--font-body-family: 'Jost', sans-serif", "--regnum-font-ui: 'Jost', sans-serif"]) {
+  for (const s of ["font-family: 'Spectral SC'", "font-family: 'Jost'", '/assets/spectral-sc.woff2', '/assets/jost.woff2', '/assets/regnum.css', '/assets/regnum-favicon.png', "--font-heading-family: 'Spectral SC', serif", "--font-body-family: 'Jost', sans-serif", "--regnum-font-ui: 'Jost', sans-serif"]) {
     assert.ok(html.includes(s), s);
   }
-  assert.doesNotMatch(html, /cinzel|cormorant/i);
+  assert.doesNotMatch(html, /cinzel|cormorant|bodoni/i);
 });
 
 test('display font swaps in, so text never waits for it', async () => {
   const html = await renderFile('snippets/regnum-head.liquid', { settings: { favicon: null } });
-  assert.match(html, /font-family: 'Bodoni Moda';[^}]*font-display: swap;/);
+  assert.match(html, /font-family: 'Spectral SC';[^}]*font-display: swap;/);
 });
 
 test('the display font is a real woff2 under 150 KB and the old fonts are gone', () => {
-  const b = readFileSync(join(ROOT, 'assets', 'bodoni-moda.woff2'));
+  const b = readFileSync(join(ROOT, 'assets', 'spectral-sc.woff2'));
   assert.equal(b.subarray(0, 4).toString('latin1'), 'wOF2');
   assert.ok(b.length < 150 * 1024, `${b.length} bytes`);
-  for (const f of ['cinzel-500.woff2', 'cormorant-garamond.woff2']) assert.ok(!existsSync(join(ROOT, 'assets', f)), f);
-  assert.doesNotMatch(read('assets/regnum.css'), /cinzel|cormorant/i);
+  for (const f of ['bodoni-moda.woff2', 'cinzel-500.woff2', 'cormorant-garamond.woff2']) assert.ok(!existsSync(join(ROOT, 'assets', f)), f);
+  assert.ok(!existsSync(join(ROOT, 'licenses', 'bodoni-moda-OFL.txt')), 'bodoni licence');
+  assert.doesNotMatch(read('assets/regnum.css'), /cinzel|cormorant|bodoni/i);
 });
 
 const DESK = '@media screen and (min-width: 750px)';
 const lastDecl = (sel, media, prop) =>
   parseCss(read('assets/regnum.css')).filter((r) => r.selectors?.includes(sel) && r.media.join() === media).map((r) => decl(r.body, prop)).filter(Boolean).at(-1);
 
-test('type scale: display 72/48, h1 48/36, h2 36/24, h3 24/21, body 18/16', () => {
-  for (const [sel, phone, desk] of [['.h0', '4.8rem', '7.2rem'], ['h1', '3.6rem', '4.8rem'], ['.h1', '3.6rem', '4.8rem'], ['h2', '2.4rem', '3.6rem'], ['.h2', '2.4rem', '3.6rem'], ['h3', '2.1rem', '2.4rem'], ['.h3', '2.1rem', '2.4rem'], ['body', '1.6rem', '1.8rem']]) {
+// Capitals read larger than mixed case, so the scale steps down from the Loupe one.
+test('type scale: display 56/34, h1 36/28, h2 28/22, h3 20/18, body 16/15', () => {
+  for (const [sel, phone, desk] of [['.h0', '3.4rem', '5.6rem'], ['h1', '2.8rem', '3.6rem'], ['.h1', '2.8rem', '3.6rem'], ['h2', '2.2rem', '2.8rem'], ['.h2', '2.2rem', '2.8rem'], ['h3', '1.8rem', '2rem'], ['.h3', '1.8rem', '2rem'], ['body', '1.5rem', '1.6rem']]) {
     assert.equal(lastDecl(sel, '', 'font-size'), phone, `${sel} phone`);
     assert.equal(lastDecl(sel, DESK, 'font-size'), desk, `${sel} desktop`);
   }
 });
 
-test('nothing in the brand layer is set in capitals, and Dawn captions are not either', () => {
+test('headings, menu, buttons, labels, prices and badges are in capitals; running text is not', () => {
   const css = read('assets/regnum.css');
-  assert.doesNotMatch(css, /uppercase/);
-  assert.equal(declsFor(css, '.caption-with-letter-spacing')['text-transform'], 'none');
+  for (const sel of ['h1', 'h2', 'h3', '.h0', '.h1', '.h2', '.h3', 'h4', 'h5', '.h4', '.h5', '.card__heading', '.accordion__title', '.footer-block__heading', '.header__menu-item', '.button', '.form__label', '.caption-with-letter-spacing', '.price', '.badge', '.regnum-link']) {
+    assert.equal(declsFor(css, sel)['text-transform'], 'uppercase', sel);
+  }
+  for (const sel of ['body', '.rte', '.regnum-section__lede', '.regnum-length__note', '.regnum-specs__value']) {
+    assert.notEqual(declsFor(css, sel)['text-transform'], 'uppercase', sel);
+  }
 });
 
-test('small headings, card titles and accordion titles use Jost; big headings use Bodoni', () => {
+test('headings of every size, card and accordion titles, footer headings, the menu and the measurements use Spectral SC; buttons and labels use Jost', () => {
   const css = read('assets/regnum.css');
-  for (const sel of ['h4', 'h5', '.h4', '.h5', '.card__heading', '.accordion__title']) assert.equal(declsFor(css, sel)['font-family'], 'var(--regnum-font-ui)', sel);
-  for (const sel of ['.regnum-widths__label', '.regnum-length__inches']) assert.equal(declsFor(css, sel)['font-family'], 'var(--font-heading-family)', sel);
+  for (const sel of ['h1', 'h2', 'h3', '.h0', '.h1', '.h2', '.h3', 'h4', 'h5', '.h4', '.h5', '.card__heading', '.accordion__title', '.footer-block__heading', '.header__menu-item', '.regnum-widths__label', '.regnum-length__inches']) {
+    assert.equal(declsFor(css, sel)['font-family'], 'var(--font-heading-family)', sel);
+  }
+  for (const sel of ['.button', '.form__label', '.caption-with-letter-spacing', '.price', '.badge']) assert.equal(declsFor(css, sel)['font-family'], 'var(--regnum-font-ui)', sel);
 });
+

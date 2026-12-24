@@ -115,7 +115,7 @@ test('shop copy has no middle dots and no king puns', () => {
 });
 
 test('product title is h2-sized and prices use even-width numbers', () => {
-  assert.match(css(), /\.product__title h1 \{[^}]*font-size: 3\.6rem;/);
+  assert.match(css(), /\.product__title h1 \{[^}]*font-size: 2\.8rem;/);
   assert.match(css(), /\.price \{[^}]*font-variant-numeric: tabular-nums lining-nums;/);
 });
 
@@ -128,33 +128,11 @@ test('the hero text lines up with the sections below when the browser shows a sc
   assert.match(pad, /calc\(\(100cqw - var\(--page-width\)\) \/ 2 \+ 5rem\)/);
 });
 
-// At 24px, automatic optical sizing picks Bodoni's high-contrast cut, whose hairlines fade on
-// ordinary (1x) screens: "24" read as "21". The text cut keeps every stroke.
-test('length numerals keep their thin strokes on ordinary screens', () => {
-  assert.equal(lastDecl('.regnum-length__inches', '', 'font-variation-settings'), "'opsz' 11");
-});
-
 // ---------- Finishing touches (from the final review) ----------
 
-// [ids, classes/attributes/pseudo-classes, elements] for the simple selectors used here.
-const specificity = (sel) => [
-  (sel.match(/#[\w-]+/g) || []).length,
-  (sel.match(/\.[\w-]+|\[[^\]]+\]|:(?!:)[\w-]+/g) || []).length,
-  (sel.replace(/#[\w-]+|\.[\w-]+|\[[^\]]+\]|::?[\w-]+/g, ' ').match(/(^|[\s>+~])[a-z][\w-]*/gi) || []).length,
-];
-const beats = (a, b) => {
-  for (let i = 0; i < 3; i += 1) if (a[i] !== b[i]) return a[i] > b[i];
-  return false;
-};
-
-// Dawn's cart stylesheet loads after the brand layer, so the override needs more weight than Dawn's rule.
-test("cart table headings are in sentence case, outranking Dawn's capitals", () => {
-  const dawn = cssRules(read('assets/component-cart-items.css')).filter((r) => /text-transform:\s*uppercase/.test(r.body));
-  assert.ok(dawn.length > 0);
+test("cart table headings keep Dawn's capitals, like every other label", () => {
   const ours = cssRules(css()).filter((r) => decl(r.body, 'text-transform') === 'none').flatMap((r) => r.selectors);
-  for (const d of dawn.flatMap((r) => r.selectors)) {
-    assert.ok(ours.some((s) => s.includes('.cart-items') && s.endsWith(' th') && beats(specificity(s), specificity(d))), d);
-  }
+  assert.ok(!ours.some((s) => s.includes('.cart-items')), ours.join(', '));
 });
 
 test('a loupe band added from the editor starts on velvet, where its photos belong', () => {
@@ -178,29 +156,26 @@ test('editor defaults are in sentence case', () => {
   }
 });
 
-test('no text in the brand layer is tracked wider than 0.02em', () => {
+test('letter spacing is set in em, never negative and never wider than 0.16em', () => {
   for (const r of cssRules(css())) {
     const v = decl(r.body, 'letter-spacing');
     if (!v || v === '0' || v.startsWith('var(')) continue;
     const m = v.match(/^(-?[\d.]+)em$/);
     assert.ok(m, `${r.selectors.join(', ')}: ${v} (use em)`);
-    assert.ok(Number(m[1]) <= 0.02, `${r.selectors.join(', ')}: ${v}`);
+    assert.ok(Number(m[1]) >= 0 && Number(m[1]) <= 0.16, `${r.selectors.join(', ')}: ${v}`);
   }
 });
 
-test('product option labels are 14px like every other label', () => {
-  assert.equal(lastDecl('.regnum-swatches__label', '', 'font-size'), '1.4rem');
-});
-
-test('big headings set close at 1.05; small Jost headings keep Dawn line spacing', () => {
-  for (const sel of ['h1', 'h2', 'h3', '.h1', '.h2', '.h3']) assert.equal(lastDecl(sel, '', 'line-height'), '1.05', sel);
-  for (const sel of ['.card__heading', '.accordion__title', '.footer-block__heading']) {
-    assert.equal(lastDecl(sel, '', 'line-height'), 'calc(1 + 0.3 / max(1, var(--font-heading-scale)))', sel);
+test('product option labels are 12px capitals like every other label', () => {
+  for (const sel of ['.regnum-swatches__label', '.form__label']) {
+    assert.equal(lastDecl(sel, '', 'font-size'), '1.2rem', sel);
+    assert.equal(lastDecl(sel, '', 'text-transform'), 'uppercase', sel);
   }
 });
 
-test('footer headings are small headings, so they use Jost', () => {
-  assert.equal(lastDecl('.footer-block__heading', '', 'font-family'), 'var(--regnum-font-ui)');
+test('big headings set at 1.15; small headings, card, accordion and footer titles at 1.35', () => {
+  for (const sel of ['h1', 'h2', 'h3', '.h1', '.h2', '.h3']) assert.equal(lastDecl(sel, '', 'line-height'), '1.15', sel);
+  for (const sel of ['.card__heading', '.accordion__title', '.footer-block__heading']) assert.equal(lastDecl(sel, '', 'line-height'), '1.35', sel);
 });
 
 test('the hero heading wraps into even lines', () => {
