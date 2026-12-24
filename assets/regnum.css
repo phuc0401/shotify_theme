@@ -539,10 +539,15 @@ h5,
   stroke-width: 1.5;
 }
 
+/* The body outline runs behind the 18" mark; a halo in the page colour keeps every mark clean. */
 .regnum-length__mark {
   font-family: var(--regnum-font-ui);
   font-size: 10px;
   fill: var(--regnum-muted);
+  paint-order: stroke;
+  stroke: rgb(var(--color-background));
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
 /* Lengths as a plain list: the inches in Bodoni, where it sits in grey, a hairline between rows. */
@@ -791,4 +796,25 @@ h5,
    "All questions" button 20px in from every other section's edge. */
 .rich-text--full-width .rich-text__wrapper {
   width: 100%;
+}
+
+/* ---------- Pages (Dawn narrow column) ---------- */
+/* Dawn centres page text (size guide, our story, contact) in a narrow column; start it at the
+   page edge like every other section, and keep each line at that readable length. The sides
+   are set one by one: this element also carries the section's own top and bottom spacing. */
+.page-width.page-width--narrow {
+  max-width: var(--page-width);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.page-width.page-width--narrow > * {
+  max-width: 72.6rem;
+}
+
+@media screen and (min-width: 750px) {
+  .page-width.page-width--narrow {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
 }

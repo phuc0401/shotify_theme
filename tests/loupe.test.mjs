@@ -66,6 +66,32 @@ test('a full-width text section (the "All questions" button) starts at the page 
   assert.equal(lastDecl('.rich-text--full-width .rich-text__wrapper', '', 'width'), '100%');
 });
 
+// Pages (size guide, our story, contact) use Dawn's narrow column, which Dawn centres; here it
+// starts at the page edge like the sections around it and keeps lines at a readable length.
+test('page text starts at the same left edge as the sections around it, at a readable width', () => {
+  const sel = '.page-width.page-width--narrow';
+  assert.equal(lastDecl(sel, '', 'max-width'), 'var(--page-width)');
+  assert.equal(lastDecl(sel, '', 'padding-left'), '1.5rem');
+  assert.equal(lastDecl(sel, '', 'padding-right'), '1.5rem');
+  assert.equal(lastDecl(sel, DESK, 'padding-left'), '5rem');
+  assert.equal(lastDecl(sel, DESK, 'padding-right'), '5rem');
+  assert.equal(lastDecl('.page-width.page-width--narrow > *', '', 'max-width'), '72.6rem');
+  // The same element carries the section's own top and bottom spacing (section-<id>-padding),
+  // so the sides are set one by one: a padding shorthand here would zero that spacing.
+  for (const media of ['', DESK]) assert.equal(lastDecl(sel, media, 'padding'), undefined);
+});
+
+test('size guide: the text above the velvet band has room below it', () => {
+  assert.equal(readJson('templates/page.size-guide.json').sections.main.settings.padding_bottom, 72);
+});
+
+test('length marks stay readable where the drawing\'s outline runs behind them', () => {
+  const sel = '.regnum-length__mark';
+  assert.equal(lastDecl(sel, '', 'paint-order'), 'stroke');
+  assert.equal(lastDecl(sel, '', 'stroke'), 'rgb(var(--color-background))');
+  assert.equal(lastDecl(sel, '', 'stroke-width'), '4px');
+});
+
 test('keyboard focus stays visible: the brand layer never removes outlines', () => {
   assert.doesNotMatch(css(), /outline:\s*(none|0)\b/);
 });
